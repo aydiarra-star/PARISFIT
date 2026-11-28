@@ -3,7 +3,7 @@
 <script type="module">
 import * as T from '../../vendor/three/three.module.js';
 import {GLTFLoader} from '../../vendor/three/loaders/GLTFLoader.js';
-const source=new URLSearchParams(location.search).get('model')||'../assets/coach/coach.glb';
+const source=new URLSearchParams(location.search).get('model')||'../../assets/coach/coach.glb';
 const gltf=await new GLTFLoader().loadAsync(source),model=gltf.scene;
 const transitions=new URLSearchParams(location.search).get('transitions');
 if(transitions){const r=await fetch(transitions);if(!r.ok)throw Error('Transition load failed');gltf.animations=(await r.json()).map((c,i)=>{const clip=T.AnimationClip.parse(c);if(!clip.uuid)clip.uuid='review-clip-'+i+'-'+c.name;return clip;});}
