@@ -9,6 +9,7 @@ on:
       - 'tools/motion-review/compare.cjs'
       - 'tools/motion-review/jumpingjacks-review.cjs'
       - 'tools/motion-review/fentes-review.cjs'
+      - 'tools/motion-review/contact-analysis.cjs'
       - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
       - '.github/workflows/coach-motion-candidate-review.yml'
@@ -55,6 +56,8 @@ jobs:
         run: node tools/motion-review/jumpingjacks-review.cjs
       - name: Capture full lunge cycle
         run: node tools/motion-review/fentes-review.cjs
+      - name: Analyze foot contact and joint trajectories
+        run: node tools/motion-review/contact-analysis.cjs
       - name: Archive comparison frames
         uses: actions/upload-artifact@v4
         with:
@@ -66,6 +69,7 @@ jobs:
             docs/development/motion-review/jumpingjacks-full-cycle.json
             docs/development/motion-review/fentes-*.jpg
             docs/development/motion-review/fentes-full-cycle.json
+            docs/development/motion-review/foot-contact-analysis.json
             .cache/motion-review/candidate.json
           if-no-files-found: error
           retention-days: 14
