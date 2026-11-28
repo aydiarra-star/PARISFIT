@@ -3,8 +3,8 @@
   "source": "Original coach.glb; no candidate loaded or changed.",
   "servedAssets": [
     {
-      "path": "tools/coach-lab.html",
-      "bytes": 6858
+      "path": "tools/motion-review/coach-lab-review.html",
+      "bytes": 6867
     },
     {
       "path": "vendor/three/three.module.js",
