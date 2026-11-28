@@ -11,6 +11,14 @@ on:
       - 'tools/coach-lab.html'
       - 'assets/coach/coach.glb'
       - '.github/workflows/coach-motion-candidate-review.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'tools/motion-review/jumpingjacks-review.cjs'
+      - 'tools/coach-lab.html'
+      - 'assets/coach/coach.glb'
+      - '.github/workflows/coach-motion-candidate-review.yml'
   workflow_dispatch:
 
 permissions:
