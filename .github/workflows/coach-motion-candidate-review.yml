@@ -10,6 +10,7 @@ on:
       - 'tools/motion-review/jumpingjacks-review.cjs'
       - 'tools/motion-review/fentes-review.cjs'
       - 'tools/motion-review/contact-analysis.cjs'
+      - 'tools/motion-review/contact-summary.cjs'
       - 'tools/motion-review/all-exercises-review.cjs'
       - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
@@ -73,6 +74,7 @@ jobs:
             docs/development/motion-review/fentes-*.jpg
             docs/development/motion-review/fentes-full-cycle.json
             docs/development/motion-review/foot-contact-analysis.json
+            docs/development/motion-review/foot-contact-summary.json
             docs/development/motion-review/all-*.jpg
             docs/development/motion-review/all-exercises-visual-review.json
             .cache/motion-review/candidate.json
