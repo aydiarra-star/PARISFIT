@@ -1,8 +1,8 @@
 <!doctype html><meta charset="utf-8"><title>PARISFIT · laboratoire de revue, pas une validation sportive</title>
 <style>body{margin:0}canvas{display:block}</style>
 <script type="module">
-import * as T from '../vendor/three/three.module.js';
-import {GLTFLoader} from '../vendor/three/loaders/GLTFLoader.js';
+import * as T from '../../vendor/three/three.module.js';
+import {GLTFLoader} from '../../vendor/three/loaders/GLTFLoader.js';
 const source=new URLSearchParams(location.search).get('model')||'../assets/coach/coach.glb';
 const gltf=await new GLTFLoader().loadAsync(source),model=gltf.scene;
 const transitions=new URLSearchParams(location.search).get('transitions');
