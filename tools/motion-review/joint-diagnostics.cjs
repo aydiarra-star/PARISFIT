@@ -22,7 +22,7 @@ const path = require('node:path');
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
       const name = url.pathname.slice(1);
-      const allowed = name === 'tools/coach-lab.html' ||
+      const allowed = name === 'tools/motion-review/coach-lab-review.html' ||
         name === 'assets/coach/coach.glb' ||
         name.startsWith('vendor/three/');
       if (!allowed) {
@@ -42,7 +42,7 @@ const path = require('node:path');
         return route.abort();
       }
     });
-    await page.goto('http://motion.internal/tools/coach-lab.html?once=1', { waitUntil: 'load' });
+    await page.goto('http://motion.internal/tools/motion-review/coach-lab-review.html?once=1', { waitUntil: 'load' });
     try {
       await page.waitForFunction(() => window.ready === true, { timeout: 45000 });
     } catch (error) {
