@@ -63,6 +63,7 @@ jobs:
             docs/development/motion-review/before-*.jpg
             docs/development/motion-review/candidate-*.jpg
             docs/development/motion-review/jumpingjacks-*.jpg
+            docs/development/motion-review/jumpingjacks-full-cycle.json
             docs/development/motion-review/fentes-*.jpg
             docs/development/motion-review/fentes-full-cycle.json
             .cache/motion-review/candidate.json
