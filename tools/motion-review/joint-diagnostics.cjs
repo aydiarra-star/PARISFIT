@@ -24,7 +24,7 @@ const path = require('node:path');
       const name = url.pathname.slice(1);
       const allowed = name === 'tools/motion-review/coach-lab-review.html' ||
         name === 'assets/coach/coach.glb' ||
-        name.startsWith('vendor/three/');
+        name.startsWith('tools/vendor/three/');
       if (!allowed) {
         diagnostics.failedRequests.push({ url: route.request().url(), error: 'blocked by diagnostic allowlist' });
         return route.abort();
