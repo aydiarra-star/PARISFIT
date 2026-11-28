@@ -66,3 +66,5 @@ jobs:
           git push origin HEAD:arena/5aa3aaf8-parisfit
 
 # Uses the isolated motion-review lab copy; historical baseline remains untouched.
+
+# Re-run after isolated coach asset path correction.
