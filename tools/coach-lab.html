@@ -23,7 +23,7 @@ for(const mesh of surfaces){const g=mesh.geometry;for(let i=0;i<g.attributes.pos
  if(match){const part=match[1]+'_'+(match[2].startsWith('Toe')?'Foot':match[2].startsWith('Finger')?'Hand':match[2]);(parts[part]??=[]).push([mesh,i]);if(match[2]==='Hand')(parts[match[1]+'_Palm']??=[]).push([mesh,i]);if(match[2].startsWith('Finger'))(parts[match[1]+'_Digits']??=[]).push([mesh,i]);}
 }}
 const tmp=new T.Vector3();
-function pose(time){action.time=Math.min(action.getClip().duration,time);mixer.update(1e-8);model.updateMatrixWorld(true);surfaces.forEach(m=>m.skeleton.update())}
+function pose(time){mixer.setTime(Math.max(0,Math.min(action.getClip().duration,time)));model.updateMatrixWorld(true);surfaces.forEach(m=>m.skeleton.update())}
 window.lab={
  tracks(name){const clip=gltf.animations.find(c=>c.name===name);return clip.tracks.map(t=>({name:t.name,interpolation:t.getInterpolation(),keyframes:t.times.length,valueSize:t.getValueSize()}));},
  trackWindow(name,bone,center,radius=.12){const clip=gltf.animations.find(c=>c.name===name);const track=clip?.tracks.find(t=>t.name===bone+'.quaternion');if(!track)return null;const size=track.getValueSize(),times=Array.from(track.times);const indices=times.map((t,i)=>({t,i})).filter(x=>Math.abs(x.t-center)<=radius);const lo=Math.max(0,(indices[0]?.i??0)-1),hi=Math.min(times.length-1,(indices.at(-1)?.i??0)+1);return Array.from({length:hi-lo+1},(_,k)=>{const i=lo+k;return {time:times[i],q:Array.from(track.values.slice(i*size,(i+1)*size))};});},
