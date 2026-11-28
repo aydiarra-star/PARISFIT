@@ -9,7 +9,7 @@ on:
       - 'tools/motion-review/compare.cjs'
       - 'tools/motion-review/jumpingjacks-review.cjs'
       - 'tools/motion-review/fentes-review.cjs'
-      - 'tools/coach-lab.html'
+      - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
       - '.github/workflows/coach-motion-candidate-review.yml'
   pull_request:
@@ -17,7 +17,7 @@ on:
       - main
     paths:
       - 'tools/motion-review/jumpingjacks-review.cjs'
-      - 'tools/coach-lab.html'
+      - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
       - '.github/workflows/coach-motion-candidate-review.yml'
   workflow_dispatch:
