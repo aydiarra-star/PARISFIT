@@ -8,6 +8,7 @@ on:
       - 'tools/motion-review/candidate.cjs'
       - 'tools/motion-review/compare.cjs'
       - 'tools/motion-review/jumpingjacks-review.cjs'
+      - 'tools/motion-review/fentes-review.cjs'
       - 'tools/coach-lab.html'
       - 'assets/coach/coach.glb'
       - '.github/workflows/coach-motion-candidate-review.yml'
@@ -52,6 +53,8 @@ jobs:
         run: node tools/motion-review/compare.cjs
       - name: Capture focused jumping jacks frames
         run: node tools/motion-review/jumpingjacks-review.cjs
+      - name: Capture full lunge cycle
+        run: node tools/motion-review/fentes-review.cjs
       - name: Archive comparison frames
         uses: actions/upload-artifact@v4
         with:
@@ -60,6 +63,8 @@ jobs:
             docs/development/motion-review/before-*.jpg
             docs/development/motion-review/candidate-*.jpg
             docs/development/motion-review/jumpingjacks-*.jpg
+            docs/development/motion-review/fentes-*.jpg
+            docs/development/motion-review/fentes-full-cycle.json
             .cache/motion-review/candidate.json
           if-no-files-found: error
           retention-days: 14
