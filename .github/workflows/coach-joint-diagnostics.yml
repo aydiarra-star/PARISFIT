@@ -64,3 +64,5 @@ jobs:
           git fetch origin arena/5aa3aaf8-parisfit
           git rebase origin/arena/5aa3aaf8-parisfit
           git push origin HEAD:arena/5aa3aaf8-parisfit
+
+# Uses the isolated motion-review lab copy; historical baseline remains untouched.
