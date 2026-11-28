@@ -69,3 +69,5 @@ jobs:
             .cache/motion-review/candidate.json
           if-no-files-found: error
           retention-days: 14
+
+# Re-run after isolated coach asset path correction.
