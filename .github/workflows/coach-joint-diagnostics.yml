@@ -6,7 +6,7 @@ on:
       - arena/5aa3aaf8-parisfit
     paths:
       - 'tools/motion-review/joint-diagnostics.cjs'
-      - 'tools/coach-lab.html'
+      - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
       - 'vendor/three/**'
       - '.github/workflows/coach-joint-diagnostics.yml'
@@ -15,7 +15,7 @@ on:
       - main
     paths:
       - 'tools/motion-review/joint-diagnostics.cjs'
-      - 'tools/coach-lab.html'
+      - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
       - 'vendor/three/**'
       - '.github/workflows/coach-joint-diagnostics.yml'
