@@ -65,7 +65,7 @@ jobs:
         run: node tools/motion-review/contact-summary.cjs
       - name: Capture all original exercise cycles
         run: node tools/motion-review/all-exercises-review.cjs
-      - name: Capture targeted original movement phases at 20 fps
+      - name: Capture targeted original movement phases at per-window fps
         run: node tools/motion-review/targeted-review.cjs
       - name: Archive comparison frames
         uses: actions/upload-artifact@v4
