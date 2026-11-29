@@ -35,3 +35,18 @@ The clavicle windows requested around 1.5 s contain no keys; the nearest keys ar
 ## Validation boundary
 
 Automated track counts, quaternion samples and rendered frames can identify technical risks. They cannot establish shoulder safety, correct scapulohumeral rhythm, or professional exercise correctness. No animation has been modified or promoted by this audit.
+
+
+## Revue visuelle du cycle complet à 60 i/s
+
+Artefact de capture : run `46213023866`, commit `7aebe8528f58a4602b6612b53e33dbdf7f09e1c7`, fenêtre `mobiliteepaules` de 0 à 6 s, 361 images horodatées, trois vues synchronisées.
+
+- À 0 s, le personnage est dans la pose de départ, bras fléchis.
+- Vers 1,5 s, les avant-bras s'ouvrent et les bras atteignent une position latérale plus étendue.
+- Vers 3 s, les coudes sont de nouveau nettement fléchis.
+- Vers 4,5 s, les bras redescendent.
+- À 6 s, la pose rejoint la pose de départ.
+
+Dans les images examinées, aucune déformation flagrante du maillage n'est visible. La séquence est symétrique à l'écran, mais les vues ne permettent pas d'attester la qualité de l'articulation gléno-humérale ou du rythme scapulo-huméral. Les clavicules et le tronc restent statiques selon l'audit des pistes ; cela limite la contribution du haut du dos et de la ceinture scapulaire dans ce clip.
+
+**Point non résolu :** la consigne exacte que ce clip doit illustrer n'est pas suffisamment documentée pour décider s'il s'agit d'une mobilisation des épaules fidèle à l'intention produit ou d'une autre variante de mouvement des bras. Ne pas renommer l'exercice et ne pas changer sa trajectoire sans référence de consigne et démonstration validée. La prochaine étape utile est de comparer ce cycle à une référence vidéo/pose approuvée par un professionnel, puis seulement de décider si le rig actuel peut la représenter sans déformation.
