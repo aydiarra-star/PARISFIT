@@ -4,7 +4,7 @@
   "servedAssets": [
     {
       "path": "tools/motion-review/coach-lab-review.html",
-      "bytes": 6862
+      "bytes": 6947
     },
     {
       "path": "vendor/three/three.module.js",
@@ -7497,493 +7497,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 43,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 114,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 111,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 12,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         }
       ]
     },
@@ -7994,493 +8158,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 114,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 8,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 26,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 67,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 38,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 26,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 35,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 14,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 17,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 21,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 10,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 14,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 115,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 5
         }
       ]
     },
@@ -8491,493 +8819,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 6,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 180,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 177,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 171,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 6,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 169,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 6,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 179,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         }
       ]
     },
@@ -8988,493 +9480,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 265,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 10
         }
       ]
     },
@@ -9485,493 +10141,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 33,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 9,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 97,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 3.200000047683716
         }
       ]
     },
@@ -9982,493 +10802,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 62,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 62,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 62,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 62,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 62,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 62,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 4
         }
       ]
     },
@@ -10479,493 +11463,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 67,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 21,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 14,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 141,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 8
         }
       ]
     },
@@ -10976,493 +12124,657 @@
           "name": "Bip01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01.position",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 3
+          "valueSize": 3,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Pelvis.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Spine.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Spine1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Spine2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Neck.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_Head.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MUpperLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RCaninus.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LEyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_REyeBlinkBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LUpperlip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LMouthCorner.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LCheek.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_REyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LEyeBlinkTop.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LEye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_REye.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MJaw.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MBottomLip.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MTongue.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RMouthBottom.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RMasseter.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_RInnerEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_ROuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MMiddleEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_LOuterEyebrow.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_MNose.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 19,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Clavicle.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_UpperArm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Forearm.quaternion",
           "interpolation": 2301,
           "keyframes": 181,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Hand.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger1.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger11.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger12.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger01.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger02.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger2.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger21.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger22.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger3.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger31.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger32.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger4.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger41.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Finger42.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_L_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Thigh.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Calf.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Foot.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         },
         {
           "name": "Bip01_R_Toe0.quaternion",
           "interpolation": 2301,
           "keyframes": 2,
-          "valueSize": 4
+          "valueSize": 4,
+          "firstTime": 0,
+          "lastTime": 6
         }
       ]
     }
@@ -12680,50 +13992,12 @@
       {
         "bone": "Bip01_L_Clavicle",
         "time": 1.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              0.6239590644836426,
-              -0.00898098573088646,
-              0.7813770174980164,
-              -0.006662207189947367
-            ]
-          },
-          {
-            "time": 6,
-            "q": [
-              0.6239590644836426,
-              -0.00898098573088646,
-              0.7813770174980164,
-              -0.006662207189947367
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_R_Clavicle",
         "time": 1.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              -0.6239590644836426,
-              0.008978810161352158,
-              0.7813770174980164,
-              -0.00666048564016819
-            ]
-          },
-          {
-            "time": 6,
-            "q": [
-              -0.6239590644836426,
-              0.008978810161352158,
-              0.7813770174980164,
-              -0.00666048564016819
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_L_UpperArm",
@@ -13150,50 +14424,12 @@
       {
         "bone": "Bip01_L_Thigh",
         "time": 2.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              -0.11447201669216156,
-              -0.9837590456008911,
-              -0.13566258549690247,
-              0.026645250618457794
-            ]
-          },
-          {
-            "time": 0.5,
-            "q": [
-              -0.11447201669216156,
-              -0.9837590456008911,
-              -0.13566258549690247,
-              0.026645250618457794
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_L_Calf",
         "time": 2.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              0.005731859710067511,
-              0.053960565477609634,
-              -0.21196244657039642,
-              0.975770115852356
-            ]
-          },
-          {
-            "time": 0.5,
-            "q": [
-              0.005731859710067511,
-              0.053960565477609634,
-              -0.21196244657039642,
-              0.975770115852356
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_L_Forearm",
@@ -13392,98 +14628,22 @@
       {
         "bone": "Bip01_L_UpperArm",
         "time": 2.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              -0.38129082322120667,
-              0.38316208124160767,
-              -0.4215758740901947,
-              0.7280644774436951
-            ]
-          },
-          {
-            "time": 0.5,
-            "q": [
-              -0.38129082322120667,
-              0.38316208124160767,
-              -0.4215758740901947,
-              0.7280644774436951
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_R_UpperArm",
         "time": 2.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              0.38129177689552307,
-              -0.3831612765789032,
-              -0.42157283425331116,
-              0.7280661463737488
-            ]
-          },
-          {
-            "time": 0.5,
-            "q": [
-              0.38129177689552307,
-              -0.3831612765789032,
-              -0.42157283425331116,
-              0.7280661463737488
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_L_Forearm",
         "time": 2.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              0.14532624185085297,
-              0.1084095910191536,
-              -0.32677122950553894,
-              0.9275495409965515
-            ]
-          },
-          {
-            "time": 0.5,
-            "q": [
-              0.14532624185085297,
-              0.1084095910191536,
-              -0.32677122950553894,
-              0.9275495409965515
-            ]
-          }
-        ]
+        "keys": []
       },
       {
         "bone": "Bip01_R_Forearm",
         "time": 2.5,
-        "keys": [
-          {
-            "time": 0,
-            "q": [
-              0.14532677829265594,
-              0.10840965807437897,
-              0.3267733156681061,
-              -0.9275487065315247
-            ]
-          },
-          {
-            "time": 0.5,
-            "q": [
-              0.14532677829265594,
-              0.10840965807437897,
-              0.3267733156681061,
-              -0.9275487065315247
-            ]
-          }
-        ]
+        "keys": []
       }
     ]
   }
