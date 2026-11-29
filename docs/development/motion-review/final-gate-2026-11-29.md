@@ -10,8 +10,12 @@
 - Validation du socle : run `46208158607`, terminée avec succès.
 - Contrats passifs : run `46208158530`, terminés avec succès.
 - Renforcement de la capture des fentes : commit `acb967a7ef2230771b9b30e86ef93e2f97316faa`.
-- Nouvelle campagne : run `46210491169`, terminée avec succès (14 étapes réussies).
-- Nouvel artefact : `parisfit-motion-candidate-comparison` (artifact `15289821411`, SHA-256 `917556fc211b551c66b379b9ef43152cf814afc037c2664713db7d6dc09a3a33`).
+- Campagne fentes : run `46210491169`, terminée avec succès (14 étapes réussies).
+- Artefact fentes : `parisfit-motion-candidate-comparison` (artifact `15289821411`, SHA-256 `917556fc211b551c66b379b9ef43152cf814afc037c2664713db7d6dc09a3a33`).
+- Correction du script de revue ciblée : commit `a98fb245e8a1cacd757e8aec19dc81f6ff19677e`.
+- Campagne ciblée corrigée : run `46211881550`, terminée avec succès (14 étapes réussies).
+- Artefact ciblé : `parisfit-motion-candidate-comparison` (artifact `15289264993`, SHA-256 `580591e702c26afe55ed2ec38eb38b4b4f4cd3e3dba2557686cd143ad39185cb`).
+- Sur le commit `a98fb245e8a1cacd757e8aec19dc81f6ff19677e`, les workflows indépendants diagnostics articulaires (`46211881559`), contrats passifs (`46211881609`) et validation du socle (`46211881561`) sont également terminés avec succès.
 
 ## Vérification de la fréquence réelle des captures
 
@@ -23,7 +27,17 @@ La première campagne confirmait :
 - pompes : 81 images à 20 i/s ;
 - fentes : 41 images à 20 i/s.
 
-La seconde campagne confirme une capture complète des fentes de 10 secondes à 30 i/s : **301 images horodatées de 0 à 10 secondes**, avec trois vues synchronisées (face, profil, trois-quarts) et trajectoires articulaires exportées. La fréquence annoncée est cohérente avec les horodatages et le nombre d'images.
+La campagne fentes confirme une capture complète de 10 secondes à 30 i/s : **301 images horodatées de 0 à 10 secondes**, avec trois vues synchronisées (face, profil, trois-quarts) et trajectoires articulaires exportées.
+
+La campagne ciblée corrigée confirme, à partir de `targeted-motion-review.json` :
+- pompes : **301 images à 60 i/s**, de 0 à 5 s ;
+- squat : 81 images à 20 i/s, de 0,5 à 4,5 s ;
+- mobilité des épaules : 61 images à 20 i/s, de 0,5 à 3,5 s ;
+- jumping jacks : 25 images à 60 i/s, de 0,8 à 1,2 s ;
+- fentes : 41 images à 20 i/s, de 4,5 à 6,5 s ;
+- mountain climbers : 56 images à 60 i/s sur les fenêtres 0–0,3 s et 1,7–2,3 s.
+
+Les captures ciblées sont des triptyques synchronisés face/profil/trois-quarts. Les nombres d'images et horodatages du JSON concordent avec les fréquences annoncées.
 
 ## Observations visuelles et cinématiques
 
@@ -32,14 +46,16 @@ La seconde campagne confirme une capture complète des fentes de 10 secondes à 
 - Mountain climbers : les captures montrent l'avancée alternée des genoux et la conservation des appuis des mains. Aucune déformation évidente du maillage n'a été identifiée dans les vues frontale, de profil et trois-quarts. Les captures restent une revue visuelle d'images échantillonnées ; elles ne certifient ni la qualité biomécanique, ni la répartition des charges.
 - Le candidat de reparamétrage temporel du mountain climber a été comparé à l'original à intervalles de 50 ms sur le cycle. Les planches examinées ne montrent pas d'amélioration visuelle suffisamment nette pour justifier son adoption. L'original reste la référence.
 - Jumping jacks : la fenêtre 0,8–1,2 s a été capturée à 60 i/s. Les transitions du haut du corps sont progressives dans les images consultées ; aucun défaut visuel suffisamment établi pour justifier une retouche n'a été relevé.
-- Mobilité des épaules : les diagnostics précédents montrent que les clavicules et le tronc sont statiques dans ce clip ; les bras et avant-bras portent l'animation. Aucun mouvement de clavicule/scapula ne doit être inventé sans rig et référence anatomique appropriés.
+- Pompes : la capture complète de 5 secondes à 60 i/s montre la descente, le maintien bas et la remontée. Dans les vues examinées, les mains et pieds restent géométriquement stables, le bassin descend puis remonte et les deux bras fléchissent de façon coordonnée. Aucun glissement ou défaut de maillage évident n'a été observé. Les marqueurs géométriques ne démontrent toutefois ni la force d'appui, ni la bonne répartition des charges, ni une technique validée.
+- Squat : les vues face/profil/trois-quarts montrent une flexion puis un retour debout, sans déformation flagrante dans les images consultées. Les bras passent d'une position près du buste à une position avancée pendant la flexion ; les éléments disponibles ne suffisent pas à déclarer ce choix fautif ou à le corriger arbitrairement. Les angles des genoux, l'alignement et la consigne d'exécution restent à faire examiner.
+- Mobilité des épaules : la revue visuelle confirme une animation des bras et avant-bras. Les diagnostics de rig montrent que les clavicules et le tronc sont statiques dans ce clip ; aucune scapula dédiée n'a été identifiée. Le mouvement de la ceinture scapulaire ne peut donc pas être considéré comme animé ou validé. Ne pas inventer de rotation de clavicule/scapula sans rig et référence anatomique appropriés.
 - Les cycles des huit exercices ont été capturés. Les images automatisées ne remplacent pas une validation humaine continue, une revue par personne qualifiée ou des essais sur appareils physiques.
 
 ## Décision
 
-**Aucune animation n'est promue et aucune modification de mouvement n'est fusionnée.** Le candidat de reparamétrage temporel du mountain climber n'a pas montré de gain visuel convaincant ; l'original reste la référence. La capture renforcée des fentes apporte une meilleure couverture temporelle et ne révèle pas, dans les éléments examinés, de défaut manifeste qui justifierait une retouche au jugé.
+**Aucune animation n'est promue et aucune modification de mouvement n'est fusionnée.** Le candidat de reparamétrage temporel du mountain climber n'a pas montré de gain visuel convaincant ; l'original reste la référence. Les captures renforcées des fentes et pompes, ainsi que les fenêtres ciblées du squat et des épaules, améliorent la couverture d'observation sans apporter de preuve suffisante pour modifier le mouvement.
 
-Les contrôles `compare`, `diagnose`, `validate` et `passive-contracts` sont réussis sur le commit `d5057e5`. Les checks `model-qualification`, `blender-control`, `source-qualification` et `michaud-qualification` restent marqués `skipped`, pas `success` : ils ne constituent donc pas une validation positive. Aucune qualification professionnelle ou validation sur appareil physique n'est revendiquée.
+Les contrôles `compare`, `diagnose`, `validate` et `passive-contracts` sont réussis sur les commits de campagne indiqués. Les checks `model-qualification`, `blender-control`, `source-qualification` et `michaud-qualification` restent marqués `skipped`, pas `success` : ils ne constituent donc pas une validation positive. Aucune qualification professionnelle ou validation sur appareil physique n'est revendiquée.
 
 La PR #13 reste en brouillon et isolée. Elle contient l'aperçu du coach et des outils de revue ; l'aperçu direct n'est pas protégé par une authentification. **Ne pas fusionner cette PR dans `main` en l'état.** L'application publique et son verrouillage du coach animé restent inchangés.
 
