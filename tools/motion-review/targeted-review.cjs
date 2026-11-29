@@ -1,5 +1,6 @@
 const{chromium}=require('@playwright/test'),fs=require('fs'),path=require('path');
 const windows=[
+ {exercise:'jumpingjacks',ranges:[[.8,1.2]],fps:60},
  {exercise:'mobiliteepaules',ranges:[[.5,3.5]],fps:20},
  {exercise:'squat',ranges:[[.5,4.5]],fps:20},
  {exercise:'pompes',ranges:[[.5,4.5]],fps:20},
