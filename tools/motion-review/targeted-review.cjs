@@ -1,9 +1,9 @@
 const{chromium}=require('@playwright/test'),fs=require('fs'),path=require('path');
-// Push-ups are sampled over the complete 5-second clip at 60 fps for transition review.
+// Squat, shoulder mobility and push-ups are sampled over their complete clips at 60 fps for transition review.
 const windows=[
  {exercise:'jumpingjacks',ranges:[[.8,1.2]],fps:60},
- {exercise:'mobiliteepaules',ranges:[[.5,3.5]],fps:20},
- {exercise:'squat',ranges:[[.5,4.5]],fps:20},
+ {exercise:'mobiliteepaules',ranges:[[0,6]],fps:60},
+ {exercise:'squat',ranges:[[0,5]],fps:60},
  {exercise:'pompes',ranges:[[0,5]],fps:60},
  {exercise:'fentes',ranges:[[4.5,6.5]],fps:20},
  {exercise:'mountainclimber',ranges:[[0,.3],[1.7,2.3]],fps:60}
