@@ -66,3 +66,36 @@ La PR #13 reste en brouillon et isolée. Elle contient l'aperçu du coach et des
 3. Si une correction est proposée, la conserver en candidat séparé, puis comparer l'original et le candidat sur tout le cycle.
 4. Séparer le code de prévisualisation interne de toute livraison destinée à `main`.
 5. Relancer les contrôles requis sur le commit exact destiné à la fusion.
+
+
+## Complément — captures intégrales du squat et des épaules (commit 7aebe852)
+
+- Commit de couverture : `7aebe8528f58a4602b6612b53e33dbdf7f09e1c7`.
+- Revue visuelle/captures : run `46213023866`, terminée avec succès, 14 étapes réussies.
+- Artefact : `parisfit-motion-candidate-comparison`, ID `15291081331`, SHA-256 `a3d3c055c25b65ba95f448e3f48aa5b4a63d94961863b924561b1f80d883da92`.
+- Une seconde exécution de la même revue (`46213028421`) est également terminée avec succès ; son artefact est distinct (ID `15291345636`). Les mesures ci-dessous proviennent de l'artefact `15291081331`.
+- Diagnostics articulaires : run `46213028358`, terminé avec succès.
+- Contrats passifs : run `46213028377`, terminé avec succès.
+- Validation du socle : run `46213028379`, terminé avec succès. Les tâches `blender-control`, `model-qualification`, `michaud-qualification` et `source-qualification` sont restées explicitement ignorées ; elles ne sont pas déclarées réussies.
+
+### Fréquence et couverture vérifiées dans le JSON d'artefact
+
+Le fichier `targeted-motion-review.json` confirme :
+- squat : **301 images à 60 i/s**, de 0 à 5 s ;
+- mobilité des épaules : **361 images à 60 i/s**, de 0 à 6 s ;
+- pompes : **301 images à 60 i/s**, de 0 à 5 s ;
+- jumping jacks : 25 images à 60 i/s, de 0,8 à 1,2 s ;
+- fentes : 41 images à 20 i/s, de 4,5 à 6,5 s ;
+- mountain climbers : 56 images à 60 i/s, sur les fenêtres 0–0,3 s et 1,7–2,3 s.
+
+Chaque image ciblée est un triptyque synchronisé face/profil/trois-quarts. Les images et données de trajectoires ont été produites en lecture seule : aucune animation source n'a été modifiée.
+
+### Revue visuelle complémentaire
+
+- Squat : les vues de début, milieu de flexion et fin montrent une descente puis une remontée reconnaissables. La pose finale rejoint la pose initiale. Aucun défaut manifeste de maillage n'a été relevé dans les images consultées. La position des bras en avant pendant la flexion mérite encore une revue de consigne et de technique ; elle n'est pas modifiée sans référence d'exécution fiable.
+- Mobilité des épaules : le cycle complet revient à la pose de départ. L'animation visible porte surtout sur les bras et avant-bras. Les diagnostics antérieurs établissent que les clavicules et le tronc restent statiques et qu'aucune scapula dédiée n'a été identifiée dans le rig. L'exercice ne peut donc pas être qualifié de mouvement complet et naturel de la ceinture scapulaire sur la seule base de ces captures.
+- Les images examinées ne montrent pas de déformation flagrante. Cette observation visuelle ne constitue ni une validation biomécanique, ni une validation professionnelle, ni une preuve de bonne répartition des charges.
+
+### Décision maintenue
+
+**Aucune animation n'est modifiée, promue ou fusionnée.** Les captures à 60 i/s renforcent la preuve d'observation, mais ne résolvent pas le manque d'animation de la ceinture scapulaire ni les questions de consigne du squat. La PR #13 reste en brouillon et non fusionnée ; son aperçu sans authentification et ses outils internes doivent être isolés avant toute intégration à `main`. Les quatre workflows principaux ont réussi sur le commit `7aebe852`, mais les quatre qualifications spécialisées ignorées ne sont pas des validations positives.
