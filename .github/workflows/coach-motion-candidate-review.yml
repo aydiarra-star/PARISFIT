@@ -60,6 +60,8 @@ jobs:
         run: node tools/motion-review/fentes-review.cjs
       - name: Analyze foot contact and joint trajectories
         run: node tools/motion-review/contact-analysis.cjs
+      - name: Summarize candidate foot-contact intervals
+        run: node tools/motion-review/contact-summary.cjs
       - name: Capture all original exercise cycles
         run: node tools/motion-review/all-exercises-review.cjs
       - name: Archive comparison frames
