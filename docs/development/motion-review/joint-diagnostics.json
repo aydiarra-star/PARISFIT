@@ -14804,5 +14804,117 @@
         }
       }
     ]
-  }
+  },
+  "shoulderRigHierarchy": [
+    {
+      "name": "Bip01_Spine",
+      "parent": "Bip01_Pelvis"
+    },
+    {
+      "name": "Bip01_Spine1",
+      "parent": "Bip01_Spine"
+    },
+    {
+      "name": "Bip01_Spine2",
+      "parent": "Bip01_Spine1"
+    },
+    {
+      "name": "Bip01_L_Clavicle",
+      "parent": "Bip01_Spine2"
+    },
+    {
+      "name": "Bip01_L_UpperArm",
+      "parent": "Bip01_L_Clavicle"
+    },
+    {
+      "name": "Bip01_L_Forearm",
+      "parent": "Bip01_L_UpperArm"
+    },
+    {
+      "name": "Bip01_R_Clavicle",
+      "parent": "Bip01_Spine2"
+    },
+    {
+      "name": "Bip01_R_UpperArm",
+      "parent": "Bip01_R_Clavicle"
+    },
+    {
+      "name": "Bip01_R_Forearm",
+      "parent": "Bip01_R_UpperArm"
+    }
+  ],
+  "shoulderTrackCoverage": [
+    {
+      "name": "Bip01_Spine.quaternion",
+      "interpolation": 2301,
+      "keyframes": 2,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_Spine1.quaternion",
+      "interpolation": 2301,
+      "keyframes": 2,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_Spine2.quaternion",
+      "interpolation": 2301,
+      "keyframes": 2,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_L_Clavicle.quaternion",
+      "interpolation": 2301,
+      "keyframes": 2,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_L_UpperArm.quaternion",
+      "interpolation": 2301,
+      "keyframes": 181,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_L_Forearm.quaternion",
+      "interpolation": 2301,
+      "keyframes": 181,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_R_Clavicle.quaternion",
+      "interpolation": 2301,
+      "keyframes": 2,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_R_UpperArm.quaternion",
+      "interpolation": 2301,
+      "keyframes": 181,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    },
+    {
+      "name": "Bip01_R_Forearm.quaternion",
+      "interpolation": 2301,
+      "keyframes": 181,
+      "valueSize": 4,
+      "firstTime": 0,
+      "lastTime": 6
+    }
+  ]
 }
