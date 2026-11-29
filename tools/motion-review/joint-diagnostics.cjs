@@ -71,6 +71,15 @@ const path = require('node:path');
       }));
       const output = [];
       const trackSummary = lab.clips.map(clip => ({ exercise: clip.name, tracks: lab.tracks(clip.name) }));
+      lab.select('mobiliteepaules');
+      const shoulderPose = lab.skeleton(0);
+      const shoulderRigHierarchy = Object.entries(shoulderPose)
+        .filter(([name]) => /Clavicle|Scapula|Shoulder|Spine|UpperArm|Forearm/i.test(name))
+        .map(([name, joint]) => ({ name, parent: joint.parent }));
+      const shoulderTrackCoverage = trackSummary
+        .filter(clip => clip.exercise === 'mobiliteepaules')
+        .flatMap(clip => clip.tracks)
+        .filter(track => /Clavicle|Scapula|Shoulder|Spine|UpperArm|Forearm/i.test(track.name));
       for (const clip of lab.clips) {
         for (const hz of [60, 120, 240]) {
           lab.select(clip.name);
@@ -135,7 +144,7 @@ const path = require('node:path');
           });
         }
       }
-      return { samples: output, trackSummary, criticalTrackWindows };
+      return { samples: output, trackSummary, criticalTrackWindows, shoulderRigHierarchy, shoulderTrackCoverage };
     });
     const target = 'docs/development/motion-review/joint-diagnostics.json';
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -145,7 +154,9 @@ const path = require('node:path');
       servedAssets: diagnostics.served,
       exercises: report.samples,
       trackSummary: report.trackSummary,
-      criticalTrackWindows: report.criticalTrackWindows
+      criticalTrackWindows: report.criticalTrackWindows,
+      shoulderRigHierarchy: report.shoulderRigHierarchy,
+      shoulderTrackCoverage: report.shoulderTrackCoverage
     }, null, 2));
     console.log('COACH_DIAGNOSTICS_OK', JSON.stringify({
       assetsServed: diagnostics.served.length,
