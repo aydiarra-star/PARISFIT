@@ -1,4 +1,4 @@
-// Diagnose, do not modify: locate per-bone linear-acceleration peaks at 60 and 120 Hz.
+// Diagnose, do not modify: locate per-bone motion peaks and report shoulder-girdle track coverage.
 // Uses the original GLB and the isolated coach lab. No generated clip is written or activated.
 const { chromium } = require('@playwright/test');
 const fs = require('node:fs');
