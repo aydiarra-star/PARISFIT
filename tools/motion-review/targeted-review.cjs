@@ -1,5 +1,6 @@
 const{chromium}=require('@playwright/test'),fs=require('fs'),path=require('path');
-// Push-ups are sampled over the complete 5-second clip at 60 fps for transition review.\nconst windows=[
+// Push-ups are sampled over the complete 5-second clip at 60 fps for transition review.
+const windows=[
  {exercise:'jumpingjacks',ranges:[[.8,1.2]],fps:60},
  {exercise:'mobiliteepaules',ranges:[[.5,3.5]],fps:20},
  {exercise:'squat',ranges:[[.5,4.5]],fps:20},
