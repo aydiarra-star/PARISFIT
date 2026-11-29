@@ -36,3 +36,32 @@ Les périodes où la semelle reste à moins de 6 mm du sol sont des **contacts g
 ## Décision de cette passe
 
 Les huit clips restent inchangés. Aucun candidat n'est promu et aucune fusion n'est effectuée. La revue automatisée et les captures sont réussies, mais le naturel global des mouvements n'est pas encore déclaré validé.
+
+
+## Revue ciblée complémentaire — 2026-11-29
+
+### Captures supplémentaires
+
+- Workflow de revue : run `46204846402`, terminé avec succès ; 14 étapes sur 14 réussies.
+- Captures ciblées à 20 images/s et trois angles : mobilité des épaules (0–6 s), squat (0–5 s), pompes (0–5 s), fentes (4,5–6,5 s) et mountain climbers (fenêtres 0–0,3 s et 1,7–2,3 s).
+- Captures ciblées des jumping jacks autour de la montée des bras et de la phase de réception.
+- Les images restent une inspection visuelle du modèle et ne remplacent pas une validation par un professionnel.
+
+### Résultats de cette passe
+
+| Zone | Résultat observé | Décision |
+|---|---|---|
+| Squat | La séquence descent/maintien/remontée reste lisible sur les vues ciblées. Aucun défaut de peau ou d'intersection évident sur ces images. | Aucun changement justifié. |
+| Pompes | Alternance entre bras tendus et flexion visible ; l'alignement général du corps est conservé sur les vues ciblées. | Aucun changement justifié ; ne pas amplifier artificiellement la profondeur. |
+| Fentes | Les transitions d'appui et les changements de position sont visibles ; la fenêtre examinée ne démontre pas à elle seule une mise en charge correcte. | Aucun changement ; conserver l'analyse d'appui comme heuristique uniquement. |
+| Mountain climbers | Les changements de jambes sont visibles à cadence rapprochée. Les images ne démontrent pas un gain naturel suffisant pour adopter la variante temporelle. | Variante rejetée comme remplacement ; original maintenu. |
+| Jumping jacks | Entre environ 0,8 et 1,2 s, les bras progressent vers la position haute et les jambes s'ouvrent. La séquence paraît continue sur les captures, sans rupture visuelle flagrante malgré les variations articulaires détectées. | Pas de correction automatique ; garder cette zone sous observation. |
+| Mobilité des épaules | Les bras et coudes bougent, mais les pistes des clavicules ne contiennent que deux clés identiques aux extrémités du clip : aucune animation clavicule n'est présente dans l'original. | Candidat d'articulation scapulaire/claviculaire à étudier séparément ; aucune modification de l'original. |
+
+### Limites des mesures de contact
+
+La synthèse géométrique identifie des fenêtres candidates où la semelle est à 6 mm ou moins du sol pendant au moins quatre échantillons. Elle relève un faible déplacement horizontal des surfaces suivies : environ 0,1–0,7 mm dans les fenêtres candidates des jumping jacks et 0,3–2,3 mm pour les fentes. Cela ne mesure pas la force, la pression, ni la charge portée par chaque pied ; aucune conclusion de stabilité biomécanique ne peut en être tirée.
+
+### Décision
+
+Aucun des huit mouvements originaux n'a été retouché. Aucun candidat n'a été fusionné. La prochaine expérimentation autorisée reste strictement isolée : étudier une contribution discrète des clavicules/omoplates dans la mobilité des épaules, puis comparer pose par pose à l'original. Pour les jumping jacks, poursuivre l'inspection ciblée avant d'envisager la moindre retouche. Le naturel global n'est pas déclaré validé.
