@@ -12,6 +12,7 @@ on:
       - 'tools/motion-review/contact-analysis.cjs'
       - 'tools/motion-review/contact-summary.cjs'
       - 'tools/motion-review/all-exercises-review.cjs'
+      - 'tools/motion-review/targeted-review.cjs'
       - 'tools/motion-review/coach-lab-review.html'
       - 'assets/coach/coach.glb'
       - '.github/workflows/coach-motion-candidate-review.yml'
@@ -64,6 +65,8 @@ jobs:
         run: node tools/motion-review/contact-summary.cjs
       - name: Capture all original exercise cycles
         run: node tools/motion-review/all-exercises-review.cjs
+      - name: Capture targeted original movement phases at 20 fps
+        run: node tools/motion-review/targeted-review.cjs
       - name: Archive comparison frames
         uses: actions/upload-artifact@v4
         with:
@@ -79,6 +82,8 @@ jobs:
             docs/development/motion-review/foot-contact-summary.json
             docs/development/motion-review/all-*.jpg
             docs/development/motion-review/all-exercises-visual-review.json
+            docs/development/motion-review/target-*.jpg
+            docs/development/motion-review/targeted-motion-review.json
             .cache/motion-review/candidate.json
           if-no-files-found: error
           retention-days: 14
