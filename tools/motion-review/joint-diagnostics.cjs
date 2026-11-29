@@ -60,7 +60,10 @@ const path = require('node:path');
         jumpingjacks: [['Bip01_L_UpperArm',0.98],['Bip01_L_Forearm',0.98],['Bip01_R_UpperArm',0.98],['Bip01_R_Calf',2.85]],
         mountainclimber: [['Bip01_L_Thigh',0.05],['Bip01_L_Calf',0.05],['Bip01_R_Thigh',2.05],['Bip01_R_Calf',2.05]],
         fentes: [['Bip01_R_Thigh',0.05],['Bip01_R_Calf',0.05],['Bip01_R_Foot',0.25],['Bip01_L_Calf',5.05]],
-        etirementdos: [['Bip01_L_Forearm',1.45],['Bip01_R_Forearm',1.45]]
+        etirementdos: [['Bip01_L_Forearm',1.45],['Bip01_R_Forearm',1.45]],
+        mobiliteepaules: [['Bip01_L_Clavicle',1.5],['Bip01_R_Clavicle',1.5],['Bip01_L_UpperArm',3],['Bip01_R_UpperArm',3],['Bip01_L_Forearm',3],['Bip01_R_Forearm',3]],
+        squat: [['Bip01_L_Thigh',2.5],['Bip01_L_Calf',2.5],['Bip01_L_Forearm',1.25],['Bip01_R_Forearm',1.25]],
+        pompes: [['Bip01_L_UpperArm',2.5],['Bip01_R_UpperArm',2.5],['Bip01_L_Forearm',2.5],['Bip01_R_Forearm',2.5]]
       };
       const criticalTrackWindows = Object.fromEntries(Object.entries(criticalWindows).map(([exercise,items]) => {
         lab.select(exercise);
