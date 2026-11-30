@@ -1,0 +1,57 @@
+name: PARISFIT — isolation Auth locale
+
+on:
+  push:
+    branches:
+      - docs/parisfit-consent-sync-contract
+    paths:
+      - "supabase-auth.js"
+      - "supabase-auth-config.mjs"
+      - "supabase-auth.local.example.mjs"
+      - "supabase/config.toml"
+      - "tests/supabase-auth-*.cjs"
+      - "service-worker.js"
+      - ".github/workflows/supabase-auth-local.yml"
+  pull_request:
+    paths:
+      - "supabase-auth.js"
+      - "supabase-auth-config.mjs"
+      - "supabase-auth.local.example.mjs"
+      - "supabase/config.toml"
+      - "tests/supabase-auth-*.cjs"
+      - "service-worker.js"
+      - ".github/workflows/supabase-auth-local.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  local-auth-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify local and production target isolation
+        run: node tests/supabase-auth-config.cjs
+      - name: Verify Supabase Auth application contract
+        run: node tests/supabase-auth-contract.cjs
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check service-worker.js
+          node --input-type=module --check < supabase-auth.js
+          node --input-type=module --check < supabase-auth-config.mjs
+      - name: Validate local Supabase config
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          with open("supabase/config.toml", "rb") as config_file:
+              config = tomllib.load(config_file)
+          assert config["auth"]["email"]["enable_confirmations"] is True
+          assert config["local_smtp"]["enabled"] is True
+          assert config["local_smtp"]["port"] == 54324
+          assert config["db"]["migrations"]["enabled"] is False
+          print("PASS: local Auth confirmations, Mailpit and migration isolation")
+          PY
