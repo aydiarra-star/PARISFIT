@@ -8,7 +8,7 @@ const registry=JSON.parse(fs.readFileSync('animation-validation-registry.json','
 assert.equal(registry.assetSHA256,hash);
 assert(registry.clips.every(c=>c.status==='non évaluée'&&c.reviewer===null&&c.validationDate===null&&c.report===null),'No professional approval may be fabricated');
 const runtime=fs.readFileSync('coach-3d.js','utf8');
-assert(runtime.includes("fetch('./assets/coach/coach-animation.glb')"));
+assert(runtime.includes("fetch('./assets/coach/coach.glb')"));
 assert(runtime.includes('actual.length!==8'));
 assert(!runtime.includes('function allowed()'));
 assert(!runtime.includes('function lock()'));
@@ -19,7 +19,7 @@ for(const id of ['coach-stage-toggle','coach-stage-reset','coach-stage-step','co
  assert(tag&&!/\sdisabled(?:\s|>|=)/.test(tag),id+' must not be hard-disabled in HTML');
 }
 if(fs.existsSync('.cache/public')){
- const pub=fs.readFileSync('.cache/public/assets/coach/coach-animation.glb');
+ const pub=fs.readFileSync('.cache/public/assets/coach/coach.glb');
  assert.equal(crypto.createHash('sha256').update(pub).digest('hex'),hash);
  const publicGltf=JSON.parse(pub.subarray(20,20+pub.readUInt32LE(12)));
  assert.deepEqual(publicGltf.animations.map(c=>c.name).sort(),expected);
