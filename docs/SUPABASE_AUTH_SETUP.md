@@ -33,7 +33,9 @@ Dans Authentication → Providers → Email :
 
 ## Protection des données
 
-Les tables métier ont la RLS activée et les accès anonymes sont révoqués. Les données existantes du navigateur ne sont pas transférées au moment de la connexion. Le profil, les habitudes, le journal, le ressenti et les activités restent locaux tant qu'un chantier de synchronisation séparé, avec consentements explicites, n'est pas implémenté.
+La présence du projet Supabase ne prouve pas que des tables métier sont créées ou correctement protégées. Leur inventaire, les grants, la RLS, les policies, les vues et les fonctions doivent être inspectés avant toute synchronisation. Cette vérification n'a pas encore pu être effectuée.
+
+Les données existantes du navigateur ne sont pas transférées au moment de la connexion. Le profil, les habitudes, l'hydratation, le journal et le ressenti restent locaux tant qu'un chantier de synchronisation séparé, avec consentements explicites, n'est pas implémenté et vérifié.
 
 Aucune donnée santé, activité, humeur ou conversation n'est envoyée à un modèle IA par cette intégration d'authentification.
 
