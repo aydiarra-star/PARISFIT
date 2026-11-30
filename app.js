@@ -53,6 +53,7 @@ $("#modal-content").addEventListener("click",e=>{if(e.target.id==="sos-breath")b
 let parisfitSupabaseClient = null;
 let parisfitAuthUser = null;
 let parisfitAuthReady = false;
+let parisfitAuthLoading = false;
 let parisfitAuthUnavailable = false;
 let parisfitPasswordRecovery = false;
 let parisfitAuthMessage = "";
@@ -60,8 +61,8 @@ let parisfitAuthMessage = "";
 function renderAccountPanel(){
  const panel=$("#account-panel");if(!panel)return;
  if(!parisfitAuthReady){
-  panel.innerHTML='<p class="account-status">Connexion sécurisée : '+(parisfitAuthUnavailable?'service indisponible pour le moment.':'initialisation…')+'</p>';
-  if(parisfitAuthUnavailable)panel.innerHTML+='<p class="account-note">La connexion nécessite Internet. Tes données locales restent accessibles.</p>';
+  panel.innerHTML='<p class="account-status">Connexion sécurisée : '+(parisfitAuthUnavailable?'service indisponible pour le moment.':parisfitAuthLoading?'initialisation…':'prête à initialiser')+'</p>';
+  if(parisfitAuthUnavailable)panel.innerHTML+='<p class="account-note">La connexion nécessite Internet. Tes données locales restent accessibles.</p><button type="button" class="outline" data-auth-action="retry">Réessayer</button>';
   return;
  }
  const status=parisfitAuthMessage?'<p class="account-status" role="status">'+escape(parisfitAuthMessage)+'</p>':'';
@@ -81,6 +82,8 @@ function renderAccountPanel(){
  '<p class="account-note">La confirmation de l’adresse e-mail peut être demandée. La création du compte ne transfère aucune donnée locale.</p>';
 }
 async function initParisfitAuth(){
+ if(parisfitAuthReady||parisfitAuthLoading)return;
+ parisfitAuthLoading=true;parisfitAuthUnavailable=false;renderAccountPanel();
  try{
   const authModule=await import("./supabase-auth.js");
   parisfitSupabaseClient=await authModule.createParisfitSupabaseClient();
@@ -96,10 +99,13 @@ async function initParisfitAuth(){
  }catch{
   parisfitAuthUnavailable=true;
   parisfitAuthReady=false;
+ }finally{
+  parisfitAuthLoading=false;
  }
  renderAccountPanel();
 }
 async function parisfitAuthAction(action){
+ if(action==="retry"){initParisfitAuth();return;}
  if(!parisfitSupabaseClient){toast("Connexion momentanément indisponible.");return;}
  const email=$("#auth-email")?.value.trim().toLowerCase()||"";
  const password=$("#auth-password")?.value||"";
@@ -107,11 +113,12 @@ async function parisfitAuthAction(action){
  parisfitAuthMessage="";
  if(action!=="signout"&&action!=="reset"&&action!=="update-password"&&(!email||!/^\S+@\S+\.\S+$/.test(email))){parisfitAuthMessage="Saisis une adresse e-mail valide.";renderAccountPanel();return;}
  if((action==="signup"||action==="signin")&&password.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
+ if(action==="reset"&&!email){parisfitAuthMessage="Saisis ton adresse e-mail pour recevoir un lien de réinitialisation.";renderAccountPanel();return;}
+ const newPassword=$("#auth-new-password")?.value||"";
+ if(action==="update-password"&&newPassword.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
  const panel=$("#account-panel");if(panel)panel.setAttribute("aria-busy","true");
  try{
   if(action==="update-password"){
-   const newPassword=$("#auth-new-password")?.value||"";
-   if(newPassword.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
    const {error}=await parisfitSupabaseClient.auth.updateUser({password:newPassword});
    if(error)throw error;
    parisfitPasswordRecovery=false;
@@ -127,7 +134,6 @@ async function parisfitAuthAction(action){
    parisfitAuthUser=data.user||data.session?.user||null;
    parisfitAuthMessage="Connexion réussie.";
   }else if(action==="reset"){
-   if(!email){parisfitAuthMessage="Saisis ton adresse e-mail pour recevoir un lien de réinitialisation.";renderAccountPanel();return;}
    const {error}=await parisfitSupabaseClient.auth.resetPasswordForEmail(email,{redirectTo});
    if(error)throw error;
    parisfitAuthMessage="Si un compte correspond à cette adresse, un e-mail de réinitialisation va être envoyé.";
@@ -153,13 +159,15 @@ $("#modal-content").addEventListener("click",e=>{
  const button=e.target.closest("[data-auth-action]");
  if(button){e.preventDefault();parisfitAuthAction(button.dataset.authAction);}
 });
+$("#modal-content").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&(e.target.id==="auth-email"||e.target.id==="auth-password")){e.preventDefault();parisfitAuthAction("signin");}
+});
 
-function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Les données de cette version restent dans le stockage local de ce navigateur. La connexion à un compte ne les synchronise pas automatiquement.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div><section class="account-panel" id="account-panel" aria-live="polite"><p class="account-status">Préparation de la connexion…</p></section>');renderAccountPanel();}
+function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Les données de cette version restent dans le stockage local de ce navigateur. La connexion à un compte ne les synchronise pas automatiquement.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div><section class="account-panel" id="account-panel" aria-live="polite"><p class="account-status">Préparation de la connexion…</p></section>');renderAccountPanel();initParisfitAuth();}
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==='export-data'){try{const raw=storage.getItem(KEY)||'{}';const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='parisfit-donnees-locales.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{toast('Export impossible : stockage indisponible.');}}});
 $("#settings").onclick=settings;$("#profile").onclick=settings;
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==="save-profile"){if(!canEdit())return;data.name=$("#name").value.trim();const stored=save();render();$("#modal").close();if(stored)toast("Préférences enregistrées.")}if(e.target.id==="clear-data"&&confirm("Effacer les données PARISFIT sur cet appareil ?")){if(!PARISFIT_STATE.clear(storage)){toast('Effacement impossible : stockage indisponible.');return;}data=PARISFIT_STATE.fresh();storageIssue=null;render();$("#modal").close();toast("Données locales effacées.")}});
 render();
-initParisfitAuth();
 /* ===== COACH IA PARISFIT — ajout premium, interface existante préservée ===== */
 const coachExercises=PARISFIT_DEMO.exercises;
 const coachAnim={squat:"coach-squat",pushup:"coach-pushup",plank:"coach-plank",lunge:"coach-lunge",jumpingjack:"coach-jumpingjack",mountainclimber:"coach-mountain",stretch:"coach-stretch",shoulders:"coach-shoulders"};
