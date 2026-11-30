@@ -1,6 +1,8 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 (async () => {
   const { resolveParisfitSupabaseConfig } = await import("../supabase-auth-config.mjs");
+  assert.equal(fs.existsSync("local-dev/supabase/migrations"), false, "local Auth stack must not inherit remote migration files");
   const production = resolveParisfitSupabaseConfig("parisfit.onrender.com");
   assert.equal(production.url, "https://iscgjhkzzpmrjexwxhpz.supabase.co");
   assert.match(production.publishableKey, /^sb_publishable_/);
