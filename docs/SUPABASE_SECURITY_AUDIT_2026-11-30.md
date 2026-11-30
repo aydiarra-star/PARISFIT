@@ -119,3 +119,16 @@ L'audit initial était en lecture seule. La migration corrective a depuis été 
 - Aucune vérification du paramétrage SMTP ou des URL Auth dans le Dashboard.
 - Aucune donnée utilisateur métier n'était présente dans les tables au moment de l'inspection.
 - Cet audit ne constitue pas une certification juridique, un audit de conformité RGPD ou un audit externe.
+
+
+## 10. Tests d'isolation RLS — 30 novembre 2026
+
+Des tests SQL temporaires ont été exécutés sur le projet PARISFIT en simulant deux identités distinctes sous le rôle PostgreSQL `authenticated`, avec les claims JWT `request.jwt.claim.sub`. Les comptes et données de test ont été créés dans une transaction explicitement annulée.
+
+Résultats :
+- Identité A : 19 contrôles négatifs réussis ; aucune lecture, modification ou suppression des lignes de B dans les sept tables.
+- Identité B : 26 contrôles réussis ; accès à ses propres lignes dans les sept tables, aucune lecture des lignes de A, aucune modification/suppression des lignes de A dans les six tables CRUD.
+- Registre de consentement : UPDATE/DELETE et insertion des colonnes `id`/`decided_at` refusés par privilèges ; insertion de `granted` autorisée.
+- Après rollback, aucun des deux utilisateurs de test ne subsiste dans `auth.users`.
+
+Ces tests simulent les rôles et claims PostgreSQL comme dans une requête Supabase ; ils ne remplacent pas encore un test bout en bout avec deux comptes réels, deux sessions Auth et le client PARISFIT.
