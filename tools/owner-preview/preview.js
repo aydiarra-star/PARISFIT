@@ -20,6 +20,24 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=tru
 const clock=new T.Clock();renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);if(action&&!paused){mixer.update(dt*Number($('#speed').value));$('#time').value=action.time/action.getClip().duration;}orbit.update();renderer.render(scene,camera);});
 // Read-only diagnostics: tests verify actual bone movement, not merely a timer.
 window.inspectPreview=()=>({active,paused,time:action?.time,clips:clips?.map(c=>c.name),bones:model?(()=>{model.updateMatrixWorld(true);const a=[];model.traverse(o=>{if(o.isBone)a.push(o.getWorldPosition(new T.Vector3()).toArray());});return a;})():[]});
+
+// Read-only anatomical rig audit. Presence and track coverage are reported separately;
+// a named bone alone is not evidence of valid scapulothoracic motion.
+const scapulaPattern=/(scapula|scapular|omoplate|shoulderblade)/i;
+function inspectRig(){
+ const bones=[];
+ model?.traverse(o=>{if(o.isBone)bones.push({name:o.name,parent:o.parent?.name||null});});
+ const shoulderClip=clips?.find(c=>c.name==='mobiliteepaules');
+ const tracks=shoulderClip?.tracks||[];
+ const scapulaBones=bones.filter(b=>scapulaPattern.test(b.name));
+ const scapulaTracks=tracks.filter(t=>scapulaPattern.test(t.name)).map(t=>t.name);
+ const animatedScapulaTracks=tracks.filter(t=>scapulaPattern.test(t.name)&&Array.from(t.values).some((v,i,a)=>i>0&&Math.abs(v-a[0])>1e-6)).map(t=>t.name);
+ return {boneCount:bones.length,bones,scapulaBones,shoulderClip:shoulderClip?.name||null,scapulaTracks,animatedScapulaTracks,clavicleTracks:tracks.filter(t=>/clavicle/i.test(t.name)).map(t=>t.name)};
+}
+window.inspectRig=inspectRig;
+const rigAudit=inspectRig();
+$('#rig-audit').textContent='Audit du rig · '+rigAudit.boneCount+' os inspectés · scapulas dédiées : '+(rigAudit.scapulaBones.length?'détectées':'non détectées')+' · pistes scapulaires : '+(rigAudit.scapulaTracks.length?'présentes':'non détectées')+'. Diagnostic technique uniquement, sans validation biomécanique.';
+
 const key='parisfit-owner-visual-reviews-v1';let reviews=[],valid=true;
 try{const raw=localStorage.getItem(key);if(raw!==null){reviews=JSON.parse(raw);if(!Array.isArray(reviews)||reviews.some(r=>!r||typeof r.notes!=='string'||typeof r.exercise!=='string'||typeof r.at!=='string'))throw Error('format');}}catch{valid=false;$('#saved').textContent='Stockage inaccessible ou données illisibles : aucune donnée écrasée. Exportez avant effacement.';}
 function render(){ $('#reviews').replaceChildren();if(valid)for(const r of reviews){const li=document.createElement('li');li.textContent=`${r.at} · ${names[r.exercise]||r.exercise} : ${r.notes}`;$('#reviews').append(li);}}render();
