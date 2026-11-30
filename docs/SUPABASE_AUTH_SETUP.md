@@ -69,6 +69,28 @@ Sécurité : ne jamais transmettre le mot de passe SMTP, une clé API ou un jeto
 Pour un test strictement local, Supabase CLI avec Mailpit est une alternative sans envoi réel : les e-mails sont capturés localement. Cela ne valide toutefois pas la délivrabilité vers les deux boîtes réelles.
 
 
+### Démarrer le mode local sans risque
+
+Le dépôt fournit désormais un sélecteur de cible fermé par défaut :
+
+- sur le site hébergé, le client utilise exclusivement le projet PARISFIT hébergé ;
+- sur `localhost`, `127.0.0.1` ou `::1`, le client exige un fichier local séparé ;
+- si ce fichier manque ou si son URL n'est pas exactement `http://127.0.0.1:54321`, l'initialisation échoue au lieu de basculer silencieusement vers le projet hébergé.
+
+Procédure (sur un ordinateur avec Docker ou un runtime compatible) :
+
+1. Installer Supabase CLI et Docker Desktop/OrbStack/Podman.
+2. À la racine du dépôt, exécuter `supabase start`.
+3. Exécuter `supabase status` et relever l'API URL locale et la clé publishable/anon locale (jamais une clé `service_role` ou `sb_secret_*`).
+4. Copier `supabase-auth.local.example.mjs` en `supabase-auth.local.mjs`, puis y reporter les valeurs locales. Le fichier réel est ignoré par Git.
+5. Dans un terminal, lancer `python3 -m http.server 8000`, puis ouvrir `http://127.0.0.1:8000`.
+6. Ouvrir Mailpit à `http://127.0.0.1:54324`. Les confirmations et récupérations sont capturées localement et ne sont pas envoyées.
+7. Tester les deux adresses QA, les liens de confirmation, la connexion, la restauration de session, la déconnexion et la récupération du mot de passe.
+
+La configuration locale active `auth.email.enable_confirmations = true` et Mailpit. Elle désactive volontairement l'application automatique des migrations locales (`db.migrations.enabled = false`) : le dépôt ne contient pas encore les deux migrations de base qui ont créé les tables métier du projet hébergé. Ainsi, les essais actuels couvrent **les flux Supabase Auth uniquement**, pas les tables métier ni les règles RLS locales. Ne pas lancer `supabase db push --remote`, `supabase config push` ni aucune commande distante dans le cadre de ce test.
+
+Pour revenir à la production, il suffit d'ouvrir le site hébergé : le fichier local est ignoré et n'est jamais chargé hors de localhost. Aucun changement de cible n'est enregistré dans le compte utilisateur ni dans le stockage du navigateur.
+
 ### Parcours temporaire sans nom de domaine : Supabase local + Mailpit
 
 Tant qu'aucun domaine expéditeur n'est contrôlé, ne pas configurer Resend et ne pas acheter de domaine uniquement pour débloquer les tests.
