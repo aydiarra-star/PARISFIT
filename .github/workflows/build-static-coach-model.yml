@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths-ignore:
       - "assets/coach/coach-static.glb"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "assets/coach/coach-static.glb"
   workflow_dispatch:
 
 permissions:
@@ -48,6 +52,7 @@ jobs:
           PY
 
       - name: Commit generated static model
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           if git diff --quiet -- assets/coach/coach-static.glb; then
             echo "Static model is already up to date."
