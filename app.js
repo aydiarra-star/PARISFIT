@@ -68,6 +68,19 @@ function coachInit(){
   $("#coach-chat-send").onclick=coachChatSend;
   $("#coach-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter")coachChatSend();});
   $("#coach-settings").onclick=settings;
+  const previewButton=$("#coach-pr13-toggle"),previewFrame=$("#coach-pr13-frame"),previewPanel=$("#coach-pr13-embed"),previewStatus=$("#coach-pr13-status");
+  previewButton.onclick=()=>{
+    const opening=previewPanel.hidden;
+    previewPanel.hidden=!opening;
+    previewButton.setAttribute("aria-expanded",String(opening));
+    previewButton.textContent=opening?"Masquer le coach 3D":"Afficher le coach 3D";
+    if(opening){
+      if(!previewFrame.src)previewFrame.src="https://parisfit-coach-review-nihw.onrender.com/";
+      previewStatus.textContent="Chargement de la prévisualisation 3D…";
+      previewPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }else previewStatus.textContent="Prévisualisation masquée. Elle reste disponible dans cet écran.";
+  };
+  previewFrame.addEventListener("load",()=>{previewStatus.textContent="Prévisualisation intégrée chargée. Les contrôles et les retours visuels sont disponibles dans le cadre.";});
   $$("[data-view='coach']").forEach(b=>b.addEventListener("click",renderCoachStats));
   $$("[data-q]").forEach(b=>b.onclick=()=>coachQuick(b.dataset.q));
   $$("[data-filter]").forEach(b=>b.onclick=function(){$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===this));renderCoachExercises(this.dataset.filter);});
