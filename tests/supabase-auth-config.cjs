@@ -13,6 +13,10 @@ const assert = require("node:assert/strict");
     SUPABASE_URL: "http://127.0.0.1:54321",
     SUPABASE_PUBLISHABLE_KEY: "PASTE_LOCAL_PUBLISHABLE_OR_ANON_KEY_HERE"
   }), /real local Supabase/);
+  assert.throws(() => resolveParisfitSupabaseConfig("localhost", {
+    SUPABASE_URL: "http://127.0.0.1:54321",
+    SUPABASE_PUBLISHABLE_KEY: "sb_secret_must_never_be_used_in_browser"
+  }), /real local Supabase/);
   const local = resolveParisfitSupabaseConfig("localhost", {
     SUPABASE_URL: "http://127.0.0.1:54321/",
     SUPABASE_PUBLISHABLE_KEY: "local-test-key"
