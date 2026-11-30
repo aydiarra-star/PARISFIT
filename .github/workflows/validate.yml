@@ -83,6 +83,19 @@ jobs:
         run: |
           python3 tools/owner-preview/build_demo.py
           python3 tests/owner-demo-isolated.py
+      - name: Test navigateur du rig et de l’audit scapulaire isolés
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/owner-preview
+          python3 tools/owner-preview/serve.py > .cache/owner-preview/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --silent --fail --user "owner:$(cat .cache/owner-preview-access.txt)" http://127.0.0.1:3012/ >/dev/null; then break; fi
+            sleep 0.25
+          done
+          curl --silent --fail --user "owner:$(cat .cache/owner-preview-access.txt)" http://127.0.0.1:3012/ >/dev/null
+          CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" OWNER_PREVIEW_REPORT_DIR=.cache/owner-preview node tests/owner-preview.cjs
       - name: Test navigateur du Coach animé isolé
         run: |
           set -euo pipefail
@@ -146,6 +159,7 @@ jobs:
             .cache/phase24/browser-report.json
             .cache/phase24/migration-report.json
             .cache/phase18-browser-ci.log
+            .cache/owner-preview/browser-report.json
   blender-control:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_authoring == true }}
     # Public licensed fixtures ONLY. Never upload personal capture to this workflow.
