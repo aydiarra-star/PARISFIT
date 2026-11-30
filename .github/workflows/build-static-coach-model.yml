@@ -1,0 +1,65 @@
+name: Build public static coach model
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "assets/coach/coach-static.glb"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "assets/coach/coach-static.glb"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parisfit-static-coach-model
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build allowlisted geometry-only public asset
+        run: |
+          python3 tools/animation-lock/build_public.py
+          test -s .cache/public/assets/coach/coach-static.glb
+          cp .cache/public/assets/coach/coach-static.glb assets/coach/coach-static.glb
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          p = Path("assets/coach/coach-static.glb")
+          raw = p.read_bytes()
+          assert raw[:4] == b"glTF" and struct.unpack_from("<I", raw, 4)[0] == 2
+          n = struct.unpack_from("<I", raw, 12)[0]
+          doc = json.loads(raw[20:20+n])
+          assert "animations" not in doc, "Public static model must not contain animation clips"
+          assert doc.get("meshes") and doc.get("skins"), "Static model must retain the skinned human mesh"
+          print(f"PASS: geometry-only GLB, {len(raw)} bytes, {len(doc['meshes'])} meshes")
+          PY
+
+      - name: Commit generated static model
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- assets/coach/coach-static.glb; then
+            echo "Static model is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/coach/coach-static.glb
+          git commit -m "build(coach): publish geometry-only static model"
+          git push origin HEAD:main
