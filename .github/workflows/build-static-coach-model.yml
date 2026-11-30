@@ -60,6 +60,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/coach/coach-static.glb
+          git add -f assets/coach/coach-static.glb
+          git diff --cached --quiet && { echo 'ERROR: generated static model was not staged'; exit 1; }
           git commit -m "build(coach): publish geometry-only static model"
           git push origin HEAD:main
