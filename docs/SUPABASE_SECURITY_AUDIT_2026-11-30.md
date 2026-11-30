@@ -2,7 +2,7 @@
 
 Date : 30 novembre 2026  
 Projet : `iscgjhkzzpmrjexwxhpz` — PARISFIT, région `eu-west-3`  
-Portée : inspection en lecture seule du schéma, des migrations, des privilèges, des policies RLS, des fonctions, vues et triggers. Aucun SQL de modification n'a été exécuté.
+Portée initiale : inspection en lecture seule du schéma, des migrations, des privilèges, des policies RLS, des fonctions, vues et triggers. Un contrôle de remédiation a ensuite été effectué après application de la migration `20261130172254_parisfit_harden_table_privileges_and_consent_history`.
 
 ## 1. État de la base
 
@@ -40,7 +40,7 @@ La migration initiale a accordé CRUD à `authenticated`, mais les privilèges s
 
 ## 3. Constat critique — privilèges par défaut trop permissifs
 
-Les privilèges par défaut du schéma `public` accordent actuellement à `anon` et `authenticated` tous les privilèges sur les futures tables et séquences, ainsi que EXECUTE sur les futures fonctions, pour les objets créés sous les propriétaires `postgres` et `supabase_admin`.
+Lors de l'audit initial, les privilèges par défaut du schéma `public` accordaient à `anon` et `authenticated` des droits excessifs sur les futurs objets créés sous `postgres` et `supabase_admin`.
 
 Les tables métier actuelles ont été explicitement nettoyées pour `anon`, mais cette configuration par défaut pourrait réintroduire des droits trop larges lors d'une future migration.
 
@@ -77,7 +77,30 @@ Le contrôle de projet a terminé les catégories security, performance et healt
 
 Ce résultat automatisé ne neutralise pas les constats de privilèges ci-dessus : le contrôle manuel des ACL a identifié des droits TRUNCATE et des privilèges par défaut que le rapport d'advisors n'a pas signalés.
 
-## 7. Remédiations proposées — non appliquées
+## 7. Remédiations et suivi du 30 novembre 2026
+
+La migration `20261130172254_parisfit_harden_table_privileges_and_consent_history` est enregistrée dans l'historique Supabase et son SQL est versionné dans `supabase/migrations/`.
+
+Résultats vérifiés après application :
+- sur les sept tables métier, `authenticated` ne peut plus exécuter TRUNCATE, REFERENCES ou TRIGGER ; RLS reste activée partout ;
+- le registre de consentement n'autorise plus UPDATE ni DELETE pour `authenticated` ;
+- `authenticated` peut insérer uniquement `user_id`, `purpose`, `granted`, `policy_version`, pas `id` ni `decided_at` ;
+- l'unicité empêchant les décisions successives a été retirée ;
+- l'advisor Supabase de sécurité a retourné zéro finding.
+
+### Privilèges par défaut de `supabase_admin`
+
+Les ACL par défaut de `supabase_admin` dans `public` restent visibles et ne sont **pas** un correctif manquant à exécuter manuellement. La documentation officielle Supabase précise que `supabase_admin` est un rôle interne réservé, que `postgres` ne peut pas modifier ses privilèges par défaut et qu'il ne faut pas essayer de s'octroyer son appartenance. Le contrôle de ce projet n'a trouvé aucun objet appartenant à `supabase_admin` dans `public`; les extensions installées sont dans `extensions`, `vault` ou `pg_catalog`. Les nouveaux objets applicatifs doivent être créés par `postgres` via les migrations, et les extensions doivent être installées hors de `public` lorsque leur documentation le permet.
+
+Référence : [Supabase KB — Can't change the default privileges of supabase_admin in the public schema](https://supabase.com/kb/troubleshooting/cant-change-the-default-privileges-of-supabase_admin-in-the-public-schema-448af9).
+
+## 8. Points restant à faire
+
+- Tests d'accès avec deux vrais comptes distincts et vérification des révocations/réaccords en conditions réelles ;
+- revoir le modèle métier et les consentements avant toute synchronisation ;
+- vérifier les privilèges de chaque nouvel objet créé par les migrations.
+
+## 9. Limites
 
 Avant d'exposer ces tables à l'application :
 1. Révoquer `TRUNCATE`, `REFERENCES` et `TRIGGER` à `authenticated` sur les tables métier existantes.
@@ -88,7 +111,7 @@ Avant d'exposer ces tables à l'application :
 6. Ajouter les finalités et tables manquantes uniquement après décision produit sur les catégories et après tests.
 7. Tester les policies avec deux comptes distincts et vérifier qu'un compte ne peut ni lire, ni modifier, ni supprimer les données de l'autre.
 
-**Ces remédiations ne sont pas appliquées à la base de production dans le cadre de cet audit.** Elles doivent être préparées comme migration versionnée, testées, relues et explicitement validées avant exécution.
+L'audit initial était en lecture seule. La migration corrective a depuis été appliquée et contrôlée. Les tests avec deux sessions utilisateurs distinctes restent à réaliser avant toute synchronisation.
 
 ## 8. Limites
 
