@@ -157,3 +157,19 @@ main{max-width:1250px;padding-bottom:115px}.view{padding-top:24px}.topbar{border
 /* Neutral/real data labels must fit the same mobile cards as numeric examples. */
 .today-stats > article{min-width:0}.energy-value{max-width:100%;white-space:normal;overflow-wrap:anywhere}.vitality-meta{min-width:0}.vitality-delta{font-size:14px;overflow-wrap:anywhere}.vitality-streak{white-space:normal}
 #storage-notice{padding:12px;border:1px solid #dca66b;border-radius:12px;background:#fff5e8;color:#65421f;font-size:14px;line-height:1.5}
+
+/* PR 13: coach 3D review embedded inside the main Coach screen. */
+.coach-pr13-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0 26px;box-shadow:var(--shadow)}
+.coach-pr13-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.coach-pr13-copy{max-width:760px}
+.coach-pr13-kicker{font-size:9px;font-weight:800;letter-spacing:1.35px;color:#c27d3d}
+.coach-pr13-copy h2{font:800 21px Arial,sans-serif;color:var(--g);margin:7px 0}
+.coach-pr13-copy p,.coach-pr13-status{font-size:11px;line-height:1.65;color:#718078}
+.coach-pr13-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.coach-pr13-actions button{min-height:44px;border:0;border-radius:10px;padding:11px 15px;background:var(--g);color:#fff;font-size:11px;font-weight:800}
+.coach-pr13-actions a{font-size:10px;font-weight:700;color:var(--g);white-space:nowrap}
+.coach-pr13-status{margin:12px 0 0}
+.coach-pr13-embed{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#edf3ee}
+.coach-pr13-embed[hidden]{display:none}
+.coach-pr13-embed iframe{display:block;width:100%;height:980px;border:0;background:#edf3ee}
+@media(max-width:720px){.coach-pr13-panel{padding:14px;border-radius:16px}.coach-pr13-head{display:grid;gap:12px}.coach-pr13-copy h2{font-size:18px}.coach-pr13-actions{display:grid;grid-template-columns:1fr}.coach-pr13-actions a{padding:7px 2px}.coach-pr13-embed iframe{height:1120px}}
