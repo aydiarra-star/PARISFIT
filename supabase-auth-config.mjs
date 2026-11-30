@@ -13,7 +13,7 @@ export function resolveParisfitSupabaseConfig(hostname, localConfig = null) {
   const url = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
   const publishableKey = String(localConfig.SUPABASE_PUBLISHABLE_KEY || "").trim();
   if (url !== LOCAL_API_URL) throw new Error("Local Supabase URL must be http://127.0.0.1:54321.");
-  if (!publishableKey || /replace|paste|placeholder/i.test(publishableKey)) {
+  if (!publishableKey || /replace|paste|placeholder/i.test(publishableKey) || /^(?:sb_secret_|service_role)/i.test(publishableKey) || publishableKey === PRODUCTION_CONFIG.publishableKey) {
     throw new Error("A real local Supabase publishable/anon key from supabase status is required.");
   }
   return Object.freeze({ url, publishableKey });
