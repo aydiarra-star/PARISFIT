@@ -83,6 +83,19 @@ jobs:
         run: |
           python3 tools/owner-preview/build_demo.py
           python3 tests/owner-demo-isolated.py
+      - name: Test navigateur du Coach animé isolé
+        run: |
+          set -euo pipefail
+          PORT=3013 COOKIE_SECURE=0 PARISFIT_DEMO_PASSWORD="$(cat .cache/owner-preview-access.txt)" python3 tools/owner-preview/demo_server.py > .cache/owner-demo-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:3013/ >/dev/null; then break; fi
+            sleep 0.25
+          done
+          curl --silent --fail http://127.0.0.1:3013/ >/dev/null
+          CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/owner-demo.cjs
+
       - name: Smoke test live Render preview authentication
         run: |
           set -euo pipefail
