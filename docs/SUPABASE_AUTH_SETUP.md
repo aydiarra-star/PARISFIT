@@ -29,7 +29,24 @@ Dans Authentication → Providers → Email :
 - Vérifier que le fournisseur Email est activé.
 - Garder la confirmation d'adresse e-mail activée.
 - Vérifier les modèles de confirmation et de récupération.
-- Configurer un SMTP fiable avant un lancement public : le service d'e-mail par défaut peut être soumis à des limites d'envoi.
+- Ne pas désactiver la confirmation pour contourner un problème d'envoi.
+
+## Configuration de l'envoi des e-mails (SMTP)
+
+Le SMTP intégré à Supabase est réservé aux essais : il peut refuser les destinataires qui ne font pas partie de l'équipe de l'organisation et son quota est limité. Pour tester les deux boîtes personnelles et, a fortiori, pour une mise en production, configurer un fournisseur SMTP externe.
+
+Procédure dans Supabase Dashboard :
+
+1. Choisir un fournisseur d'e-mails transactionnels compatible SMTP (par exemple Resend, Brevo, Postmark, Amazon SES ou SendGrid) et créer/configurer son compte.
+2. Vérifier un domaine d'expédition que l'on contrôle chez ce fournisseur. Configurer les enregistrements DNS SPF et DKIM recommandés ; ajouter DMARC.
+3. Créer ou récupérer les paramètres SMTP fournis : hôte, port, utilisateur, mot de passe et adresse expéditeur vérifiée.
+4. Dans le projet PARISFIT, ouvrir Authentication → Emails → SMTP Settings (ou Authentication → SMTP Settings selon la version du Dashboard), activer le SMTP personnalisé et saisir les paramètres.
+5. Garder la confirmation d'adresse activée. Ne pas augmenter les limites d'envoi pour un simple test à deux comptes.
+6. Faire un essai d'inscription puis vérifier la réception, le lien de confirmation et le retour vers le domaine PARISFIT.
+
+Sécurité : ne jamais transmettre le mot de passe SMTP, une clé API ou un jeton Supabase dans une conversation, un dépôt Git ou le code frontend. Saisir les secrets uniquement dans le Dashboard du fournisseur/Supabase ou dans un gestionnaire de secrets approprié. Désactiver le suivi des liens e-mail si le fournisseur réécrit les URLs de confirmation.
+
+Pour un test strictement local, Supabase CLI avec Mailpit est une alternative sans envoi réel : les e-mails sont capturés localement. Cela ne valide toutefois pas la délivrabilité vers les deux boîtes réelles.
 
 ## Protection des données
 
@@ -45,4 +62,4 @@ Aucune donnée santé, activité, humeur ou conversation n'est envoyée à un mo
 - Aucun compte utilisateur n'est créé automatiquement.
 - Aucun déploiement n'est effectué par cette branche.
 - Le chat reste local ; l'Edge Function Human Coach n'est pas déployée et aucun fournisseur IA n'est configuré.
-- Les URL de redirection doivent être vérifiées dans le Dashboard avant de tester les liens e-mail.
+- Les URL de redirection et le SMTP doivent être vérifiés dans le Dashboard avant de tester les liens e-mail.
