@@ -105,7 +105,7 @@ function coachFigure(id){
 function renderCoachStage(id){
  const x=coachExercises.find(e=>e.id===id)||coachExercises[0],index=coachExercises.findIndex(e=>e.id===x.id);
  $("#coach-stage-title").textContent=x.title;
- $("#coach-stage-subtitle").textContent="Modèle humain 3D statique · animation verrouillée";
+ $("#coach-stage-subtitle").textContent="Modèle humain 3D · animations expérimentales";
  // Keep the renderer mounted: switching exercises must not destroy its canvas.
  $("#coach-stage-visual").dataset.exercise=x.id;
  $("#coach-stage-desc").textContent=x.desc;
@@ -124,7 +124,7 @@ function renderCoachExercises(filter){
 }
 $("#workout-rec").onclick=()=>view("coach");
 let coachSessionIndex=-1;
-function coachStartSingleExercise(){const id=window.parisfitCoachExercise||"squat";renderCoachStage(id);toast("Instructions ouvertes. La démonstration animée reste verrouillée.");}
+function coachStartSingleExercise(){const id=window.parisfitCoachExercise||"squat";renderCoachStage(id);toast("Instructions ouvertes. Animation expérimentale disponible après chargement du modèle.");}
 function coachStartSession(){
  coachSessionIndex=0;renderCoachStage(coachExercises[0].id);$("#coach-stage-index").textContent="SÉANCE GUIDÉE · 1 / 5";
  $("#coach-stage-start").textContent="Exercice suivant →";
@@ -159,7 +159,7 @@ function coachQuick(q){
   coachChatAdd(map[q],true);coachChatReply(map[q]);
 }
 coachInit();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261127-29",{updateViaCache:"none"}).catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261130-31",{updateViaCache:"none"}).catch(()=>{}));
 // Reuse existing journeys; no duplicate pages or persisted illustrative measurements.
 $("#water-quick").onclick=()=>$("#water-add").click();
 $("#workout").onclick=()=>view("coach");
