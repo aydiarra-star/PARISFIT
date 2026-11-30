@@ -49,11 +49,103 @@ $("#journal").onclick=()=>{if(!canEdit())return;dialog('<p class="eyebrow">MON J
 $("#rest").onclick=()=>dialog('<div style="text-align:center"><div class="breath-orb">PAUSE</div><h2>Tu as le droit de ne rien faire.</h2><p>Profite d’une musique, d’un moment calme ou ferme simplement les yeux.</p></div>');
 $("#sos").onclick=()=>dialog('<p class="eyebrow">SOS CRAQUAGE</p><h2>On fait une pause ensemble.</h2><p>Tu n’as rien raté. Pose les épaules, relâche la mâchoire. Tu peux prendre ton temps.</p><div class="actions"><button class="primary" id="sos-breath">Faire trois respirations</button><button class="outline" id="sos-kind">Me parler avec douceur</button></div>');
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==="sos-breath")breath();if(e.target.id==="sos-kind")dialog('<div style="text-align:center"><div class="breath-orb">TU FAIS DE TON MIEUX</div><h2>Et c’est déjà important.</h2><p>Tu peux choisir une petite action, appeler quelqu’un ou simplement te reposer. Rien ne presse.</p></div>')});
-function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Dans cette première version, tes données sont conservées localement dans ce navigateur, sans synchronisation ni chiffrement. Évite les informations sensibles sur un appareil partagé.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div>')}
+
+let parisfitSupabaseClient = null;
+let parisfitAuthUser = null;
+let parisfitAuthReady = false;
+let parisfitAuthUnavailable = false;
+let parisfitAuthMessage = "";
+
+function renderAccountPanel(){
+ const panel=$("#account-panel");if(!panel)return;
+ if(!parisfitAuthReady){
+  panel.innerHTML='<p class="account-status">Connexion sécurisée : '+(parisfitAuthUnavailable?'service indisponible pour le moment.':'initialisation…')+'</p>';
+  if(parisfitAuthUnavailable)panel.innerHTML+='<p class="account-note">La connexion nécessite Internet. Tes données locales restent accessibles.</p>';
+  return;
+ }
+ const status=parisfitAuthMessage?'<p class="account-status" role="status">'+escape(parisfitAuthMessage)+'</p>':'';
+ if(parisfitAuthUser){
+  panel.innerHTML='<div class="account-heading"><span class="account-mark">✓</span><div><b>Compte connecté</b><small>'+escape(parisfitAuthUser.email||"Adresse vérifiée")+'</small></div></div>'+status+'<p class="account-note">Tes habitudes, ton journal et tes autres données existantes restent sur cet appareil. Rien n’est envoyé ni synchronisé automatiquement.</p><button type="button" class="outline" data-auth-action="signout">Se déconnecter</button>';
+  return;
+ }
+ panel.innerHTML='<div class="account-heading"><span class="account-mark">↗</span><div><b>Mon compte PARISFIT</b><small>Créer un compte ou retrouver ton espace</small></div></div>'+status+
+ '<div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" maxlength="254" placeholder="toi@exemple.com"></div>'+
+ '<div class="field"><label for="auth-password">Mot de passe</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="8 caractères minimum"></div>'+
+ '<div class="account-actions"><button type="button" class="primary" data-auth-action="signin">Se connecter</button><button type="button" class="outline" data-auth-action="signup">Créer mon compte</button></div>'+
+ '<button type="button" class="account-link" data-auth-action="reset">Mot de passe oublié ?</button>'+
+ '<p class="account-note">La confirmation de l’adresse e-mail peut être demandée. La création du compte ne transfère aucune donnée locale.</p>';
+}
+async function initParisfitAuth(){
+ try{
+  const authModule=await import("./supabase-auth.js");
+  parisfitSupabaseClient=await authModule.createParisfitSupabaseClient();
+  const {data,error}=await parisfitSupabaseClient.auth.getSession();
+  if(error)throw error;
+  parisfitAuthUser=data.session?.user||null;
+  parisfitAuthReady=true;
+  parisfitSupabaseClient.auth.onAuthStateChange((_event,session)=>{
+   parisfitAuthUser=session?.user||null;
+   if($("#account-panel"))renderAccountPanel();
+  });
+ }catch{
+  parisfitAuthUnavailable=true;
+  parisfitAuthReady=false;
+ }
+ renderAccountPanel();
+}
+async function parisfitAuthAction(action){
+ if(!parisfitSupabaseClient){toast("Connexion momentanément indisponible.");return;}
+ const email=$("#auth-email")?.value.trim().toLowerCase()||"";
+ const password=$("#auth-password")?.value||"";
+ const redirectTo=window.location.origin+window.location.pathname;
+ parisfitAuthMessage="";
+ if(action!=="signout"&&action!=="reset"&&(!email||!/^\S+@\S+\.\S+$/.test(email))){parisfitAuthMessage="Saisis une adresse e-mail valide.";renderAccountPanel();return;}
+ if((action==="signup"||action==="signin")&&password.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
+ const panel=$("#account-panel");if(panel)panel.setAttribute("aria-busy","true");
+ try{
+  if(action==="signup"){
+   const {data,error}=await parisfitSupabaseClient.auth.signUp({email,password,options:{emailRedirectTo:redirectTo}});
+   if(error)throw error;
+   parisfitAuthUser=data.session?.user||null;
+   parisfitAuthMessage=data.session?"Compte créé et connecté.":"Compte créé. Vérifie ta boîte e-mail pour confirmer ton adresse.";
+  }else if(action==="signin"){
+   const {data,error}=await parisfitSupabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   parisfitAuthUser=data.user||data.session?.user||null;
+   parisfitAuthMessage="Connexion réussie.";
+  }else if(action==="reset"){
+   if(!email){parisfitAuthMessage="Saisis ton adresse e-mail pour recevoir un lien de réinitialisation.";renderAccountPanel();return;}
+   const {error}=await parisfitSupabaseClient.auth.resetPasswordForEmail(email,{redirectTo});
+   if(error)throw error;
+   parisfitAuthMessage="Si un compte correspond à cette adresse, un e-mail de réinitialisation va être envoyé.";
+  }else if(action==="signout"){
+   const {error}=await parisfitSupabaseClient.auth.signOut();
+   if(error)throw error;
+   parisfitAuthUser=null;
+   parisfitAuthMessage="Tu es déconnecté.";
+  }
+ }catch(error){
+  const message=String(error?.message||"");
+  if(/invalid login credentials/i.test(message))parisfitAuthMessage="Adresse e-mail ou mot de passe incorrect.";
+  else if(/already registered|user already exists/i.test(message))parisfitAuthMessage="Un compte existe déjà. Essaie de te connecter.";
+  else if(/password/i.test(message))parisfitAuthMessage="Le mot de passe ne respecte pas les règles demandées.";
+  else if(/redirect|url/i.test(message))parisfitAuthMessage="Adresse de retour non autorisée. La configuration des URL Supabase doit être vérifiée.";
+  else parisfitAuthMessage="Impossible de terminer cette action. Vérifie ta connexion et réessaie.";
+ }
+ if(panel)panel.removeAttribute("aria-busy");
+ renderAccountPanel();
+}
+$("#modal-content").addEventListener("click",e=>{
+ const button=e.target.closest("[data-auth-action]");
+ if(button){e.preventDefault();parisfitAuthAction(button.dataset.authAction);}
+});
+
+function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Les données de cette version restent dans le stockage local de ce navigateur. La connexion à un compte ne les synchronise pas automatiquement.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div><section class="account-panel" id="account-panel" aria-live="polite"><p class="account-status">Préparation de la connexion…</p></section>');renderAccountPanel();}
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==='export-data'){try{const raw=storage.getItem(KEY)||'{}';const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='parisfit-donnees-locales.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{toast('Export impossible : stockage indisponible.');}}});
 $("#settings").onclick=settings;$("#profile").onclick=settings;
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==="save-profile"){if(!canEdit())return;data.name=$("#name").value.trim();const stored=save();render();$("#modal").close();if(stored)toast("Préférences enregistrées.")}if(e.target.id==="clear-data"&&confirm("Effacer les données PARISFIT sur cet appareil ?")){if(!PARISFIT_STATE.clear(storage)){toast('Effacement impossible : stockage indisponible.');return;}data=PARISFIT_STATE.fresh();storageIssue=null;render();$("#modal").close();toast("Données locales effacées.")}});
 render();
+initParisfitAuth();
 /* ===== COACH IA PARISFIT — ajout premium, interface existante préservée ===== */
 const coachExercises=PARISFIT_DEMO.exercises;
 const coachAnim={squat:"coach-squat",pushup:"coach-pushup",plank:"coach-plank",lunge:"coach-lunge",jumpingjack:"coach-jumpingjack",mountainclimber:"coach-mountain",stretch:"coach-stretch",shoulders:"coach-shoulders"};
@@ -159,7 +251,7 @@ function coachQuick(q){
   coachChatAdd(map[q],true);coachChatReply(map[q]);
 }
 coachInit();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261130-31",{updateViaCache:"none"}).catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261130-32",{updateViaCache:"none"}).catch(()=>{}));
 // Reuse existing journeys; no duplicate pages or persisted illustrative measurements.
 $("#water-quick").onclick=()=>$("#water-add").click();
 $("#workout").onclick=()=>view("coach");
