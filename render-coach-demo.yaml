@@ -14,5 +14,7 @@ services:
     envVars:
       - key: PARISFIT_DEMO_PASSWORD
         generateValue: true
+      - key: PARISFIT_DEMO_OPEN
+        value: "0"
       - key: COOKIE_SECURE
         value: "1"
