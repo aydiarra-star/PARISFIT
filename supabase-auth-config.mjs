@@ -9,7 +9,8 @@ const LOCAL_API_URL = "http://127.0.0.1:54321";
 export function resolveParisfitSupabaseConfig(hostname, localConfig = null) {
   if (!LOCAL_HOSTS.has(hostname)) return PRODUCTION_CONFIG;
   if (!localConfig) throw new Error("Local Supabase config is required on localhost.");
-  const url = String(localConfig.SUPABASE_URL || "").replace(/\\/$/, "");
+  const rawUrl = String(localConfig.SUPABASE_URL || "");
+  const url = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
   const publishableKey = String(localConfig.SUPABASE_PUBLISHABLE_KEY || "").trim();
   if (url !== LOCAL_API_URL) throw new Error("Local Supabase URL must be http://127.0.0.1:54321.");
   if (!publishableKey || /replace|paste|placeholder/i.test(publishableKey)) {
