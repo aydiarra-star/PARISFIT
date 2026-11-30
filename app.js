@@ -83,6 +83,7 @@ function renderAccountPanel(){
 }
 async function initParisfitAuth(){
  if(parisfitAuthReady||parisfitAuthLoading)return;
+ parisfitPasswordRecovery=parisfitPasswordRecovery||/(?:^|[&#])type=recovery(?:&|$)/i.test(window.location.hash.slice(1));
  parisfitAuthLoading=true;parisfitAuthUnavailable=false;renderAccountPanel();
  try{
   const authModule=await import("./supabase-auth.js");
@@ -161,6 +162,7 @@ $("#modal-content").addEventListener("click",e=>{
 });
 $("#modal-content").addEventListener("keydown",e=>{
  if(e.key==="Enter"&&(e.target.id==="auth-email"||e.target.id==="auth-password")){e.preventDefault();parisfitAuthAction("signin");}
+ if(e.key==="Enter"&&e.target.id==="auth-new-password"){e.preventDefault();parisfitAuthAction("update-password");}
 });
 
 function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Les données de cette version restent dans le stockage local de ce navigateur. La connexion à un compte ne les synchronise pas automatiquement.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div><section class="account-panel" id="account-panel" aria-live="polite"><p class="account-status">Préparation de la connexion…</p></section>');renderAccountPanel();initParisfitAuth();}
