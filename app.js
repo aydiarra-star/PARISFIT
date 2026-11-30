@@ -54,6 +54,7 @@ let parisfitSupabaseClient = null;
 let parisfitAuthUser = null;
 let parisfitAuthReady = false;
 let parisfitAuthUnavailable = false;
+let parisfitPasswordRecovery = false;
 let parisfitAuthMessage = "";
 
 function renderAccountPanel(){
@@ -64,6 +65,10 @@ function renderAccountPanel(){
   return;
  }
  const status=parisfitAuthMessage?'<p class="account-status" role="status">'+escape(parisfitAuthMessage)+'</p>':'';
+ if(parisfitPasswordRecovery){
+  panel.innerHTML='<div class="account-heading"><span class="account-mark">↻</span><div><b>Nouveau mot de passe</b><small>Choisis un nouveau mot de passe pour ton compte</small></div></div>'+status+'<div class="field"><label for="auth-new-password">Nouveau mot de passe</label><input id="auth-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="8 caractères minimum"></div><button type="button" class="primary" data-auth-action="update-password">Enregistrer le nouveau mot de passe</button>';
+  return;
+ }
  if(parisfitAuthUser){
   panel.innerHTML='<div class="account-heading"><span class="account-mark">✓</span><div><b>Compte connecté</b><small>'+escape(parisfitAuthUser.email||"Adresse vérifiée")+'</small></div></div>'+status+'<p class="account-note">Tes habitudes, ton journal et tes autres données existantes restent sur cet appareil. Rien n’est envoyé ni synchronisé automatiquement.</p><button type="button" class="outline" data-auth-action="signout">Se déconnecter</button>';
   return;
@@ -83,7 +88,8 @@ async function initParisfitAuth(){
   if(error)throw error;
   parisfitAuthUser=data.session?.user||null;
   parisfitAuthReady=true;
-  parisfitSupabaseClient.auth.onAuthStateChange((_event,session)=>{
+  parisfitSupabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(event==="PASSWORD_RECOVERY")parisfitPasswordRecovery=true;
    parisfitAuthUser=session?.user||null;
    if($("#account-panel"))renderAccountPanel();
   });
@@ -99,11 +105,18 @@ async function parisfitAuthAction(action){
  const password=$("#auth-password")?.value||"";
  const redirectTo=window.location.origin+window.location.pathname;
  parisfitAuthMessage="";
- if(action!=="signout"&&action!=="reset"&&(!email||!/^\S+@\S+\.\S+$/.test(email))){parisfitAuthMessage="Saisis une adresse e-mail valide.";renderAccountPanel();return;}
+ if(action!=="signout"&&action!=="reset"&&action!=="update-password"&&(!email||!/^\S+@\S+\.\S+$/.test(email))){parisfitAuthMessage="Saisis une adresse e-mail valide.";renderAccountPanel();return;}
  if((action==="signup"||action==="signin")&&password.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
  const panel=$("#account-panel");if(panel)panel.setAttribute("aria-busy","true");
  try{
-  if(action==="signup"){
+  if(action==="update-password"){
+   const newPassword=$("#auth-new-password")?.value||"";
+   if(newPassword.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
+   const {error}=await parisfitSupabaseClient.auth.updateUser({password:newPassword});
+   if(error)throw error;
+   parisfitPasswordRecovery=false;
+   parisfitAuthMessage="Ton nouveau mot de passe a été enregistré.";
+  }else if(action==="signup"){
    const {data,error}=await parisfitSupabaseClient.auth.signUp({email,password,options:{emailRedirectTo:redirectTo}});
    if(error)throw error;
    parisfitAuthUser=data.session?.user||null;
@@ -122,6 +135,7 @@ async function parisfitAuthAction(action){
    const {error}=await parisfitSupabaseClient.auth.signOut();
    if(error)throw error;
    parisfitAuthUser=null;
+   parisfitPasswordRecovery=false;
    parisfitAuthMessage="Tu es déconnecté.";
   }
  }catch(error){
