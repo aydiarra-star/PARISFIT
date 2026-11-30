@@ -10,9 +10,19 @@ Port 3013 par défaut. Formulaire de connexion HTML (pas de dialogue HTTP Basic)
 
 Après connexion : accueil PARISFIT → carte Coach / « Voir le coach » → Lecture. Pas d'autoplay imposé. Le bouton Vue parcourt face/profil/trois-quarts. Sélectionner un autre exercice suspend la lecture pour éviter une transition corporelle trompeuse.
 
-## Hébergement stable : pas encore déployé
-L'utilisateur a autorisé la préparation d'une démo distincte, avec confirmation d'hébergement/coût avant déploiement. Aucun accès de déploiement disponible ici ; connector Render unsupported. Aucun lien permanent fourni ou revendiqué.
-Dockerfile prêt pour un service distinct : contexte racine, Dockerfile tools/owner-preview/Dockerfile, branche arena/5aa3aaf8-parisfit, auto-deploy désactivé. L'image finale ne contient que le paquet de démo et le serveur, pas les archives ni le dépôt. Définir PARISFIT_DEMO_PASSWORD dans les secrets de l'hébergeur, pas dans Git, et COOKIE_SECURE=1. HTTPS obligatoire. Choisir/confirmer le plan et son coût avant création. Ne pas modifier le service Render public existant. Docker build et déploiement non exécutés ici.
+## Hébergement stable : déployé en service privé isolé
+
+- Service Render distinct : `parisfit-coach-review-nihw`.
+- URL : `https://parisfit-coach-review-nihw.onrender.com`.
+- Déploiement confirmé `live` le 30 novembre 2026 ; auto-déploiement désactivé.
+- Mode ouvert désactivé (`PARISFIT_DEMO_OPEN=0`) ; mot de passe conservé dans les variables secrètes Render, jamais dans Git.
+- HTTPS obligatoire ; cookie de session `Secure`, `HttpOnly`, `SameSite=Strict` ; ressources du coach protégées par authentification.
+- Le service est séparé de l'application publique PARISFIT : ce déploiement n'est ni une publication du coach animé dans l'application, ni une mise en production de PARISFIT.
+- Aucun achat ou changement de forfait n'a été effectué.
+
+Le workflow de validation du commit `01be84ba230eaccaed29a594f8cc8b98e32f0f8d` a réussi le test d'intégration isolé et le smoke test du service Render : formulaire de connexion servi, ressources JS/GLB refusées sans session (401), mot de passe erroné refusé (401), connexion cross-origin refusée (403), en-têtes `no-store` et `nosniff` présents. Le test d'intégration vérifie également les attributs du cookie et le comportement fermé si le secret manque.
+
+Limites : Safari iOS et iPhone physique NON testés ; Docker non utilisé dans cette validation ; aucune validation biomécanique ou professionnelle n'est apportée par cet hébergement.
 
 ## Tests réellement exécutés
 - `tests/owner-demo.cjs` avec Chromium/SwiftShader et émulation tactile : huit clips chargés, articulations réellement différentes après lecture, pause stable, retour au début ; 320/375/390/430 sans débordement ; taps sur commandes, sélection des trois vitesses et contrôle de l'état interne, changement de vue ; retours persistants après rechargement, export téléchargé, effacement ; ressources animées refusées sans authentification, mauvais mot de passe refusé, service-worker et .git refusés. report.json PASS.
