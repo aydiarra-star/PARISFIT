@@ -50,6 +50,7 @@ jobs:
           node tests/coach-source-qualification.cjs
           node tests/coach-asset.cjs
           node --input-type=module --check < coach-3d.js
+          node tests/coach-speed.cjs
       - name: Vérifier le manifeste PWA
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('Manifest JSON valide')"
       - name: Vérifier les fichiers essentiels et les quatre vues
