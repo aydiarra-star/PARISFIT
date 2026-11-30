@@ -99,3 +99,19 @@ Chaque image ciblée est un triptyque synchronisé face/profil/trois-quarts. Les
 ### Décision maintenue
 
 **Aucune animation n'est modifiée, promue ou fusionnée.** Les captures à 60 i/s renforcent la preuve d'observation, mais ne résolvent pas le manque d'animation de la ceinture scapulaire ni les questions de consigne du squat. La PR #13 reste en brouillon et non fusionnée ; son aperçu sans authentification et ses outils internes doivent être isolés avant toute intégration à `main`. Les quatre workflows principaux ont réussi sur le commit `7aebe852`, mais les quatre qualifications spécialisées ignorées ne sont pas des validations positives.
+
+## Complément — cycle intégral des jumping jacks (commit 126d011d)
+
+- Commit de couverture : `126d011d6d0ec01d1b2c17e819a02fccb9a8b204`.
+- Workflow `Coach motion candidate review` : run `46230743963`, terminé avec succès ; les 14 étapes, dont l'archivage des captures, sont réussies.
+- Artefact : ID `15298310478`, SHA-256 `10e3fe5c1a425d94d0660714a5534140ca9aa094c22d664173b603c443d9c2ae`.
+- Sur le même commit, les diagnostics articulaires (`46230743988`), contrats passifs (`46230743948`) et validation du socle (`46230743975`) sont terminés avec succès.
+- Le JSON `targeted-motion-review.json` confirme **193 images à 60 i/s**, de 0 à 3,2 secondes, en trois vues synchronisées face/profil/trois-quarts. Les images ont été ouvertes et examinées sur l'ensemble du cycle.
+- Le mouvement est identifiable : départ debout, ouverture latérale des jambes et élévation des bras, maintien bref de la position haute, puis retour vers la posture initiale. Le personnage retrouve sa pose de départ à 3,2 s. Aucun défaut évident de maillage ou intersection manifeste n'a été relevé dans les vues consultées.
+- Les marqueurs géométriques des pieds varient d'environ 1,7 mm à 76,8 mm au-dessus du plan de référence pendant le cycle ; cela indique une élévation géométrique du modèle, mais ne mesure ni les forces d'impact ni la qualité de l'atterrissage.
+- La séquence montre une phase haute relativement prolongée. Les captures seules ne permettent pas de conclure qu'il s'agit d'une pause intentionnelle ou d'un problème de rythme. Le signal d'accélération articulaire élevé relevé antérieurement reste à interpréter avec la fréquence d'échantillonnage et les transitions d'animation ; il ne justifie pas une retouche automatique.
+- Aucune correction de l'animation n'a été appliquée. Les images ne constituent pas une validation biomécanique, professionnelle ou sur appareil physique.
+
+### Décision maintenue après revue des jumping jacks
+
+**Aucune animation n'est promue.** La couverture visuelle est désormais intégrale pour les jumping jacks, mais elle ne lève pas les réserves sur le rythme, l'atterrissage et la validation humaine qualifiée. Les qualifications spécialisées précédemment ignorées ne sont toujours pas des validations positives. La PR #13 contient toujours l'aperçu sans authentification et des outils internes ; elle ne doit pas être fusionnée telle quelle dans `main`.
