@@ -33,16 +33,36 @@ Dans Authentication → Providers → Email :
 
 ## Configuration de l'envoi des e-mails (SMTP)
 
-Le SMTP intégré à Supabase est réservé aux essais : il peut refuser les destinataires qui ne font pas partie de l'équipe de l'organisation et son quota est limité. Pour tester les deux boîtes personnelles et, a fortiori, pour une mise en production, configurer un fournisseur SMTP externe.
+Le SMTP intégré à Supabase est réservé aux essais : il peut refuser les destinataires qui ne font pas partie de l'équipe de l'organisation et son quota est limité à deux e-mails par heure au moment de la rédaction. Pour tester deux boîtes personnelles, configurer un fournisseur SMTP externe.
 
-Procédure dans Supabase Dashboard :
+### Option retenue pour préparer le test : Resend
 
-1. Choisir un fournisseur d'e-mails transactionnels compatible SMTP (par exemple Resend, Brevo, Postmark, Amazon SES ou SendGrid) et créer/configurer son compte.
-2. Vérifier un domaine d'expédition que l'on contrôle chez ce fournisseur. Configurer les enregistrements DNS SPF et DKIM recommandés ; ajouter DMARC.
-3. Créer ou récupérer les paramètres SMTP fournis : hôte, port, utilisateur, mot de passe et adresse expéditeur vérifiée.
-4. Dans le projet PARISFIT, ouvrir Authentication → Emails → SMTP Settings (ou Authentication → SMTP Settings selon la version du Dashboard), activer le SMTP personnalisé et saisir les paramètres.
-5. Garder la confirmation d'adresse activée. Ne pas augmenter les limites d'envoi pour un simple test à deux comptes.
-6. Faire un essai d'inscription puis vérifier la réception, le lien de confirmation et le retour vers le domaine PARISFIT.
+Resend propose une connexion SMTP standard. Paramètres SMTP documentés par Resend :
+
+- Hôte : `smtp.resend.com`
+- Port recommandé : `465` (connexion SSL)
+- Identifiant : `resend`
+- Mot de passe : une clé API Resend créée pour l'envoi
+
+La clé API est un secret : ne pas la coller dans GitHub, dans le code de PARISFIT ou dans cette conversation. La saisir uniquement dans le champ mot de passe SMTP du Dashboard Supabase.
+
+### Domaine obligatoire
+
+Il faut posséder ou contrôler un nom de domaine et pouvoir modifier ses DNS. Le domaine technique `parisfit.onrender.com` n'est pas un domaine dont PARISFIT contrôle les DNS : ne pas essayer de le vérifier chez Resend.
+
+Recommandation, si un domaine PARISFIT contrôlé est disponible : utiliser un sous-domaine dédié à l'authentification, par exemple `auth.ton-domaine.tld`, et une adresse expéditeur telle que `no-reply@auth.ton-domaine.tld`. Le nom d'exemple doit être remplacé par le véritable domaine détenu. Publier les enregistrements SPF et DKIM fournis par Resend et un enregistrement DMARC adapté avant l'envoi.
+
+### Étapes de configuration
+
+1. Créer le compte Resend et vérifier le domaine d'envoi que l'on contrôle.
+2. Publier les enregistrements DNS SPF/DKIM indiqués par Resend ; configurer DMARC.
+3. Créer une clé API Resend limitée à l'envoi d'e-mails si cette option est proposée.
+4. Dans le projet PARISFIT, ouvrir Authentication → Emails → SMTP Settings (ou Authentication → SMTP Settings selon la version du Dashboard).
+5. Activer le SMTP personnalisé et saisir l'hôte, le port, l'identifiant, la clé API comme mot de passe et l'adresse expéditeur vérifiée.
+6. Conserver la confirmation d'adresse activée et les limites anti-abus prudentes.
+7. Tester successivement l'inscription, la confirmation, la connexion et la récupération de mot de passe sur les deux comptes QA.
+
+Les limites d'envoi personnalisées Supabase commencent à un plafond bas (30 nouveaux utilisateurs par heure selon la documentation actuelle) ; ne pas augmenter ce plafond pour un test de deux comptes. Les quotas Resend dépendent du plan et de l'état du compte : les vérifier dans le Dashboard Resend avant le test.
 
 Sécurité : ne jamais transmettre le mot de passe SMTP, une clé API ou un jeton Supabase dans une conversation, un dépôt Git ou le code frontend. Saisir les secrets uniquement dans le Dashboard du fournisseur/Supabase ou dans un gestionnaire de secrets approprié. Désactiver le suivi des liens e-mail si le fournisseur réécrit les URLs de confirmation.
 
