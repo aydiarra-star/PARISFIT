@@ -1,15 +1,25 @@
-// PARISFIT Supabase Auth client configuration.
-// The publishable key is intentionally public; RLS protects every exposed table.
-// Never put a Supabase secret/service-role key or an AI provider key in this file.
-const SUPABASE_URL = "https://iscgjhkzzpmrjexwxhpz.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2DHkFH1ex0pvElaUd0uoWw_DLUWJJ-S";
+// PARISFIT Supabase Auth client.
+// Localhost must opt into a separate ignored config; it never falls back to production.
+import { resolveParisfitSupabaseConfig } from "./supabase-auth-config.mjs";
 let clientPromise;
 export function createParisfitSupabaseClient() {
   if (!clientPromise) {
-    clientPromise = import("https://esm.sh/@supabase/supabase-js@2")
-      .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    clientPromise = (async () => {
+      const hostname = window.location.hostname;
+      let localConfig = null;
+      if (["localhost", "127.0.0.1", "::1"].includes(hostname)) {
+        try {
+          localConfig = await import("./supabase-auth.local.mjs");
+        } catch {
+          throw new Error("Configuration locale absente : copie supabase-auth.local.example.mjs vers supabase-auth.local.mjs et renseigne les valeurs de supabase status.");
+        }
+      }
+      const config = resolveParisfitSupabaseConfig(hostname, localConfig);
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+      return createClient(config.url, config.publishableKey, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-      }));
+      });
+    })();
   }
   return clientPromise;
 }
