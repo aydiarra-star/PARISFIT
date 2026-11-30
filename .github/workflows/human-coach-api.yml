@@ -8,7 +8,6 @@ on:
       - "tests/human-coach-api-contract.mjs"
       - ".github/workflows/human-coach-api.yml"
   pull_request:
-    branches: [main]
     paths:
       - "api/human-coach/**"
       - "supabase/functions/human-coach/**"
