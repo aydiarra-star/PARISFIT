@@ -75,7 +75,7 @@ function coachInit(){
     previewButton.setAttribute("aria-expanded",String(opening));
     previewButton.textContent=opening?"Masquer le coach 3D":"Afficher le coach 3D";
     if(opening){
-      if(!previewFrame.src)previewFrame.src="https://parisfit-coach-review-nihw.onrender.com/";
+      if(!previewFrame.getAttribute("src"))previewFrame.src="https://parisfit-coach-review-nihw.onrender.com/";
       previewStatus.textContent="Chargement de la prévisualisation 3D…";
       previewPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
     }else previewStatus.textContent="Prévisualisation masquée. Elle reste disponible dans cet écran.";
