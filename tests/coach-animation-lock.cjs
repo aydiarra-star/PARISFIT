@@ -1,6 +1,31 @@
-const fs=require('fs'),assert=require('node:assert/strict'),crypto=require('crypto');
-(async()=>{const code=fs.readFileSync('animation-validation.js','utf8');const {admission}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));const r=JSON.parse(fs.readFileSync('animation-validation-registry.json'));const raw=fs.readFileSync('assets/coach/coach.glb'),hash=crypto.createHash('sha256').update(raw).digest('hex');assert.equal(r.assetSHA256,hash);assert.equal(hash,'1fc67dc3453d6c0eae589ef3203923f52b4db303c0c9e73714e174cba5d398bb');const gltf=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)));assert.deepEqual(r.clips.map(c=>c.clipId),gltf.animations.map(c=>c.name));for(const c of r.clips){assert.equal(c.status,'non évaluée');assert.equal(c.reviewer,null);assert.equal(c.validationDate,null);assert.equal(c.report,null);assert.equal(admission(r,c.clipId,hash).allowed,false);}
-assert(!admission(null,'squat',hash).allowed);assert(!admission(r,'unknown',hash).allowed);
-const synthetic=JSON.parse(JSON.stringify(r)),x=synthetic.clips[0];x.status='validée';assert(!admission(synthetic,x.clipId,hash).allowed);Object.assign(x,{reviewer:{identity:'SYNTHETIC TEST ONLY',qualification:'SYNTHETIC'},validationDate:'2026-01-01',report:{reference:'synthetic fixture, not a real approval',sha256:'a'.repeat(64)},scope:'fixture',conditions:['fixture'],limits:['fixture']});assert(admission(synthetic,x.clipId,hash).allowed);assert(!admission(synthetic,x.clipId,'b'.repeat(64)).allowed);for(const status of ['refusée','en cours d’évaluation','non évaluée']){x.status=status;assert(!admission(synthetic,x.clipId,hash).allowed)}
-if(fs.existsSync('.cache/public')){const pub=fs.readFileSync('.cache/public/assets/coach/coach-static.glb'),g=JSON.parse(pub.subarray(20,20+pub.readUInt32LE(12)));assert(!g.animations);assert.equal(g.images.length,4);assert.equal(g.skins[0].joints.length,gltf.skins[0].joints.length);assert(g.accessors.length<gltf.accessors.length);for(const p of ['tools','docs','tests','.git','assets/coach/coach.glb','assets/coach/transitions'])assert(!fs.existsSync('.cache/public/'+p),p);}
-console.log('PASS: 8 clips unchanged, all unreviewed; fail-closed registry, synthetic hash invalidation, geometry-only public artifact');})().catch(e=>{console.error(e);process.exit(1)});
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const raw=fs.readFileSync('assets/coach/coach.glb');
+const hash=crypto.createHash('sha256').update(raw).digest('hex');
+const gltf=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)));
+const expected=['etirementdos','fentes','gainage','jumpingjacks','mobiliteepaules','mountainclimber','pompes','squat'];
+assert.deepEqual(gltf.animations.map(c=>c.name).sort(),expected);
+const registry=JSON.parse(fs.readFileSync('animation-validation-registry.json','utf8'));
+assert.equal(registry.assetSHA256,hash);
+assert(registry.clips.every(c=>c.status==='non évaluée'&&c.reviewer===null&&c.validationDate===null&&c.report===null),'No professional approval may be fabricated');
+const runtime=fs.readFileSync('coach-3d.js','utf8');
+assert(runtime.includes("fetch('./assets/coach/coach.glb')"));
+assert(runtime.includes('actual.length!==8'));
+assert(!runtime.includes('function allowed()'));
+assert(!runtime.includes('function lock()'));
+assert(!runtime.includes('Animation verrouillée'));
+const html=fs.readFileSync('index.html','utf8');
+for(const id of ['coach-stage-toggle','coach-stage-reset','coach-stage-step','coach-stage-speed','coach-stage-timeline']){
+ const tag=html.split('>').find(x=>x.includes('id="'+id+'"'));
+ assert(tag&&!/\sdisabled(?:\s|>|=)/.test(tag),id+' must not be hard-disabled in HTML');
+}
+if(fs.existsSync('.cache/public')){
+ const pub=fs.readFileSync('.cache/public/assets/coach/coach.glb');
+ assert.equal(crypto.createHash('sha256').update(pub).digest('hex'),hash);
+ const publicGltf=JSON.parse(pub.subarray(20,20+pub.readUInt32LE(12)));
+ assert.deepEqual(publicGltf.animations.map(c=>c.name).sort(),expected);
+ const static=fs.readFileSync('.cache/public/assets/coach/coach-static.glb');
+ const staticGltf=JSON.parse(static.subarray(20,20+static.readUInt32LE(12)));
+ assert(!staticGltf.animations,'Geometry-only derivative remains unchanged');
+ for(const path of ['tools','docs','tests','.git','assets/coach/transitions'])assert(!fs.existsSync('.cache/public/'+path),path);
+}
+console.log(JSON.stringify({result:'PASS',runtime:'8 experimental clips available',clips:expected,sourceSHA256:hash,professionalStatus:'not evaluated; warning retained'}));
