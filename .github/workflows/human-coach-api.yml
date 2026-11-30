@@ -1,0 +1,28 @@
+name: PARISFIT — Human Coach API contract
+on:
+  push:
+    branches: ["feat/**"]
+    paths:
+      - "api/human-coach/**"
+      - "tests/human-coach-api-contract.mjs"
+      - ".github/workflows/human-coach-api.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "api/human-coach/**"
+      - "tests/human-coach-api-contract.mjs"
+      - ".github/workflows/human-coach-api.yml"
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check API module syntax
+        run: node --check api/human-coach/handler.mjs
+      - name: Run security contract tests
+        run: node tests/human-coach-api-contract.mjs
