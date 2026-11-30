@@ -14,7 +14,7 @@ assert.match(app,/resetPasswordForEmail\(/);
 assert.match(app,/signOut\(/);
 assert.match(app,/Rien n’est envoyé ni synchronisé automatiquement/);
 assert.match(app,/initParisfitAuth\(\)/);
-assert.match(html,/id="account-panel"/);
+assert.match(app,/id="account-panel"/);
 assert.match(sw,/supabase-auth\.js/);
 assert.doesNotMatch(app,/SUPABASE_SERVICE_ROLE_KEY|service_role|sb_secret_/i);
 console.log("PASS: public-key-only Supabase Auth, account flows, no implicit local-data sync, service-worker asset");
