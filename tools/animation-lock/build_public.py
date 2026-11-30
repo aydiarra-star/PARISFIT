@@ -39,8 +39,8 @@ def build():
  for name in files:
   p=public/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
  original=(ROOT/'assets/coach/coach.glb').read_bytes();static=static_model(original);(public/'assets/coach/coach-static.glb').write_bytes(static)
- # Publish the exact original animation source under an explicit runtime filename.
- (public/'assets/coach/coach-animation.glb').write_bytes(original)
+ # Publish the unchanged original GLB, including its eight animation clips.
+ (public/'assets/coach/coach.glb').write_bytes(original)
  report={'sourceSHA256':sha(original),'staticSHA256':sha(static),'staticBytes':len(static),'animationBytes':len(original),'animationSHA256':sha(original),'publicFiles':sorted(str(p.relative_to(public)) for p in public.rglob('*') if p.is_file()),'excluded':['tools/','docs/','tests/','.git/','assets/coach/transitions/'],'sourceUnmodified':sha((ROOT/'assets/coach/coach.glb').read_bytes())==sha(original)}
  (ROOT/'.cache/phase24-build.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':build()
