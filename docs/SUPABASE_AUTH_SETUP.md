@@ -80,14 +80,14 @@ Le dépôt fournit désormais un sélecteur de cible fermé par défaut :
 Procédure (sur un ordinateur avec Docker ou un runtime compatible) :
 
 1. Installer Supabase CLI et Docker Desktop/OrbStack/Podman.
-2. À la racine du dépôt, exécuter `supabase start`.
-3. Exécuter `supabase status` et relever l'API URL locale et la clé publishable/anon locale (jamais une clé `service_role` ou `sb_secret_*`).
+2. À la racine du dépôt, exécuter `supabase --workdir ./local-dev start`.
+3. Exécuter `supabase --workdir ./local-dev status` et relever l'API URL locale et la clé publishable/anon locale (jamais une clé `service_role` ou `sb_secret_*`).
 4. Copier `supabase-auth.local.example.mjs` en `supabase-auth.local.mjs`, puis y reporter les valeurs locales. Le fichier réel est ignoré par Git.
 5. Dans un terminal, lancer `python3 -m http.server 8000`, puis ouvrir `http://127.0.0.1:8000`.
 6. Ouvrir Mailpit à `http://127.0.0.1:54324`. Les confirmations et récupérations sont capturées localement et ne sont pas envoyées.
 7. Tester les deux adresses QA, les liens de confirmation, la connexion, la restauration de session, la déconnexion et la récupération du mot de passe.
 
-La configuration locale active `auth.email.enable_confirmations = true` et Mailpit. Elle désactive volontairement l'application automatique des migrations locales (`db.migrations.enabled = false`) : le dépôt ne contient pas encore les deux migrations de base qui ont créé les tables métier du projet hébergé. Ainsi, les essais actuels couvrent **les flux Supabase Auth uniquement**, pas les tables métier ni les règles RLS locales. Ne pas lancer `supabase db push --remote`, `supabase config push` ni aucune commande distante dans le cadre de ce test.
+La configuration locale active `auth.email.enable_confirmations = true` et Mailpit. Elle se trouve dans `local-dev/supabase/`, un dossier de travail distinct qui ne contient aucun fichier de migration. La CLI est lancée avec `--workdir ./local-dev` : elle ne voit donc pas les migrations de la branche principale, dont la migration corrective suppose les tables métier déjà créées sur le projet hébergé. Ainsi, les essais actuels couvrent **les flux Supabase Auth uniquement**, pas les tables métier ni les règles RLS locales. Ne pas lancer `supabase db push --remote`, `supabase config push` ni aucune commande distante dans le cadre de ce test. Garder systématiquement `--workdir ./local-dev` pour `start`, `status` et `stop`.
 
 Pour revenir à la production, il suffit d'ouvrir le site hébergé : le fichier local est ignoré et n'est jamais chargé hors de localhost. Aucun changement de cible n'est enregistré dans le compte utilisateur ni dans le stockage du navigateur.
 
@@ -98,14 +98,14 @@ Tant qu'aucun domaine expéditeur n'est contrôlé, ne pas configurer Resend et 
 Le test sans domaine se fait sur une instance Supabase locale, séparée du projet hébergé PARISFIT :
 
 1. Installer la Supabase CLI et un moteur de conteneurs compatible (Docker Desktop, OrbStack ou équivalent).
-2. Dans une copie de travail locale du dépôt, initialiser/configurer Supabase CLI puis lancer `supabase start`.
-3. Récupérer l'URL locale et la clé publishable/anon affichées par `supabase status`.
+2. Dans une copie de travail locale du dépôt, initialiser/configurer Supabase CLI puis lancer `supabase --workdir ./local-dev start`.
+3. Récupérer l'URL locale et la clé publishable/anon affichées par `supabase --workdir ./local-dev status`.
 4. Activer les confirmations e-mail dans la configuration Auth locale (`auth.email.enable_confirmations = true`), puis redémarrer la stack.
 5. Pour cette session locale uniquement, faire pointer le client PARISFIT vers l'URL et la clé locales. **Le fichier actuellement livré dans la branche Auth pointe en dur vers le projet hébergé** : ce basculement local nécessite donc une adaptation de développement séparée, non committée et non déployée. Ne jamais remplacer la configuration de production par les valeurs locales.
 6. Ouvrir Mailpit sur `http://127.0.0.1:54324`, créer deux comptes de test avec les deux adresses QA, puis ouvrir les liens de confirmation/récupération capturés dans Mailpit.
 7. Vérifier inscription, confirmation, connexion, restauration de session, déconnexion et récupération de mot de passe. Réinitialiser ensuite la base locale si nécessaire.
 
-Les messages capturés par Mailpit ne quittent pas la machine : ce parcours valide les flux Auth et les modèles/liens, **pas** la réception dans les vraies boîtes Gmail, la réputation de l'expéditeur ni la délivrabilité externe. La documentation Supabase indique que le SMTP local est disponible par défaut après `supabase start` sur le port 54324 et que les e-mails sont capturés localement.
+Les messages capturés par Mailpit ne quittent pas la machine : ce parcours valide les flux Auth et les modèles/liens, **pas** la réception dans les vraies boîtes Gmail, la réputation de l'expéditeur ni la délivrabilité externe. La documentation Supabase indique que le SMTP local est disponible par défaut après `supabase --workdir ./local-dev start` sur le port 54324 et que les e-mails sont capturés localement.
 
 ### Passage ultérieur aux deux vraies boîtes QA
 
