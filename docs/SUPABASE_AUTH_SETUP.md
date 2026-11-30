@@ -68,6 +68,33 @@ Sécurité : ne jamais transmettre le mot de passe SMTP, une clé API ou un jeto
 
 Pour un test strictement local, Supabase CLI avec Mailpit est une alternative sans envoi réel : les e-mails sont capturés localement. Cela ne valide toutefois pas la délivrabilité vers les deux boîtes réelles.
 
+
+### Parcours temporaire sans nom de domaine : Supabase local + Mailpit
+
+Tant qu'aucun domaine expéditeur n'est contrôlé, ne pas configurer Resend et ne pas acheter de domaine uniquement pour débloquer les tests.
+
+Le test sans domaine se fait sur une instance Supabase locale, séparée du projet hébergé PARISFIT :
+
+1. Installer la Supabase CLI et un moteur de conteneurs compatible (Docker Desktop, OrbStack ou équivalent).
+2. Dans une copie de travail locale du dépôt, initialiser/configurer Supabase CLI puis lancer `supabase start`.
+3. Récupérer l'URL locale et la clé publishable/anon affichées par `supabase status`.
+4. Activer les confirmations e-mail dans la configuration Auth locale (`auth.email.enable_confirmations = true`), puis redémarrer la stack.
+5. Pour cette session locale uniquement, faire pointer le client PARISFIT vers l'URL et la clé locales. **Le fichier actuellement livré dans la branche Auth pointe en dur vers le projet hébergé** : ce basculement local nécessite donc une adaptation de développement séparée, non committée et non déployée. Ne jamais remplacer la configuration de production par les valeurs locales.
+6. Ouvrir Mailpit sur `http://127.0.0.1:54324`, créer deux comptes de test avec les deux adresses QA, puis ouvrir les liens de confirmation/récupération capturés dans Mailpit.
+7. Vérifier inscription, confirmation, connexion, restauration de session, déconnexion et récupération de mot de passe. Réinitialiser ensuite la base locale si nécessaire.
+
+Les messages capturés par Mailpit ne quittent pas la machine : ce parcours valide les flux Auth et les modèles/liens, **pas** la réception dans les vraies boîtes Gmail, la réputation de l'expéditeur ni la délivrabilité externe. La documentation Supabase indique que le SMTP local est disponible par défaut après `supabase start` sur le port 54324 et que les e-mails sont capturés localement.
+
+### Passage ultérieur aux deux vraies boîtes QA
+
+Pour envoyer des messages aux deux adresses Gmail réelles, il faudra ensuite soit :
+- contrôler un domaine et configurer un SMTP personnalisé (par exemple Resend), après validation DNS SPF/DKIM/DMARC ; soit
+- utiliser temporairement le SMTP intégré Supabase uniquement si les adresses destinataires sont des membres autorisés de l'organisation Supabase, en tenant compte de la limite globale de deux e-mails par heure.
+
+Ne pas ajouter les comptes QA comme membres de l'organisation sans décision explicite : cela leur donnerait un accès d'équipe au projet, ce qui n'est pas nécessaire pour les tests locaux.
+
+**État actuel :** aucun domaine n'est déclaré disponible ; aucun SMTP externe n'est configuré ; aucune inscription réelle n'a été envoyée ; aucun compte QA n'a été créé dans le projet hébergé ; aucun déploiement n'est autorisé par cette procédure.
+
 ## Protection des données
 
 La présence du projet Supabase ne prouve pas que des tables métier sont créées ou correctement protégées. Leur inventaire, les grants, la RLS, les policies, les vues et les fonctions doivent être inspectés avant toute synchronisation. Cette vérification n'a pas encore pu être effectuée.
