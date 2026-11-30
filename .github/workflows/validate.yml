@@ -99,7 +99,7 @@ jobs:
       - name: Test navigateur du Coach animé isolé
         run: |
           set -euo pipefail
-          PORT=3013 COOKIE_SECURE=0 PARISFIT_DEMO_PASSWORD="$(cat .cache/owner-preview-access.txt)" python3 tools/owner-preview/demo_server.py > .cache/owner-demo-server.log 2>&1 &
+          PORT=3013 COOKIE_SECURE=0 PARISFIT_DEMO_OPEN=0 PARISFIT_DEMO_PASSWORD="$(cat .cache/owner-preview-access.txt)" python3 tools/owner-preview/demo_server.py > .cache/owner-demo-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do
@@ -109,7 +109,7 @@ jobs:
           curl --silent --fail http://127.0.0.1:3013/ >/dev/null
           CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/owner-demo.cjs
 
-      - name: Smoke test live Render preview authentication
+      - name: Smoke test live Render preview public access
         run: |
           set -euo pipefail
           base="https://parisfit-coach-review-nihw.onrender.com"
@@ -118,25 +118,22 @@ jobs:
 
           home_code="$(curl --silent --show-error --max-time 45 --output "$tmp/home" --dump-header "$tmp/home.headers" --write-out '%{http_code}' "$base/")"
           test "$home_code" = "200"
-          grep -q 'name="password"' "$tmp/home"
-          grep -q 'action="/login"' "$tmp/home"
+          grep -qi 'PARISFIT' "$tmp/home"
+          ! grep -q 'name="password"' "$tmp/home"
           grep -qi '^Cache-Control: no-store' "$tmp/home.headers"
           grep -qi '^X-Content-Type-Options: nosniff' "$tmp/home.headers"
 
           for path in "/coach-3d.js" "/assets/coach/coach-review.glb"; do
-            code="$(curl --silent --show-error --max-time 45 --output "$tmp/denied" --dump-header "$tmp/denied.headers" --write-out '%{http_code}' "$base$path")"
-            test "$code" = "401"
-            grep -qi '^Cache-Control: no-store' "$tmp/denied.headers"
-            grep -qi '^X-Content-Type-Options: nosniff' "$tmp/denied.headers"
+            code="$(curl --silent --show-error --max-time 45 --output "$tmp/asset" --dump-header "$tmp/asset.headers" --write-out '%{http_code}' "$base$path")"
+            test "$code" = "200"
+            grep -qi '^Cache-Control: no-store' "$tmp/asset.headers"
+            grep -qi '^X-Content-Type-Options: nosniff' "$tmp/asset.headers"
           done
 
-          wrong_code="$(curl --silent --show-error --max-time 45 --output "$tmp/wrong" --write-out '%{http_code}' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=invalid-smoke-test' "$base/login")"
-          test "$wrong_code" = "401"
+          login_code="$(curl --silent --show-error --max-time 45 --output "$tmp/login" --write-out '%{http_code}' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=unused' "$base/login")"
+          test "$login_code" = "404"
 
-          origin_code="$(curl --silent --show-error --max-time 45 --output "$tmp/origin" --write-out '%{http_code}' --header 'Origin: https://untrusted.invalid' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=invalid-smoke-test' "$base/login")"
-          test "$origin_code" = "403"
-
-          echo "PASS: live login form, anonymous asset denial, security headers, invalid-password rejection and cross-origin rejection."
+          echo "PASS: public preview page and assets accessible, security headers present, obsolete login endpoint disabled."
       - name: Preserve browser failure diagnostics
         if: failure()
         run: |
