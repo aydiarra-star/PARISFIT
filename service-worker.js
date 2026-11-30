@@ -1,4 +1,4 @@
-const CACHE="parisfit-shell-v32";
+const CACHE="parisfit-shell-v33";
 const FILES=["./vendor/three/LICENSE.txt","./app-state.js","./animation-validation.js","./animation-validation-registry.json","./assets/coach/coach-static.glb","./assets/coach/coach.glb","./","./index.html","./styles.css?v=20261130-32","./app.js?v=20261130-32","./coach-3d.js?v=20261130-32","./coach-content.js","./coach-transition-gate.js","./demo-data.js?v=20261130-32","./assets/coach-welcome.jpg","./assets/workout.jpg","./vendor/three/three.module.js","./vendor/three/loaders/GLTFLoader.js","./vendor/three/utils/BufferGeometryUtils.js","./vendor/three/controls/OrbitControls.js","./assets/coach/previews/squat.jpg","./assets/coach/previews/pompes.jpg","./assets/coach/previews/gainage.jpg","./assets/coach/previews/fentes.jpg","./assets/coach/previews/jumpingjacks.jpg","./assets/coach/previews/mountainclimber.jpg","./assets/coach/previews/etirementdos.jpg","./assets/coach/previews/mobiliteepaules.jpg","./manifest.webmanifest","./supabase-auth.js","./assets/icon.svg"];
 
 self.addEventListener("install",event=>{
