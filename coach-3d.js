@@ -98,7 +98,7 @@ async function load(){
   const fill=new THREE.DirectionalLight(0xc8e5ee,1);fill.position.set(2,2,-2);scene.add(fill);
   // Geometric primitives are used ONLY for the environment, never the human.
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0xe0eae2,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=0;floor.receiveShadow=true;scene.add(floor);
-  const response=await fetch('./assets/coach/coach-animation.glb');if(!response.ok)throw Error('Animated coach asset unavailable');
+  const response=await fetch('./assets/coach/coach.glb');if(!response.ok)throw Error('Animated coach asset unavailable');
   const bytes=await response.arrayBuffer();assetHash=await sha256(bytes);
   const gltf=await new GLTFLoader().parseAsync(bytes,new URL('./assets/coach/',location.href).href);
   const expected=Object.keys(COACH_CONTENT).sort(),actual=gltf.animations.map(c=>c.name).sort();
