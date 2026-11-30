@@ -115,7 +115,7 @@ Aucune migration métier ni synchronisation ne doit être activée avant :
 2. protection append-only du registre de consentement et test des révocations successives ;
 3. vérification de la configuration Auth et des origines ;
 4. schéma validé et migrations versionnées ;
-5. tests RLS avec deux comptes distincts (A ne lit/modifie/supprime jamais les données de B) ;
+5. tests RLS avec deux comptes distincts (A ne lit/modifie/supprime jamais les données de B) — simulation SQL réalisée le 30 novembre 2026 sur les sept tables, avec résultats positifs et rollback des fixtures ; compléter par un test bout en bout avec deux vrais comptes Auth ;
 6. tests de consentement refusé, accordé, révocation, reprise réseau, doublons et conflits ;
 7. tests export/suppression et contrôle des sauvegardes ;
 8. revue sécurité et confidentialité avant activation publique.
@@ -132,3 +132,10 @@ Aucune migration métier ni synchronisation ne doit être activée avant :
 - Aucun merge ni déploiement n'est effectué.
 
 Cette spécification est un garde-fou de conception, pas une preuve de conformité juridique ni un audit externe.
+
+
+## 8. Résultats des tests d'isolation — 30 novembre 2026
+
+Les tests SQL temporaires sur le projet PARISFIT ont simulé deux identités `authenticated` distinctes. Les résultats confirment l'isolation des sept tables : chaque identité voit ses propres lignes et ne peut pas lire, modifier ou supprimer celles de l'autre. Le registre de consentement reste append-only pour le client. Les utilisateurs et données fictifs ont été créés puis annulés dans une transaction ; aucun utilisateur de test ne subsiste dans `auth.users`.
+
+Limite : il s'agit d'une simulation des claims JWT et du rôle PostgreSQL, pas encore d'un test bout en bout avec deux vrais comptes et deux sessions Auth.
