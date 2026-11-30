@@ -1,0 +1,46 @@
+name: PARISFIT live owner-preview security smoke test
+
+on:
+  push:
+    branches:
+      - arena/5aa3aaf8-parisfit
+    paths:
+      - '.github/workflows/owner-preview-live-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify live preview requires authentication
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://parisfit-coach-review-nihw.onrender.com"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          home_code="$(curl --silent --show-error --max-time 30 --output "$tmp/home" --write-out '%{http_code}' "$base/")"
+          test "$home_code" = "200"
+          grep -q 'name="password"' "$tmp/home"
+          grep -q 'action="/login"' "$tmp/home"
+
+          asset_code="$(curl --silent --show-error --max-time 30 --output "$tmp/asset" --dump-header "$tmp/headers" --write-out '%{http_code}' "$base/coach-3d.js")"
+          test "$asset_code" = "401"
+          grep -qi '^Cache-Control: no-store' "$tmp/headers"
+          grep -qi '^X-Content-Type-Options: nosniff' "$tmp/headers"
+
+          model_code="$(curl --silent --show-error --max-time 30 --output "$tmp/model" --write-out '%{http_code}' "$base/assets/coach/coach-review.glb")"
+          test "$model_code" = "401"
+
+          wrong_code="$(curl --silent --show-error --max-time 30 --output "$tmp/wrong" --write-out '%{http_code}' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=invalid-smoke-test' "$base/login")"
+          test "$wrong_code" = "401"
+
+          origin_code="$(curl --silent --show-error --max-time 30 --output "$tmp/origin" --write-out '%{http_code}' --header 'Origin: https://untrusted.invalid' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=invalid-smoke-test' "$base/login")"
+          test "$origin_code" = "403"
+
+          echo "PASS: login form is served; coach JS and GLB are denied anonymously; wrong password and cross-origin login are rejected; security headers are present."

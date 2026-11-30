@@ -79,6 +79,64 @@ jobs:
           {
             npm run test:browser
           } 2>&1 | tee .cache/phase18-browser-ci.log
+      - name: Test du runtime isolé et de l’authentification de la démo
+        run: |
+          python3 tools/owner-preview/build_demo.py
+          python3 tests/owner-demo-isolated.py
+      - name: Test navigateur du rig et de l’audit scapulaire isolés
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/owner-preview
+          python3 tools/owner-preview/serve.py > .cache/owner-preview/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --silent --fail --user "owner:$(cat .cache/owner-preview-access.txt)" http://127.0.0.1:3012/ >/dev/null; then break; fi
+            sleep 0.25
+          done
+          curl --silent --fail --user "owner:$(cat .cache/owner-preview-access.txt)" http://127.0.0.1:3012/ >/dev/null
+          CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" OWNER_PREVIEW_REPORT_DIR=.cache/owner-preview node tests/owner-preview.cjs
+      - name: Test navigateur du Coach animé isolé
+        run: |
+          set -euo pipefail
+          PORT=3013 COOKIE_SECURE=0 PARISFIT_DEMO_PASSWORD="$(cat .cache/owner-preview-access.txt)" python3 tools/owner-preview/demo_server.py > .cache/owner-demo-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:3013/ >/dev/null; then break; fi
+            sleep 0.25
+          done
+          curl --silent --fail http://127.0.0.1:3013/ >/dev/null
+          CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/owner-demo.cjs
+
+      - name: Smoke test live Render preview authentication
+        run: |
+          set -euo pipefail
+          base="https://parisfit-coach-review-nihw.onrender.com"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          home_code="$(curl --silent --show-error --max-time 45 --output "$tmp/home" --dump-header "$tmp/home.headers" --write-out '%{http_code}' "$base/")"
+          test "$home_code" = "200"
+          grep -q 'name="password"' "$tmp/home"
+          grep -q 'action="/login"' "$tmp/home"
+          grep -qi '^Cache-Control: no-store' "$tmp/home.headers"
+          grep -qi '^X-Content-Type-Options: nosniff' "$tmp/home.headers"
+
+          for path in "/coach-3d.js" "/assets/coach/coach-review.glb"; do
+            code="$(curl --silent --show-error --max-time 45 --output "$tmp/denied" --dump-header "$tmp/denied.headers" --write-out '%{http_code}' "$base$path")"
+            test "$code" = "401"
+            grep -qi '^Cache-Control: no-store' "$tmp/denied.headers"
+            grep -qi '^X-Content-Type-Options: nosniff' "$tmp/denied.headers"
+          done
+
+          wrong_code="$(curl --silent --show-error --max-time 45 --output "$tmp/wrong" --write-out '%{http_code}' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=invalid-smoke-test' "$base/login")"
+          test "$wrong_code" = "401"
+
+          origin_code="$(curl --silent --show-error --max-time 45 --output "$tmp/origin" --write-out '%{http_code}' --header 'Origin: https://untrusted.invalid' --header 'Content-Type: application/x-www-form-urlencoded' --data 'password=invalid-smoke-test' "$base/login")"
+          test "$origin_code" = "403"
+
+          echo "PASS: live login form, anonymous asset denial, security headers, invalid-password rejection and cross-origin rejection."
       - name: Preserve browser failure diagnostics
         if: failure()
         run: |
@@ -101,6 +159,7 @@ jobs:
             .cache/phase24/browser-report.json
             .cache/phase24/migration-report.json
             .cache/phase18-browser-ci.log
+            .cache/owner-preview/browser-report.json
   blender-control:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_authoring == true }}
     # Public licensed fixtures ONLY. Never upload personal capture to this workflow.
@@ -387,7 +446,7 @@ jobs:
           p=Path('.cache/phase13/model-inspection.json')
           if p.exists():
               raw=base64.b64encode(zlib.compress(p.read_bytes(),9)).decode()
-              for i in range(0,len(raw),3800):print('::warning title=phase13-model-inspection.json-'+str(i//3800)+'::'+raw[i:i+3800])
+              for i in range(0,len(raw),3800):print('::warning title=phase13-model-template-metadata-'+str(i//3800)+'::'+raw[i:i+3800])
           PY
       - name: Phase13 small reproducible review data 1
         if: always()
@@ -423,7 +482,7 @@ jobs:
           if p.exists():
               raw=base64.b64encode(zlib.compress(p.read_bytes(),9)).decode()
               assert len(raw)<=152000,'REVIEW_TRANSPORT_SIZE'
-              for i in range(60800,min(len(raw),91200),3800):print('::warning title=phase13-review-data.json-'+str(i//3800)+'::'+raw[i:i+3800])
+              for i in range(60800,min(len(raw),91200),3800):print('::warning title=phase13-review-data.json-'+str(i//3800)+'::'+raw[i:i+3800]+'')
           PY
       - name: Phase13 small reproducible review data 4
         if: always()
