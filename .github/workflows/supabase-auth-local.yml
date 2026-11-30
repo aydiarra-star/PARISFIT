@@ -8,7 +8,7 @@ on:
       - "supabase-auth.js"
       - "supabase-auth-config.mjs"
       - "supabase-auth.local.example.mjs"
-      - "supabase/config.toml"
+      - "local-dev/supabase/config.toml"
       - "tests/supabase-auth-*.cjs"
       - "service-worker.js"
       - ".github/workflows/supabase-auth-local.yml"
@@ -17,7 +17,7 @@ on:
       - "supabase-auth.js"
       - "supabase-auth-config.mjs"
       - "supabase-auth.local.example.mjs"
-      - "supabase/config.toml"
+      - "local-dev/supabase/config.toml"
       - "tests/supabase-auth-*.cjs"
       - "service-worker.js"
       - ".github/workflows/supabase-auth-local.yml"
@@ -47,11 +47,12 @@ jobs:
         run: |
           python3 - <<'PY'
           import tomllib
-          with open("supabase/config.toml", "rb") as config_file:
+          with open("local-dev/supabase/config.toml", "rb") as config_file:
               config = tomllib.load(config_file)
           assert config["auth"]["email"]["enable_confirmations"] is True
           assert config["local_smtp"]["enabled"] is True
           assert config["local_smtp"]["port"] == 54324
-          assert config["db"]["migrations"]["enabled"] is False
-          print("PASS: local Auth confirmations, Mailpit and migration isolation")
+          from pathlib import Path
+          assert not Path("local-dev/supabase/migrations").exists()
+          print("PASS: local Auth confirmations, Mailpit and isolated empty migration directory")
           PY
