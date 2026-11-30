@@ -1,5 +1,15 @@
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
+/**
+ * @typedef {Object} HumanCoachOptions
+ * @property {string[]} [allowedOrigins]
+ * @property {(request: Request) => Promise<{userId: string} | null>} [authenticate]
+ * @property {(input: {userId: string, message: string}) => Promise<string>} [generateReply]
+ * @property {number} [maxBodyBytes]
+ * @property {number} [maxMessageChars]
+ * @property {number} [maxReplyChars]
+ */
+
 function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...headers } });
 }
@@ -45,15 +55,17 @@ async function readJsonLimited(request, maxBytes) {
  * Provider-neutral HTTP handler. Authentication and model access are injected
  * by the deployment adapter; absent adapters fail closed (503).
  * This module deliberately stores and logs no conversation content.
+ * @param {HumanCoachOptions} options
  */
-export function createHumanCoachHandler({
-  allowedOrigins = [],
-  authenticate,
-  generateReply,
-  maxBodyBytes = 8192,
-  maxMessageChars = 2000,
-  maxReplyChars = 8000
-} = {}) {
+export function createHumanCoachHandler(options = {}) {
+  const {
+    allowedOrigins = [],
+    authenticate,
+    generateReply,
+    maxBodyBytes = 8192,
+    maxMessageChars = 2000,
+    maxReplyChars = 8000
+  } = options;
   const origins = new Set(allowedOrigins);
 
   return async function humanCoachHandler(request) {
@@ -69,11 +81,9 @@ export function createHumanCoachHandler({
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405, headers);
 
-    // Never accept personal messages until both real adapters are supplied.
     if (typeof authenticate !== "function" || typeof generateReply !== "function") {
       return json({ error: "COACH_API_NOT_CONFIGURED" }, 503, headers);
     }
-
     if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
       return json({ error: "UNSUPPORTED_MEDIA_TYPE" }, 415, headers);
     }
@@ -107,7 +117,6 @@ export function createHumanCoachHandler({
       }
       return json({ reply: reply.trim() }, 200, headers);
     } catch {
-      // Do not leak provider errors, prompts, credentials, or user content.
       return json({ error: "COACH_TEMPORARILY_UNAVAILABLE" }, 502, headers);
     }
   };
