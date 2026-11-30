@@ -11,6 +11,8 @@ assert.match(auth,/persistSession:\s*true/);
 assert.match(app,/signUp\(/);
 assert.match(app,/signInWithPassword\(/);
 assert.match(app,/resetPasswordForEmail\(/);
+assert.match(app,/auth.updateUser\(\{password:newPassword\}\)/);
+assert.match(app,/type=recovery/);
 assert.match(app,/signOut\(/);
 assert.match(app,/Rien n’est envoyé ni synchronisé automatiquement/);
 assert.match(app,/initParisfitAuth\(\)/);
