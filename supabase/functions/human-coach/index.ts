@@ -1,5 +1,18 @@
 import { createHumanCoachHandler } from "../../../api/human-coach/handler.mjs";
 
+type CoachIdentity = { userId: string };
+type CoachInput = { userId: string; message: string };
+type CoachHandlerOptions = {
+  allowedOrigins: string[];
+  authenticate: (request: Request) => Promise<CoachIdentity | null>;
+  generateReply: (input: CoachInput) => Promise<string>;
+  maxBodyBytes: number;
+  maxMessageChars: number;
+  maxReplyChars: number;
+};
+const createTypedHandler = createHumanCoachHandler as unknown as
+  (options: CoachHandlerOptions) => (request: Request) => Promise<Response>;
+
 const required = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL"];
 const missing = required.filter((name) => !Deno.env.get(name));
 const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
@@ -7,14 +20,14 @@ const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
   .map((value) => value.trim())
   .filter(Boolean);
 
-const handler = createHumanCoachHandler({
+const handler = createTypedHandler({
   allowedOrigins,
   maxBodyBytes: 8192,
   maxMessageChars: 2000,
   maxReplyChars: 8000,
 
   // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
-  authenticate: async (request) => {
+  authenticate: async (request: Request): Promise<CoachIdentity> => {
     const authorization = request.headers.get("authorization") || "";
     if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("Missing bearer token");
 
@@ -34,7 +47,7 @@ const handler = createHumanCoachHandler({
   },
 
   // OpenAI-compatible gateway contract. The provider key stays in Edge Function secrets.
-  generateReply: async ({ message }) => {
+  generateReply: async ({ message }: CoachInput): Promise<string> => {
     const response = await fetch(Deno.env.get("AI_GATEWAY_URL")!, {
       method: "POST",
       headers: {
