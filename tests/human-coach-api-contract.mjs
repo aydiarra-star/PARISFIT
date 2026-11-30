@@ -14,6 +14,11 @@ let response = await unconfigured(request({ message: "Bonjour" }));
 assert.equal(response.status, 503, "missing auth/provider adapters must fail closed");
 assert.equal((await response.json()).error, "COACH_API_NOT_CONFIGURED");
 
+response = await unconfigured(new Request(url, { method: "OPTIONS", headers: { origin, "access-control-request-method": "POST" } }));
+assert.equal(response.status, 204, "browser preflight must succeed for an approved origin");
+assert.match(response.headers.get("access-control-allow-headers") || "", /apikey/i);
+assert.match(response.headers.get("access-control-allow-headers") || "", /x-client-info/i);
+
 response = await unconfigured(request({ message: "Bonjour" }, { origin: "https://evil.example" }));
 assert.equal(response.status, 403, "unknown browser origins must be rejected");
 
