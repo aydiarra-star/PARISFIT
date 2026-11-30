@@ -106,12 +106,12 @@ Les finalités actuellement admises dans `consent_records` sont `activity_tracki
 ### Audit et remédiation obligatoires
 L'audit initial du 30 novembre 2026 a confirmé RLS sur les sept tables, mais a également trouvé des privilèges `TRUNCATE`/ `REFERENCES`/ `TRIGGER` trop larges pour `authenticated`, des privilèges par défaut trop permissifs pour les futurs objets du schéma `public`, ainsi qu'un registre de consentement modifiable et une contrainte unique empêchant les décisions successives. Voir `docs/SUPABASE_SECURITY_AUDIT_2026-11-30.md`.
 
-Ces points doivent être corrigés et vérifiés avant tout raccordement de l'application aux tables métier. Aucune migration de remédiation n'a encore été appliquée.
+Les privilèges de table et le registre de consentement ont été corrigés par la migration `20261130172254_parisfit_harden_table_privileges_and_consent_history`, puis vérifiés. Les privilèges par défaut de `postgres` ont également été restreints. Les ACL par défaut internes de `supabase_admin` ne sont pas modifiables par le rôle `postgres` selon la documentation Supabase; aucun objet appartenant à ce rôle n'a été trouvé dans `public` et les extensions du projet sont installées hors de `public`.
 
 ## 6. Garde-fous de mise en production
 
 Aucune migration métier ni synchronisation ne doit être activée avant :
-1. correction des privilèges excessifs et des privilèges par défaut ;
+1. correction des privilèges excessifs sur les tables et des privilèges par défaut du rôle `postgres` ;
 2. protection append-only du registre de consentement et test des révocations successives ;
 3. vérification de la configuration Auth et des origines ;
 4. schéma validé et migrations versionnées ;
@@ -128,7 +128,7 @@ Aucune migration métier ni synchronisation ne doit être activée avant :
 - Toutes les tables métier ont RLS activée et les policies observées limitent les lignes à l'utilisateur propriétaire.
 - Des privilèges SQL excessifs ont toutefois été constatés et sont documentés dans l'audit dédié.
 - La PR d'authentification ne synchronise aucune donnée métier.
-- Aucune migration de remédiation n'a été appliquée et aucun transfert de données locales n'est activé.
+- La migration corrective `20261130172254_parisfit_harden_table_privileges_and_consent_history` est appliquée et vérifiée. Aucun transfert de données locales n'est activé.
 - Aucun merge ni déploiement n'est effectué.
 
 Cette spécification est un garde-fou de conception, pas une preuve de conformité juridique ni un audit externe.
