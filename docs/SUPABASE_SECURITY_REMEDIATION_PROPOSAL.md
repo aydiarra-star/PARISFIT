@@ -1,6 +1,6 @@
 # PARISFIT — proposition de remédiation SQL Supabase
 
-**Statut : proposition non exécutée. Ne pas copier dans SQL Editor ni appliquer en production sans revue et validation explicite.**
+**Statut : remédiation appliquée le 30 novembre 2026 et vérifiée sur le projet PARISFIT.** Le SQL versionné correspondant est `supabase/migrations/20261130172254_parisfit_harden_table_privileges_and_consent_history.sql`.
 
 Projet visé : `iscgjhkzzpmrjexwxhpz`.
 
@@ -18,7 +18,7 @@ FROM authenticated;
 
 ## 2. Privilèges par défaut pour les futurs objets
 
-La documentation Supabase recommande de retirer les grants automatiques dans les projets existants et d'accorder explicitement les droits nécessaires. L'audit a constaté des ACL par défaut permissives pour `postgres` et `supabase_admin`. Cette proposition cible le rôle de migration `postgres`; les objets créés sous `supabase_admin` doivent être traités séparément seulement après confirmation de leur mode de création et de la possibilité de gérer ses ACL par défaut.
+La documentation Supabase recommande de retirer les grants automatiques dans les projets existants et d'accorder explicitement les droits nécessaires. L'audit a constaté des ACL par défaut permissives pour `postgres` et `supabase_admin`. Les privilèges par défaut de `postgres` ont été corrigés. **Ne pas tenter de modifier ceux de `supabase_admin`** : la documentation officielle Supabase indique que ce rôle interne est réservé, que `postgres` ne peut pas modifier ses ACL par défaut et que ces droits font partie du fonctionnement géré de la plateforme. L'inspection de ce projet n'a trouvé aucun objet appartenant à `supabase_admin` dans `public`, et toutes les extensions installées sont dans `extensions`, `vault` ou `pg_catalog`.
 
 ```sql
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
@@ -62,6 +62,8 @@ L'unicité sur `(user_id, purpose, policy_version)` est retirée pour permettre 
 
 ## 4. Contrôles de vérification après application
 
+Les contrôles ont été exécutés le 30 novembre 2026. Les sept tables métier retournent `false` pour TRUNCATE, REFERENCES et TRIGGER et conservent toutes RLS activée. Sur `consent_records`, UPDATE, DELETE, insertion de `id` et de `decided_at` retournent `false`; l'insertion des seules colonnes autorisées reste possible. L'advisor de sécurité Supabase retourne zéro finding.
+
 Exécuter ces contrôles après la migration :
 
 ```sql
@@ -102,3 +104,5 @@ Compléter ensuite par des tests avec deux vrais comptes distincts et vérifier 
 - [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
 La documentation actuelle distingue bien les GRANT (accès à l'objet) des policies RLS (accès aux lignes). Les deux couches doivent être vérifiées.
+
+Référence importante sur `supabase_admin` : [Can't change the default privileges of supabase_admin in the public schema](https://supabase.com/kb/troubleshooting/cant-change-the-default-privileges-of-supabase_admin-in-the-public-schema-448af9). La remédiation porte donc sur les objets créés par `postgres`; les ACL internes de `supabase_admin` restent inchangées.
