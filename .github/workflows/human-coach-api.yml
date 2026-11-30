@@ -4,12 +4,14 @@ on:
     branches: ["feat/**"]
     paths:
       - "api/human-coach/**"
+      - "supabase/functions/human-coach/**"
       - "tests/human-coach-api-contract.mjs"
       - ".github/workflows/human-coach-api.yml"
   pull_request:
     branches: [main]
     paths:
       - "api/human-coach/**"
+      - "supabase/functions/human-coach/**"
       - "tests/human-coach-api-contract.mjs"
       - ".github/workflows/human-coach-api.yml"
 permissions:
@@ -22,7 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check API module syntax
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check provider-neutral API module syntax
         run: node --check api/human-coach/handler.mjs
       - name: Run security contract tests
         run: node tests/human-coach-api-contract.mjs
+      - name: Type-check Supabase Edge Function adapter
+        run: deno check supabase/functions/human-coach/index.ts
