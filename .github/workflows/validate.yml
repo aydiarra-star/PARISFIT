@@ -79,6 +79,10 @@ jobs:
           {
             npm run test:browser
           } 2>&1 | tee .cache/phase18-browser-ci.log
+      - name: Test du runtime isolé et de l’authentification de la démo
+        run: |
+          python3 tools/owner-preview/build_demo.py
+          python3 tests/owner-demo-isolated.py
       - name: Preserve browser failure diagnostics
         if: failure()
         run: |
@@ -387,7 +391,7 @@ jobs:
           p=Path('.cache/phase13/model-inspection.json')
           if p.exists():
               raw=base64.b64encode(zlib.compress(p.read_bytes(),9)).decode()
-              for i in range(0,len(raw),3800):print('::warning title=phase13-model-inspection.json-'+str(i//3800)+'::'+raw[i:i+3800])
+              for i in range(0,len(raw),3800):print('::warning title=phase13-model-template-metadata-'+str(i//3800)+'::'+raw[i:i+3800])
           PY
       - name: Phase13 small reproducible review data 1
         if: always()
@@ -423,7 +427,7 @@ jobs:
           if p.exists():
               raw=base64.b64encode(zlib.compress(p.read_bytes(),9)).decode()
               assert len(raw)<=152000,'REVIEW_TRANSPORT_SIZE'
-              for i in range(60800,min(len(raw),91200),3800):print('::warning title=phase13-review-data.json-'+str(i//3800)+'::'+raw[i:i+3800])
+              for i in range(60800,min(len(raw),91200),3800):print('::warning title=phase13-review-data.json-'+str(i//3800)+'::'+raw[i:i+3800]+'')
           PY
       - name: Phase13 small reproducible review data 4
         if: always()
