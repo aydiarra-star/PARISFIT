@@ -99,22 +99,20 @@ Le modèle local actuellement observé est limité à :
 
 Le code actuel ne contient pas encore de modèle de séances sportives structuré. Ne pas inventer une table d'entraînement ni une progression fictive.
 
-Avant de créer des tables, inspecter le schéma réel du projet Supabase et vérifier les migrations, les grants, les policies, les vues, les fonctions et les paramètres Data API. La présence d'un projet actif ne prouve pas que ses tables sont correctement protégées.
+Le schéma Supabase actuellement inspecté contient sept tables : `profiles`, `user_preferences`, `consent_records`, `fitness_goals`, `activity_logs`, `wellbeing_checkins`, `coach_memory_items`. Il ne contient pas encore de tables d'habitudes ou d'hydratation. Le journal personnel et les conversations restent exclus du premier périmètre.
 
-Un schéma initial possible, à valider après audit, séparerait au minimum :
-- registre de consentements ;
-- préférences de profil ;
-- habitudes ;
-- hydratation ;
-- ressentis.
+Les finalités actuellement admises dans `consent_records` sont `activity_tracking`, `wellbeing_tracking`, `coach_context`, `coach_memory`, `proactive_messages`, `voice_input`, `speech_transcription`, `ai_processing`. Les finalités explicites pour le profil, les habitudes et l'hydratation doivent être définies avant tout transfert correspondant.
 
-Journal et conversations exclus du premier schéma. Les données de séance ne seront ajoutées qu'après définition d'un modèle produit réel.
+### Audit et remédiation obligatoires
+L'audit initial du 30 novembre 2026 a confirmé RLS sur les sept tables, mais a également trouvé des privilèges `TRUNCATE`/ `REFERENCES`/ `TRIGGER` trop larges pour `authenticated`, des privilèges par défaut trop permissifs pour les futurs objets du schéma `public`, ainsi qu'un registre de consentement modifiable et une contrainte unique empêchant les décisions successives. Voir `docs/SUPABASE_SECURITY_AUDIT_2026-11-30.md`.
+
+Ces points doivent être corrigés et vérifiés avant tout raccordement de l'application aux tables métier. Aucune migration de remédiation n'a encore été appliquée.
 
 ## 6. Garde-fous de mise en production
 
-Aucune migration ni synchronisation ne doit être activée avant :
-1. accès de lecture autorisé au projet Supabase PARISFIT ;
-2. inventaire des tables, migrations, grants, RLS, policies, vues et fonctions existantes ;
+Aucune migration métier ni synchronisation ne doit être activée avant :
+1. correction des privilèges excessifs et des privilèges par défaut ;
+2. protection append-only du registre de consentement et test des révocations successives ;
 3. vérification de la configuration Auth et des origines ;
 4. schéma validé et migrations versionnées ;
 5. tests RLS avec deux comptes distincts (A ne lit/modifie/supprime jamais les données de B) ;
@@ -124,11 +122,13 @@ Aucune migration ni synchronisation ne doit être activée avant :
 
 ## 7. État constaté au 30 novembre 2026
 
-- Le projet Supabase dédié PARISFIT a été créé et son URL est configurée dans le client Auth.
-- La PR d'authentification ajoute les flux de compte mais ne synchronise aucune donnée métier.
-- L'accès MCP au projet a renvoyé un refus d'autorisation pendant la préparation de cette spécification ; son schéma et ses policies n'ont donc pas pu être inspectés dans ce chantier.
-- Aucune migration métier n'est exécutée par cette spécification.
-- Aucun transfert de données locales n'est activé.
+- Le projet Supabase PARISFIT est actif et son URL est configurée dans le client Auth.
+- L'accès en lecture au bon projet a été rétabli en utilisant le compte Supabase auquel le projet appartient.
+- Deux migrations initiales sont présentes et sept tables métier ont été inspectées ; les tables étaient vides lors de l'audit.
+- Toutes les tables métier ont RLS activée et les policies observées limitent les lignes à l'utilisateur propriétaire.
+- Des privilèges SQL excessifs ont toutefois été constatés et sont documentés dans l'audit dédié.
+- La PR d'authentification ne synchronise aucune donnée métier.
+- Aucune migration de remédiation n'a été appliquée et aucun transfert de données locales n'est activé.
 - Aucun merge ni déploiement n'est effectué.
 
-Cette spécification est un garde-fou de conception, pas une preuve de conformité juridique ni un audit de sécurité final.
+Cette spécification est un garde-fou de conception, pas une preuve de conformité juridique ni un audit externe.
