@@ -6,9 +6,10 @@
 export function createSupabaseAiConsentChecker({
   supabaseUrl,
   publishableKey,
+  requiredPolicyVersion,
   fetchImpl = fetch,
 }) {
-  if (!supabaseUrl || !publishableKey || typeof fetchImpl !== "function") {
+  if (!supabaseUrl || !publishableKey || !requiredPolicyVersion || typeof fetchImpl !== "function") {
     throw new TypeError("SUPABASE_CONSENT_ADAPTER_NOT_CONFIGURED");
   }
 
@@ -19,7 +20,7 @@ export function createSupabaseAiConsentChecker({
 
     const endpoint = new URL("/rest/v1/consent_records", supabaseUrl);
     endpoint.search = new URLSearchParams({
-      select: "granted",
+      select: "granted,policy_version",
       user_id: `eq.${userId}`,
       purpose: "eq.ai_processing",
       order: "decided_at.desc",
@@ -39,6 +40,9 @@ export function createSupabaseAiConsentChecker({
 
     const decisions = await response.json();
     if (!Array.isArray(decisions)) throw new Error("INVALID_CONSENT_RESPONSE");
-    return decisions.length === 1 && decisions[0]?.granted === true;
+    const latest = decisions[0];
+    return decisions.length === 1 &&
+      latest?.granted === true &&
+      latest?.policy_version === requiredPolicyVersion;
   };
 }
