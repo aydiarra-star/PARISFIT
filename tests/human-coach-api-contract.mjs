@@ -39,6 +39,7 @@ const checker = createSupabaseAiConsentChecker({
 assert.equal(await checker({ userId, request: request({ message: "x" }, validAuth) }), true);
 assert.equal(consentFetchCall.url.pathname, "/rest/v1/consent_records");
 assert.equal(consentFetchCall.url.searchParams.get("user_id"), `eq.${userId}`);
+assert.equal(consentFetchCall.url.searchParams.get("select"), "granted,policy_version");
 assert.equal(consentFetchCall.url.searchParams.get("purpose"), "eq.ai_processing");
 assert.equal(consentFetchCall.url.searchParams.get("order"), "decided_at.desc");
 assert.equal(consentFetchCall.url.searchParams.get("limit"), "1");
