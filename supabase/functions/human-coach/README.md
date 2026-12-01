@@ -1,6 +1,6 @@
 # Human Coach — Supabase Edge Function adapter
 
-This is a deployment adapter, not a deployed service. The repository currently has no dedicated PARISFIT Supabase project.
+This is a deployment adapter, not a deployed service. A dedicated PARISFIT Supabase project now exists (iscgjhkzzpmrjexwxhpz, Paris region). The function has not been deployed.
 
 ## Required project configuration
 
@@ -30,4 +30,4 @@ Keep Supabase Edge Function JWT verification enabled at the gateway. The adapter
 
 ## Deployment gate
 
-Before deployment, create or designate a dedicated PARISFIT project, verify the project region and pricing, set the exact app origins, configure secrets, run the function tests against that project, and verify JWT enforcement. No project has been created and no function has been deployed as part of this PR.
+Before deployment, set the exact app origins, configure the AI gateway secrets, add per-user quotas and abuse controls, run integration tests against the dedicated PARISFIT project, and verify JWT enforcement. No function has been deployed.
