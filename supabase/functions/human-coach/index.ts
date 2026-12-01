@@ -15,7 +15,7 @@ type CoachHandlerOptions = {
 const createTypedHandler = createHumanCoachHandler as unknown as
   (options: CoachHandlerOptions) => (request: Request) => Promise<Response>;
 
-const required = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL"];
+const required = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL", "AI_PROCESSING_POLICY_VERSION"];
 const missing = required.filter((name) => !Deno.env.get(name));
 const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
   .split(",")
@@ -53,6 +53,7 @@ const handler = createTypedHandler({
   checkAiProcessingConsent: createSupabaseAiConsentChecker({
     supabaseUrl: Deno.env.get("SUPABASE_URL")!,
     publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
+    requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!,
   }),
 
   // OpenAI-compatible gateway contract. The provider key stays in Edge Function secrets.
