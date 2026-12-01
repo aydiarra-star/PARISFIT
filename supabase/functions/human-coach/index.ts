@@ -22,6 +22,14 @@ const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
   .map((value) => value.trim())
   .filter(Boolean);
 
+const checkAiProcessingConsent = missing.length
+  ? async (): Promise<boolean> => { throw new Error("CONSENT_ADAPTER_NOT_CONFIGURED"); }
+  : createSupabaseAiConsentChecker({
+      supabaseUrl: Deno.env.get("SUPABASE_URL")!,
+      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
+      requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!,
+    });
+
 const handler = createTypedHandler({
   allowedOrigins,
   maxBodyBytes: 8192,
@@ -50,11 +58,7 @@ const handler = createTypedHandler({
 
   // Query the latest ai_processing decision with the caller's JWT. Postgres RLS
   // restricts this read to the authenticated owner; no service-role key exists here.
-  checkAiProcessingConsent: createSupabaseAiConsentChecker({
-    supabaseUrl: Deno.env.get("SUPABASE_URL")!,
-    publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
-    requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!,
-  }),
+  checkAiProcessingConsent,
 
   // OpenAI-compatible gateway contract. The provider key stays in Edge Function secrets.
   generateReply: async ({ message }: CoachInput): Promise<string> => {
