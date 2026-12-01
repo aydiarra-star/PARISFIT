@@ -1,10 +1,12 @@
 import { createHumanCoachHandler } from "../../../api/human-coach/handler.mjs";
+import { createSupabaseAiConsentChecker } from "../../../api/human-coach/supabase-consent.mjs";
 
 type CoachIdentity = { userId: string };
 type CoachInput = { userId: string; message: string };
 type CoachHandlerOptions = {
   allowedOrigins: string[];
   authenticate: (request: Request) => Promise<CoachIdentity | null>;
+  checkAiProcessingConsent: (input: { userId: string; request: Request }) => Promise<boolean>;
   generateReply: (input: CoachInput) => Promise<string>;
   maxBodyBytes: number;
   maxMessageChars: number;
@@ -29,7 +31,7 @@ const handler = createTypedHandler({
   // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
   authenticate: async (request: Request): Promise<CoachIdentity> => {
     const authorization = request.headers.get("authorization") || "";
-    if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("Missing bearer token");
+    if (!/^Bearer\\s+\\S+$/i.test(authorization)) throw new Error("Missing bearer token");
 
     const authUrl = new URL("/auth/v1/user", Deno.env.get("SUPABASE_URL")!);
     const response = await fetch(authUrl, {
@@ -45,6 +47,13 @@ const handler = createTypedHandler({
     if (typeof user?.id !== "string" || !user.id) throw new Error("Invalid user");
     return { userId: user.id };
   },
+
+  // Query the latest ai_processing decision with the caller's JWT. Postgres RLS
+  // restricts this read to the authenticated owner; no service-role key exists here.
+  checkAiProcessingConsent: createSupabaseAiConsentChecker({
+    supabaseUrl: Deno.env.get("SUPABASE_URL")!,
+    publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
+  }),
 
   // OpenAI-compatible gateway contract. The provider key stays in Edge Function secrets.
   generateReply: async ({ message }: CoachInput): Promise<string> => {
