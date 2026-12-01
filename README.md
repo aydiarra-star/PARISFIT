@@ -81,15 +81,3 @@ Huit clips Rocketbox corrigés, consignes synchronisées et 64 vidéos avant/apr
 ## Coach — phase 5 : vidéo réelle et mocap optique (recherche)
 
 [Galerie A/B/C/D](docs/coach/phase5/index.html) · [Rapport](docs/coach/phase5/REPORT.md) · [Solutions/licences](docs/coach/phase5/SOLUTIONS.md). Chaîne locale MediaPipe → Rocketbox → GLB réellement exécutée sur une vidéo publique FitnessScape CC BY 3.0 ; référence CMU optique acquise sous ses conditions. **Prototype vidéo rejeté pour le parcours**, retargeting CMU en revue ; aucun nouveau clip activé. Source/overlay, 16 vidéos comparatives, landmarks et métriques disponibles. Voir les droits et limites avant toute réutilisation.
-
-## Compte PARISFIT — authentification Supabase (incrément préparé)
-
-Le client d'authentification est configuré pour le projet Supabase dédié PARISFIT (iscgjhkzzpmrjexwxhpz, région Paris). L'application permet de créer un compte, se connecter, demander une réinitialisation du mot de passe et se déconnecter.
-
-- Le client utilise uniquement la clé publishable ; aucune clé secrète ou service-role n'est embarquée.
-- La session est gérée par Supabase Auth.
-- Les données historiques du navigateur (habitudes, journal, hydratation, ressenti) restent locales : aucun transfert automatique vers le cloud.
-- Le SDK est chargé depuis esm.sh ; une connexion Internet est nécessaire pour les fonctions de compte. Le reste de la PWA conserve son fonctionnement local.
-- Le chat reste un assistant local à réponses prédéfinies tant que l'Edge Function IA, ses secrets et son quota ne sont pas déployés et vérifiés.
-
-Voir docs/SUPABASE_AUTH_SETUP.md. Cette branche n'est pas fusionnée ni déployée.
