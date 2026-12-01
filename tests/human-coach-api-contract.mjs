@@ -30,9 +30,10 @@ let consentFetchCall;
 const checker = createSupabaseAiConsentChecker({
   supabaseUrl: "https://project.example.supabase.co",
   publishableKey: "sb_publishable_test",
+  requiredPolicyVersion: "human-coach-ai-v1",
   fetchImpl: async (input, init) => {
     consentFetchCall = { url: new URL(input), init };
-    return new Response(JSON.stringify([{ granted: true }]), { status: 200 });
+    return new Response(JSON.stringify([{ granted: true, policy_version: "human-coach-ai-v1" }]), { status: 200 });
   }
 });
 assert.equal(await checker({ userId, request: request({ message: "x" }, validAuth) }), true);
@@ -47,6 +48,7 @@ assert.equal(consentFetchCall.init.headers.apikey, "sb_publishable_test");
 const absentConsentChecker = createSupabaseAiConsentChecker({
   supabaseUrl: "https://project.example.supabase.co",
   publishableKey: "sb_publishable_test",
+  requiredPolicyVersion: "human-coach-ai-v1",
   fetchImpl: async () => new Response("[]", { status: 200 })
 });
 assert.equal(await absentConsentChecker({ userId, request: request({ message: "x" }, validAuth) }), false,
@@ -55,14 +57,25 @@ assert.equal(await absentConsentChecker({ userId, request: request({ message: "x
 const revokedConsentChecker = createSupabaseAiConsentChecker({
   supabaseUrl: "https://project.example.supabase.co",
   publishableKey: "sb_publishable_test",
+  requiredPolicyVersion: "human-coach-ai-v1",
   fetchImpl: async () => new Response('[{"granted":false}]', { status: 200 })
 });
 assert.equal(await revokedConsentChecker({ userId, request: request({ message: "x" }, validAuth) }), false,
   "latest revoked/denied decision must override any previous approval");
 
+const stalePolicyChecker = createSupabaseAiConsentChecker({
+  supabaseUrl: "https://project.example.supabase.co",
+  publishableKey: "sb_publishable_test",
+  requiredPolicyVersion: "human-coach-ai-v2",
+  fetchImpl: async () => new Response('[{"granted":true,"policy_version":"human-coach-ai-v1"}]', { status: 200 })
+});
+assert.equal(await stalePolicyChecker({ userId, request: request({ message: "x" }, validAuth) }), false,
+  "approval for an obsolete policy version must not authorize provider processing");
+
 const unavailableConsentChecker = createSupabaseAiConsentChecker({
   supabaseUrl: "https://project.example.supabase.co",
   publishableKey: "sb_publishable_test",
+  requiredPolicyVersion: "human-coach-ai-v1",
   fetchImpl: async () => new Response("unavailable", { status: 503 })
 });
 await assert.rejects(() => unavailableConsentChecker({ userId, request: request({ message: "x" }, validAuth) }),
