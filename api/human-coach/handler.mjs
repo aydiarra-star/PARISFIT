@@ -4,6 +4,7 @@ const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache
  * @typedef {Object} HumanCoachOptions
  * @property {string[]} [allowedOrigins]
  * @property {(request: Request) => Promise<{userId: string} | null>} [authenticate]
+ * @property {(input: {userId: string, request: Request}) => Promise<boolean>} [checkAiProcessingConsent]
  * @property {(input: {userId: string, message: string}) => Promise<string>} [generateReply]
  * @property {number} [maxBodyBytes]
  * @property {number} [maxMessageChars]
@@ -52,8 +53,8 @@ async function readJsonLimited(request, maxBytes) {
 }
 
 /**
- * Provider-neutral HTTP handler. Authentication and model access are injected
- * by the deployment adapter; absent adapters fail closed (503).
+ * Provider-neutral HTTP handler. Authentication, consent verification and model
+ * access are injected by the deployment adapter; absent adapters fail closed.
  * This module deliberately stores and logs no conversation content.
  * @param {HumanCoachOptions} options
  */
@@ -61,6 +62,7 @@ export function createHumanCoachHandler(options = {}) {
   const {
     allowedOrigins = [],
     authenticate,
+    checkAiProcessingConsent,
     generateReply,
     maxBodyBytes = 8192,
     maxMessageChars = 2000,
@@ -81,7 +83,9 @@ export function createHumanCoachHandler(options = {}) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405, headers);
 
-    if (typeof authenticate !== "function" || typeof generateReply !== "function") {
+    if (typeof authenticate !== "function" ||
+        typeof checkAiProcessingConsent !== "function" ||
+        typeof generateReply !== "function") {
       return json({ error: "COACH_API_NOT_CONFIGURED" }, 503, headers);
     }
     if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
@@ -108,6 +112,18 @@ export function createHumanCoachHandler(options = {}) {
     }
     if (!identity || typeof identity.userId !== "string" || !identity.userId) {
       return json({ error: "UNAUTHORIZED" }, 401, headers);
+    }
+
+    // Consent is checked for every request, after deriving identity from the
+    // validated session and immediately before any provider/model processing.
+    try {
+      const consentGranted = await checkAiProcessingConsent({ userId: identity.userId, request });
+      if (consentGranted !== true) {
+        return json({ error: "AI_PROCESSING_CONSENT_REQUIRED" }, 403, headers);
+      }
+    } catch {
+      // Consent infrastructure failures must never be interpreted as approval.
+      return json({ error: "CONSENT_CHECK_UNAVAILABLE" }, 503, headers);
     }
 
     try {
