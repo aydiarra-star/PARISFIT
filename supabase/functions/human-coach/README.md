@@ -7,7 +7,7 @@ This is a deployment adapter, not a deployed service. The dedicated PARISFIT Sup
 Set these as Edge Function secrets; never put them in the PWA or commit them:
 
 - `SUPABASE_URL`: URL of the dedicated PARISFIT project.
-- `SUPABASE_PUBLISHABLE_KEY`: publishable key for that project. It is used only server-side here to call Auth's user endpoint.
+- `SUPABASE_PUBLISHABLE_KEY`: publishable key for that project. It is used only server-side for Auth validation and the RLS-scoped consent read.
 - `PARISFIT_ALLOWED_ORIGINS`: comma-separated exact HTTPS origins for the production app and approved preview origins. Do not use `*`.
 - `AI_GATEWAY_URL`: HTTPS URL of an OpenAI-compatible chat-completions endpoint.
 - `AI_GATEWAY_API_KEY`: provider credential.
