@@ -43,9 +43,9 @@ def build():
  (public/'assets/coach/coach.glb').write_bytes(original)
  # The public allowlist must contain every resource precached by the published worker.
  worker=(public/'service-worker.js').read_text()
- match=re.search(r'const\\s+FILES\\s*=\\s*\\[(.*?)\\]\\s*;',worker,re.S)
+ match=re.search(r'const\s+FILES\s*=\s*\[(.*?)\]\s*;',worker,re.S)
  assert match,'Service Worker FILES allowlist not found'
- precache=re.findall(r'["']([^"']+)["']',match.group(1))
+ precache=re.findall(r"""[\"']([^\"']+)[\"']""",match.group(1))
  missing=[]
  for entry in precache:
   relative=entry.split('?',1)[0].removeprefix('./') or 'index.html'
