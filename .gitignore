@@ -4,3 +4,6 @@ node_modules/
 # Regenerable Python bytecode is not an audit source or a backup.
 __pycache__/
 *.py[cod]
+
+# Local-only Supabase Auth credentials (never commit these).
+supabase-auth.local.mjs

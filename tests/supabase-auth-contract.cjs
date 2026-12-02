@@ -1,12 +1,15 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const auth=fs.readFileSync("supabase-auth.js","utf8");
+const config=fs.readFileSync("supabase-auth-config.mjs","utf8");
 const app=fs.readFileSync("app.js","utf8");
 const html=fs.readFileSync("index.html","utf8");
 const sw=fs.readFileSync("service-worker.js","utf8");
-assert.match(auth,/sb_publishable_/);
+assert.match(config,/sb_publishable_/);
 assert.doesNotMatch(auth,/service_role|sb_secret_|SUPABASE_SERVICE_ROLE_KEY/i);
-assert.match(auth,/https:\/\/iscgjhkzzpmrjexwxhpz\.supabase\.co/);
+assert.match(config,/https:\/\/iscgjhkzzpmrjexwxhpz\.supabase\.co/);
+assert.match(auth,/supabase-auth\.local\.mjs/);
+assert.match(auth,/resolveParisfitSupabaseConfig/);
 assert.match(auth,/persistSession:\s*true/);
 assert.match(app,/signUp\(/);
 assert.match(app,/signInWithPassword\(/);
