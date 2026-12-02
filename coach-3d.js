@@ -123,8 +123,20 @@ if(host){
  $('coach-stage-timeline').oninput=e=>{paused=true;seek(Number(e.target.value));updateUI();};
  window.addEventListener('parisfit:coach-exercise',e=>select(e.detail.id));
  const coachView=document.getElementById('view-coach');
- const viewObserver=new MutationObserver(()=>{if(coachView.classList.contains('active')&&!ready&&!loading&&!disposed)load();});
- viewObserver.observe(coachView,{attributes:true,attributeFilter:['class']});
+ const ensureCoachLoaded=()=>{if(coachView?.classList.contains('active')&&!ready&&!loading&&!disposed)load();};
+ // Observe the document, not only the section: navigation and preview UI can be
+ // re-rendered independently, while the section's active class remains authoritative.
+ const viewObserver=new MutationObserver(records=>{
+  if(records.some(record=>record.type==='attributes'&&record.target===coachView))ensureCoachLoaded();
+ });
+ viewObserver.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+ // Capture the navigation intent as a fallback for browsers that restore a cached
+ // document before the observer is attached. Run after the app's navigation handler.
+ document.addEventListener('click',event=>{
+  const target=event.target instanceof Element?event.target:null;
+  if(target?.closest('[data-view="coach"], #workout-rec, #workout'))requestAnimationFrame(ensureCoachLoaded);
+ },true);
+ ensureCoachLoaded();
  observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!ready&&!loading&&retry.hidden)load();schedule();},{threshold:0});observer.observe(host);
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',e=>{if(e.matches){stopCamera();paused=true;updateUI();}});
