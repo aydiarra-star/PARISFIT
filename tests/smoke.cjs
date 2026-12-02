@@ -33,6 +33,7 @@ const { chromium } = require('@playwright/test');
     assert.match(await page.locator('#habits').textContent(), /10 minutes de scroll/);
     await page.locator('.mobile-nav [data-view="today"]').click();
     await page.locator('#workout-rec').click();
+    await page.locator('#view-coach').waitFor({state:'visible',timeout:5000});
     assert(await page.locator('#view-coach').isVisible());
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
