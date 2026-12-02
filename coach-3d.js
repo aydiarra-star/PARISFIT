@@ -122,8 +122,9 @@ if(host){
  $('coach-stage-step').onclick=()=>{if(!action)return;paused=true;const phases=COACH_CONTENT[active].phases;const f=action.time/action.getClip().duration;const next=phases.findIndex(p=>p.at>f+.001);stepIndex=next<0?0:next;seek(phases[stepIndex].at);$('coach-stage-timeline').value=phases[stepIndex].at;updateUI();};
  $('coach-stage-timeline').oninput=e=>{paused=true;seek(Number(e.target.value));updateUI();};
  window.addEventListener('parisfit:coach-exercise',e=>select(e.detail.id));
- const coachEntry=document.querySelector('#view-today [data-view="coach"]');
- coachEntry?.addEventListener('click',()=>requestAnimationFrame(()=>{if(!ready&&!loading&&!disposed)load();}));
+ const coachView=document.getElementById('view-coach');
+ const viewObserver=new MutationObserver(()=>{if(coachView.classList.contains('active')&&!ready&&!loading&&!disposed)load();});
+ viewObserver.observe(coachView,{attributes:true,attributeFilter:['class']});
  observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!ready&&!loading&&retry.hidden)load();schedule();},{threshold:0});observer.observe(host);
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',e=>{if(e.matches){stopCamera();paused=true;updateUI();}});
