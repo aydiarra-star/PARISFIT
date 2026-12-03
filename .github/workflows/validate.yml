@@ -80,6 +80,7 @@ jobs:
           mkdir -p .cache
           {
             npm run test:browser
+            node tests/human-coach-ui-browser.cjs
           } 2>&1 | tee .cache/phase18-browser-ci.log
       - name: Test du runtime isolé et de l’authentification de la démo
         run: |
