@@ -6,6 +6,7 @@ on:
       - "api/human-coach/**"
       - "supabase/functions/human-coach/**"
       - "tests/human-coach-server-security.mjs"
+      - "tests/human-coach-quota-*.sql"
       - ".github/workflows/human-coach-server-security.yml"
   pull_request:
     paths:
