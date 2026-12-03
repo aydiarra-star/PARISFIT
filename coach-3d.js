@@ -123,10 +123,10 @@ if(host){
  $('coach-stage-timeline').oninput=e=>{paused=true;seek(Number(e.target.value));updateUI();};
  window.addEventListener('parisfit:coach-exercise',e=>select(e.detail.id));
  const coachView=document.getElementById('view-coach');
- const ensureCoachLoaded=()=>{if((window.parisfitCoachRequested||coachView?.classList.contains('active'))&&!ready&&!loading&&!disposed)load();};
+ const ensureCoachLoaded=()=>{if((window.parisfitCoachRequested||coachView?.classList.contains('active'))&&!ready&&!loading){disposed=false;load();}};
  // Expose a narrow navigation hook so the app starts the model synchronously
  // after activating the Coach view; observers remain as browser/cache fallbacks.
- window.parisfitLoadCoach=()=>{window.parisfitCoachRequested=true;ensureCoachLoaded();};
+ window.parisfitLoadCoach=()=>{window.parisfitCoachRequested=true;if(host?.isConnected){disposed=false;ensureCoachLoaded();}};
  // Observe the document, not only the section: navigation and preview UI can be
  // re-rendered independently, while the section's active class remains authoritative.
  const viewObserver=new MutationObserver(records=>{
@@ -144,7 +144,7 @@ if(host){
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',e=>{if(e.matches){stopCamera();paused=true;updateUI();}});
  window.addEventListener('pagehide',e=>{cancelAnimationFrame(raf);if(!e.persisted){disposed=true;requestToken++;observer.disconnect();disposeScene();}});
- window.addEventListener('pageshow',schedule);
+ window.addEventListener('pageshow',()=>{if(window.parisfitCoachRequested||coachView?.classList.contains('active')){disposed=false;ensureCoachLoaded();}else schedule();});
 }
 
 // Read-only diagnostics for reproducible tests; never exposes mutable Three.js objects.
