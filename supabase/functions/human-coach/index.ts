@@ -1,6 +1,7 @@
 import { createHumanCoachHandler } from "../../../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../../../api/human-coach/supabase-consent.mjs";
 import { createGroqProvider } from "../../../api/human-coach/groq-provider.mjs";
+import { normalizeSupabaseCoachRequest } from "../../../api/human-coach/supabase-request.mjs";
 
 type CoachIdentity = { userId: string };
 type CoachMessage = { role: "user" | "assistant"; content: string };
@@ -24,7 +25,6 @@ const provider = Deno.env.get("AI_PROVIDER") || "";
 const required = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "GROQ_API_KEY", "GROQ_MODEL", "AI_PROCESSING_POLICY_VERSION"];
 const missing = required.filter((name) => !Deno.env.get(name));
 if (provider !== "groq") missing.push("AI_PROVIDER_UNSUPPORTED");
-
 const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
   .split(",").map((value) => value.trim()).filter(Boolean);
 
@@ -38,10 +38,7 @@ const checkAiProcessingConsent = missing.length
 
 const generateReply: (input: CoachInput) => Promise<string> = missing.length
   ? async () => { throw new Error("AI_PROVIDER_NOT_CONFIGURED"); }
-  : createGroqProvider({
-      apiKey: Deno.env.get("GROQ_API_KEY")!,
-      model: Deno.env.get("GROQ_MODEL")!,
-    });
+  : createGroqProvider({ apiKey: Deno.env.get("GROQ_API_KEY")!, model: Deno.env.get("GROQ_MODEL")! });
 
 const handler = createTypedHandler({
   allowedOrigins,
@@ -51,8 +48,6 @@ const handler = createTypedHandler({
   maxHistoryMessages: 10,
   maxHistoryMessageChars: 1200,
   maxHistoryTotalChars: 6000,
-
-  // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
   authenticate: async (request: Request): Promise<CoachIdentity> => {
     const authorization = request.headers.get("authorization") || "";
     if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("Missing bearer token");
@@ -67,8 +62,6 @@ const handler = createTypedHandler({
     if (typeof user?.id !== "string" || !user.id) throw new Error("Invalid user");
     return { userId: user.id };
   },
-
-  // Read the latest ai_processing decision with the caller JWT and RLS.
   checkAiProcessingConsent,
   generateReply,
 });
@@ -80,5 +73,5 @@ Deno.serve(async (request: Request) => {
       headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
     });
   }
-  return handler(request);
+  return handler(normalizeSupabaseCoachRequest(request));
 });
