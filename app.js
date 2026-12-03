@@ -182,7 +182,8 @@ function coachInit(){
 
   $("#coach-stage-start").onclick=coachStartSingleExercise;$("#coach-start-session").onclick=coachStartSession;
   $("#coach-chat-send").onclick=coachChatSend;
-  $("#coach-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter")coachChatSend();});
+  $("#coach-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();coachChatSend();}});
+  $("#coach-ai-consent").addEventListener("click",e=>{const action=e.target.closest("[data-ai-consent]")?.dataset.aiConsent;if(action)coachSaveAiConsent(action==="grant");});
   $("#coach-settings").onclick=settings;
   const previewButton=$("#coach-pr13-toggle"),previewFrame=$("#coach-pr13-frame"),previewPanel=$("#coach-pr13-embed"),previewStatus=$("#coach-pr13-status");
   const openCoachPreview=()=>{
@@ -247,35 +248,136 @@ function coachStartSession(){
  $("#coach-stage-start").onclick=()=>{coachSessionIndex++;if(coachSessionIndex>=5){coachSessionIndex=-1;$("#coach-stage-start").textContent="Commencer cette séance";$("#coach-stage-start").onclick=coachStartSession;toast("Parcours de consignes terminé. Aucun entraînement effectué n’est enregistré.");return;}renderCoachStage(coachExercises[coachSessionIndex].id);$("#coach-stage-index").textContent="SÉANCE GUIDÉE · "+(coachSessionIndex+1)+" / 5";};
  $("#coach-stage-visual").scrollIntoView({behavior:"smooth",block:"center"});toast("Séance guidée démarrée. Premier exercice : "+coachExercises[0].title+".");
 }
-function coachChatSend(){
-  const input=$("#coach-chat-input");const q=input.value.trim();if(!q)return;
-  coachChatAdd(q,true);input.value="";
-  setTimeout(()=>coachChatReply(q),500);
+const COACH_AI_POLICY_VERSION = "human-coach-ai-v1";
+let coachConversation = [];
+let coachChatBusy = false;
+
+function coachRenderConsent(){
+  const panel=$("#coach-ai-consent");
+  panel.innerHTML='<h3>Autoriser le traitement IA du Human Coach ?</h3>'+
+    '<p>Si tu acceptes, le texte de ton message et jusqu’à dix messages précédents de cette conversation seront transmis à Groq pour générer une réponse. Le journal, les habitudes, les données d’activité et les ressentis enregistrés dans l’application ne sont pas joints automatiquement.</p>'+
+    '<p>Groq indique que les requêtes peuvent être conservées jusqu’à trente jours sauf activation d’une option Zero Data Retention. L’activation de cette option pour PARISFIT n’est pas vérifiée à ce stade. N’envoie pas de données médicales, de coordonnées, de mots de passe ni d’informations confidentielles.</p>'+
+    '<p>Le coach ne pose pas de diagnostic et ne remplace pas un professionnel. Tu peux refuser : les autres fonctions de PARISFIT restent accessibles. Tu peux changer ton choix ultérieurement dans cet écran.</p>'+
+    '<div class="coach-ai-consent-actions"><button type="button" data-ai-consent="grant">J’accepte l’envoi à Groq</button><button type="button" data-ai-consent="deny">Refuser</button></div>';
+  panel.hidden=false;
 }
+
+async function coachEnsureAiConsent(){
+  if(!parisfitAuthReady)await initParisfitAuth();
+  if(!parisfitAuthReady||!parisfitAuthUser||!parisfitSupabaseClient){
+    toast("Connecte-toi à ton compte pour utiliser le Human Coach IA.");
+    settings();
+    return false;
+  }
+  const {data,error}=await parisfitSupabaseClient.from("consent_records")
+    .select("granted,policy_version")
+    .eq("user_id",parisfitAuthUser.id)
+    .eq("purpose","ai_processing")
+    .order("decided_at",{ascending:false})
+    .limit(1)
+    .maybeSingle();
+  if(error){
+    coachChatAdd("Je ne peux pas vérifier ton consentement pour le moment. Aucun message n’a été envoyé au fournisseur IA.",false);
+    return false;
+  }
+  if(data?.granted===true&&data.policy_version===COACH_AI_POLICY_VERSION){
+    $("#coach-ai-consent").hidden=true;
+    return true;
+  }
+  coachRenderConsent();
+  return false;
+}
+
+async function coachSaveAiConsent(granted){
+  const panel=$("#coach-ai-consent");
+  if(!parisfitSupabaseClient||!parisfitAuthUser){toast("Connecte-toi avant de choisir.");return;}
+  panel.setAttribute("aria-busy","true");
+  const {error}=await parisfitSupabaseClient.from("consent_records").insert({
+    user_id:parisfitAuthUser.id,
+    purpose:"ai_processing",
+    granted,
+    policy_version:COACH_AI_POLICY_VERSION
+  });
+  panel.removeAttribute("aria-busy");
+  if(error){
+    coachChatAdd("Ton choix n’a pas pu être enregistré. Aucun message n’a été transmis au fournisseur IA.",false);
+    return;
+  }
+  panel.hidden=true;
+  if(!granted){
+    toast("Tu as refusé le traitement IA. PARISFIT reste accessible.");
+    return;
+  }
+  toast("Consentement IA enregistré.");
+  if($("#coach-chat-input").value.trim())await coachChatSend();
+}
+
+function coachContextHistory(){
+  let history=coachConversation.slice(-10).map(item=>({
+    role:item.role,
+    content:item.content.slice(-1200)
+  }));
+  while(history.reduce((sum,item)=>sum+item.content.length,0)>6000)history.shift();
+  if(history.length&&history[0].role!=="user")history.shift();
+  if(history.length&&history[history.length-1].role!=="assistant")history.pop();
+  return history;
+}
+
+async function coachChatSend(){
+  if(coachChatBusy)return;
+  const input=$("#coach-chat-input"),send=$("#coach-chat-send"),q=input.value.trim();
+  if(!q)return;
+  if(q.length>2000){toast("Ton message est trop long (2 000 caractères maximum).");return;}
+  if(!await coachEnsureAiConsent())return;
+
+  const history=coachContextHistory();
+  coachChatBusy=true;send.disabled=true;input.disabled=true;
+  coachChatAdd(q,true);input.value="";
+  coachConversation.push({role:"user",content:q});
+  try{
+    const {data,error}=await parisfitSupabaseClient.functions.invoke("human-coach",{
+      body:{message:q,history}
+    });
+    if(error||typeof data?.reply!=="string"||!data.reply.trim()){
+      coachConversation.pop();
+      const status=error?.context?.status||error?.status||0;
+      const message=status===503
+        ?"Le Human Coach IA n’est pas encore configuré ou est temporairement indisponible. Aucune réponse prédéfinie ne sera présentée comme une réponse IA."
+        :status===403
+          ?"Le traitement IA n’est pas autorisé. Vérifie ton consentement avant de réessayer."
+          :"Je n’ai pas pu joindre le Human Coach IA. Réessaie plus tard ; ton message n’a pas été enregistré dans PARISFIT.";
+      coachChatAdd(message,false);
+      return;
+    }
+    coachConversation.push({role:"assistant",content:data.reply});
+    coachChatAdd(data.reply,false);
+  }catch{
+    coachConversation.pop();
+    coachChatAdd("Connexion au Human Coach IA impossible. Réessaie lorsque le service sera disponible.",false);
+  }finally{
+    coachChatBusy=false;send.disabled=false;input.disabled=false;input.focus();
+  }
+}
+
 function coachChatAdd(text,me){
-  const box=$("#coach-chat-box");const div=document.createElement("div");div.className="coach-message"+(me?" coach-message-me":" coach-message-coach");
-  if(me){div.style.flexDirection="row-reverse";div.innerHTML='<div class="coach-message-bubble" style="background:#10b981;color:#000;border-bottom-right-radius:2px">'+escape(text)+'</div><div class="coach-message-avatar" style="background:#cbd5e1;color:#061b14">'+(data.name?escape(data.name[0].toUpperCase()):"A")+'</div>';}
-  else{div.innerHTML='<div class="coach-message-avatar">🤖</div><div class="coach-message-bubble">'+escape(text)+'</div>';}
+  const box=$("#coach-chat-box"),div=document.createElement("div");
+  div.className="coach-message"+(me?" coach-message-me":" coach-message-coach");
+  if(me){
+    div.style.flexDirection="row-reverse";
+    div.innerHTML='<div class="coach-message-bubble" style="background:#10b981;color:#000;border-bottom-right-radius:2px">'+escape(text)+'</div><div class="coach-message-avatar" style="background:#cbd5e1;color:#061b14">'+(data.name?escape(data.name[0].toUpperCase()):"A")+'</div>';
+  }else{
+    div.innerHTML='<div class="coach-message-avatar">✦</div><div class="coach-message-bubble">'+escape(text)+'</div>';
+  }
   box.appendChild(div);box.scrollTop=box.scrollHeight;
 }
-function coachChatReply(q){
-  const lq=q.toLowerCase();
-  let reply="Je suis là pour t'aider. Tu peux me demander une séance, un exercice ciblé ou un conseil selon ton énergie.";
-  if(lq.match(/douleur|blessure|soulager|mal au/))reply="Je ne peux pas évaluer une douleur ni proposer une rééducation. Arrête le mouvement qui fait mal et demande conseil à un professionnel de santé.";
-  else if(lq.match(/cardio|endurance|souffle/))reply="Je te suggère : Jumping Jacks 30 s, Mountain Climbers 30 s, puis 1 min de marche récupération. Répète 3 fois selon ton énergie. Hydrate-toi.";
-  else if(lq.match(/renforcement|muscu|bras|pectoraux|fessiers|jambes/))reply="Essaie : Squat 12 reps, Pompes 8–12 reps, Gainage 30–60 s, Fentes 10 par jambe. Garde le dos droit et va à ton rythme.";
-  else if(lq.match(/dos|lombaire/))reply="Privilégie l'étirement du dos et la mobilité épaules. Bouge lentement et ne force jamais sur une douleur.";
-  else if(lq.match(/etir|soupl|récup|récupération|relax/))reply="Fais des étirements doux : dos, épaules, jambes. Respire calmement et reste dans chaque position 30–60 s.";
-  else if(lq.match(/débutant|commencer|facile|reprendre/))reply="Commence par la séance « Renforcement & Cardio » 20 min niveau débutant, sans matériel. C'est idéal pour reprendre en douceur.";
-  else if(lq.match(/énergie|fatigue|forme/))reply="Selon ton énergie déclarée, je te propose un rythme adapté : douce = récupération, modérée = séance légère, bonne = séance complète.";
-  coachChatAdd(reply,false);
-}
+
 function coachQuick(q){
-  const map={fullbody:"Je veux une séance Full Body 20 min",cardio:"Propose-moi un cardio débutant",dos:"Comment soulager le dos ?",etirement:"Une routine d'étirements"};
-  coachChatAdd(map[q],true);coachChatReply(map[q]);
+  const map={fullbody:"Je veux une séance Full Body de 20 minutes adaptée à mon niveau.",cardio:"Propose-moi une activité cardio douce pour débuter.",dos:"Quels repères généraux pour préserver mon dos pendant l’activité ?",etirement:"Propose-moi une routine de mobilité douce."};
+  $("#coach-chat-input").value=map[q]||"";
+  coachChatSend();
 }
 coachInit();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261203-36",{updateViaCache:"none"}).catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261203-38",{updateViaCache:"none"}).catch(()=>{}));
 // Reuse existing journeys; no duplicate pages or persisted illustrative measurements.
 $("#water-quick").onclick=()=>$("#water-add").click();
 $("#workout").onclick=()=>view("coach");
