@@ -242,10 +242,10 @@ assert.deepEqual(integrationOrder, ["consent", "quota"], "quota exhaustion stops
 
 const edgeEntrypoint = await readFile(new URL("../supabase/functions/human-coach/index.ts", import.meta.url), "utf8");
 assert.match(edgeEntrypoint, /SUPABASE_PUBLISHABLE_KEYS/);
-assert.match(edgeEntrypoint, /keys\\?\\.default/);
+assert.ok(edgeEntrypoint.includes("keys?.default"));
 assert.doesNotMatch(edgeEntrypoint, /SUPABASE_PUBLISHABLE_KEY["']/);
-assert.match(edgeEntrypoint, /generateReply: missing\\.length/);
-assert.match(edgeEntrypoint, /configured: missing\\.length === 0/);
+assert.ok(edgeEntrypoint.includes("generateReply: missing.length"));
+assert.ok(edgeEntrypoint.includes("configured: missing.length === 0"));
 const quotaMigration = await readFile(new URL("../supabase/migrations/20261203190000_human_coach_per_user_quota.sql", import.meta.url), "utf8");
 assert.match(quotaMigration, /ENABLE ROW LEVEL SECURITY/i);
 assert.match(quotaMigration, /REVOKE ALL ON TABLE public\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
