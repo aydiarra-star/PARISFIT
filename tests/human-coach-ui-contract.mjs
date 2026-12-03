@@ -11,6 +11,7 @@ const [app, html, serviceWorker, consentPolicy] = await Promise.all([
 assert.match(app, /functions\.invoke\("human-coach"/, "chat UI calls the Supabase Human Coach function");
 assert.match(app, /\$\$\("\.view"\)\.forEach/, "view navigation uses querySelectorAll");
 assert.match(app, /\$\$\("\[data-view\]"\)\.forEach/, "view buttons use querySelectorAll");
+assert.match(app, /\$\$\("\[data-view\]"\)\.forEach\(trigger=>trigger\.addEventListener\("click"/, "navigation controls have direct click handlers");
 assert.doesNotMatch(app, /function coachChatReply\(/, "no canned reply may masquerade as an AI response");
 assert.match(app, /COACH_AI_POLICY_VERSION\s*=\s*"human-coach-ai-v1"/, "client and server consent policy versions are explicit");
 assert.match(app, /purpose:\s*"ai_processing"/, "AI processing consent is stored as a distinct purpose");
