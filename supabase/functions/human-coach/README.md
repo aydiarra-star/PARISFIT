@@ -18,7 +18,7 @@ The adapter uses the fixed official endpoint `https://api.groq.com/openai/v1/cha
 
 ## Authentication and consent
 
-Keep Supabase Edge Function JWT verification enabled. The adapter also validates the incoming bearer token with Supabase Auth `/auth/v1/user`. It then reads the latest `ai_processing` decision with the caller's token so owner-only RLS applies. Missing, denied/revoked, stale-policy or unavailable consent blocks model access. Consent is rechecked on every request immediately before generation.
+The Supabase function URL is `/functions/v1/human-coach`; the adapter normalizes that incoming path to the provider-neutral `/v1/chat` route before dispatch. This route mapping is covered by a unit test. Keep Supabase Edge Function JWT verification enabled. The adapter also validates the incoming bearer token with Supabase Auth `/auth/v1/user`. It then reads the latest `ai_processing` decision with the caller's token so owner-only RLS applies. Missing, denied/revoked, stale-policy or unavailable consent blocks model access. Consent is rechecked on every request immediately before generation.
 
 ## Conversation context
 
