@@ -40,6 +40,10 @@ Ne jamais déduire une garantie de confidentialité ou de gratuité à partir du
 - En cas de quota dépassé, de délai expiré ou de fournisseur indisponible, retourner une indisponibilité contrôlée ; ne pas prétendre qu'une réponse IA a été produite.
 - Conserver les limites, le statut de vérification, la date de vérification et les décisions de confidentialité dans la documentation du projet, sans enregistrer de secrets.
 
+## Premier candidat retenu pour le Human Coach
+
+Groq est retenu comme premier candidat technique pour l'adaptateur serveur, avec l'API officielle OpenAI-compatible. Le raccordement et les tests simulés sont suivis dans la PR Human Coach dédiée. Ce choix n'est pas une autorisation de traitement de données personnelles : les paramètres de conservation, la disponibilité effective de Zero Data Retention et les quotas du compte PARISFIT doivent être vérifiés avant toute donnée réelle. Aucun secret Groq n'est configuré.
+
 ## Statut
 
 Cette source est ajoutée comme **catalogue de veille et de sélection**. Aucun fournisseur supplémentaire n'est considéré comme approuvé, aucun compte ni secret n'est configuré, et aucune API n'est appelée par cette documentation. L'intégration d'un fournisseur reste soumise à une revue de confidentialité, de quota, de sécurité et à des tests dédiés.
