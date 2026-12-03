@@ -16,13 +16,12 @@ function view(n){
  window.dispatchEvent(new CustomEvent("parisfit:view-change",{detail:{view:n}}));
  window.scrollTo({top:0,behavior:"smooth"});
 }
-// Delegation survives dynamic view content and prevents stale per-button handlers.
-document.addEventListener("click",event=>{
- const trigger=event.target.closest?.("[data-view]");
- if(!trigger)return;
+// Bind each declared navigation control directly; use $ (querySelectorAll)
+// because one click can originate from any of the four app views.
+$("[data-view]").forEach(trigger=>trigger.addEventListener("click",event=>{
  if(trigger.tagName==="A")event.preventDefault();
  view(trigger.dataset.view);
-},true);
+}));
 $("#date").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 function dialog(html){$("#modal-content").innerHTML=html;$("#modal").showModal()}
 $("#modal").addEventListener("close",()=>clearInterval(breath.timer));
