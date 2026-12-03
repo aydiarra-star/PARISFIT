@@ -12,10 +12,10 @@ export function createSupabaseAiConsentChecker({ supabaseUrl, publishableKey, re
     if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("MISSING_USER_SESSION");
     const endpoint = new URL("/rest/v1/consent_records", supabaseUrl);
     endpoint.search = new URLSearchParams({
-      select: "granted,policy_version",
+      select: "granted,policy_version,decision_seq",
       user_id: `eq.${userId}`,
       purpose: "eq.ai_processing",
-      order: "decided_at.desc",
+      order: "decision_seq.desc",
       limit: "1"
     }).toString();
     const response = await fetchImpl(endpoint, {
