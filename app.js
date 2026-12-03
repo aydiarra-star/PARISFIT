@@ -285,10 +285,10 @@ async function coachEnsureAiConsent(){
   let data,error;
   try{
     ({data,error}=await parisfitSupabaseClient.from("consent_records")
-      .select("granted,policy_version")
+      .select("granted,policy_version,decision_seq")
       .eq("user_id",parisfitAuthUser.id)
       .eq("purpose","ai_processing")
-      .order("decided_at",{ascending:false})
+      .order("decision_seq",{ascending:false})
       .limit(1)
       .maybeSingle());
   }catch{error=true;}
