@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHumanCoachHandler } from "../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../api/human-coach/supabase-consent.mjs";
 import { createGroqProvider } from "../api/human-coach/groq-provider.mjs";
+import { normalizeSupabaseCoachRequest } from "../api/human-coach/supabase-request.mjs";
 
 const origin = "https://aydiarra-star.github.io";
 const url = "https://api.example.test/v1/chat";
@@ -12,6 +13,11 @@ const request = (body, extra = {}) => new Request(url, {
   headers: { origin, "content-type": "application/json", ...extra },
   body: JSON.stringify(body)
 });
+const edgeRequest = normalizeSupabaseCoachRequest(new Request("https://project.supabase.co/functions/v1/human-coach?ignored=1", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify({ message: "route test" }) }));
+assert.equal(new URL(edgeRequest.url).pathname, "/v1/chat", "Supabase function route must reach the provider-neutral chat handler");
+assert.equal(new URL(edgeRequest.url).search, "", "unneeded query parameters are stripped");
+assert.deepEqual(await edgeRequest.json(), { message: "route test" }, "request body is preserved during route normalization");
+
 const priorTurns = [
   { role: "user", content: "Je veux reprendre le sport." },
   { role: "assistant", content: "Quel rythme serait réaliste pour toi ?" }
