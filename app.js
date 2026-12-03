@@ -205,7 +205,7 @@ function coachInit(){
     }
   };
   previewFrame.addEventListener("load",()=>{previewStatus.textContent="Prévisualisation intégrée chargée. Les contrôles et les retours visuels sont disponibles dans le cadre.";});
-  $("[data-view='coach']").forEach(b=>b.addEventListener("click",()=>{renderCoachStats();}));
+  $$("[data-view='coach']").forEach(b=>b.addEventListener("click",()=>{renderCoachStats();}));
   $$("[data-q]").forEach(b=>b.onclick=()=>coachQuick(b.dataset.q));
   $$("[data-filter]").forEach(b=>b.onclick=function(){$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===this));renderCoachExercises(this.dataset.filter);});
 }
