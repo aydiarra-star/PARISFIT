@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHumanCoachHandler } from "../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../api/human-coach/supabase-consent.mjs";
+import { createSupabaseHumanCoachQuotaChecker } from "../api/human-coach/supabase-quota.mjs";
 import { createGroqProvider } from "../api/human-coach/groq-provider.mjs";
 import { normalizeSupabaseCoachRequest } from "../api/human-coach/supabase-request.mjs";
 
@@ -91,6 +92,7 @@ const configured = createHumanCoachHandler({
     assert.equal(input.userId, userId, "consent identity comes from validated authentication");
     return true;
   },
+  checkAiQuota: async input => { assert.equal(input.userId, userId); return true; },
   generateReply: async input => { calls.push(input); return "  Bonjour. Comment puis-je t'aider ?  "; }
 });
 response = await configured(request({ message: "Bonjour" }));
@@ -121,6 +123,7 @@ let providerCallsWithoutConsent = 0;
 const denied = createHumanCoachHandler({
   allowedOrigins: [origin], authenticate: async () => ({ userId }),
   checkAiProcessingConsent: async () => false,
+  checkAiQuota: async () => true,
   generateReply: async () => { providerCallsWithoutConsent++; return "must not run"; }
 });
 response = await denied(request({ message: "test", history: priorTurns }, validAuth));
@@ -131,6 +134,7 @@ assert.equal(providerCallsWithoutConsent, 0, "provider is never called without c
 const consentUnavailable = createHumanCoachHandler({
   allowedOrigins: [origin], authenticate: async () => ({ userId }),
   checkAiProcessingConsent: async () => { throw new Error("database details must not leak"); },
+  checkAiQuota: async () => true,
   generateReply: async () => { providerCallsWithoutConsent++; return "must not run"; }
 });
 response = await consentUnavailable(request({ message: "test" }, validAuth));
@@ -149,6 +153,7 @@ assert.equal(response.status, 413, "oversized current messages are rejected");
 const brokenProvider = createHumanCoachHandler({
   allowedOrigins: [origin], authenticate: async () => ({ userId }),
   checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
   generateReply: async () => { throw new Error("sensitive provider diagnostic"); }
 });
 response = await brokenProvider(request({ message: "test" }, validAuth));
@@ -157,6 +162,56 @@ assert.deepEqual(await response.json(), { error: "COACH_TEMPORARILY_UNAVAILABLE"
 const health = await unconfigured(new Request("https://api.example.test/healthz"));
 assert.equal(health.status, 200);
 assert.equal((await health.json()).mode, "adapter-dependent");
+
+// Quota RPC contract: caller JWT only, no client-supplied identity or service-role key.
+let quotaCall;
+const quotaChecker = createSupabaseHumanCoachQuotaChecker({
+  supabaseUrl: "https://project.example.supabase.co",
+  publishableKey: "sb_publishable_test",
+  fetchImpl: async (input, init) => {
+    quotaCall = { url: new URL(input), init };
+    return new Response("true", { status: 200 });
+  }
+});
+assert.equal(await quotaChecker({ userId, request: request({ message: "x" }, validAuth) }), true);
+assert.equal(quotaCall.url.pathname, "/rest/v1/rpc/consume_human_coach_quota");
+assert.equal(quotaCall.init.method, "POST");
+assert.equal(quotaCall.init.headers.authorization, "Bearer valid-session");
+assert.equal(quotaCall.init.headers.apikey, "sb_publishable_test");
+assert.equal(quotaCall.init.body, "{}");
+assert.equal("service_role" in quotaCall.init.headers, false);
+const quotaBlockedChecker = createSupabaseHumanCoachQuotaChecker({
+  supabaseUrl: "https://project.example.supabase.co", publishableKey: "sb_publishable_test",
+  fetchImpl: async () => new Response("false", { status: 200 })
+});
+assert.equal(await quotaBlockedChecker({ userId, request: request({ message: "x" }, validAuth) }), false);
+const quotaUnavailableChecker = createSupabaseHumanCoachQuotaChecker({
+  supabaseUrl: "https://project.example.supabase.co", publishableKey: "sb_publishable_test",
+  fetchImpl: async () => new Response("unavailable", { status: 503 })
+});
+await assert.rejects(() => quotaUnavailableChecker({ userId, request: request({ message: "x" }, validAuth) }), /QUOTA_LOOKUP_FAILED/);
+
+let quotaProviderCalls = 0;
+const quotaExceeded = createHumanCoachHandler({
+  allowedOrigins: [origin], authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => false,
+  generateReply: async () => { quotaProviderCalls++; return "must not run"; }
+});
+response = await quotaExceeded(request({ message: "test" }, validAuth));
+assert.equal(response.status, 429);
+assert.equal((await response.json()).error, "AI_QUOTA_EXCEEDED");
+assert.equal(quotaProviderCalls, 0, "provider is not called after quota exhaustion");
+const quotaCheckUnavailable = createHumanCoachHandler({
+  allowedOrigins: [origin], authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => { throw new Error("quota database details"); },
+  generateReply: async () => { quotaProviderCalls++; return "must not run"; }
+});
+response = await quotaCheckUnavailable(request({ message: "test" }, validAuth));
+assert.equal(response.status, 503);
+assert.equal((await response.json()).error, "AI_QUOTA_CHECK_UNAVAILABLE");
+assert.equal(quotaProviderCalls, 0, "provider is not called when quota cannot be checked");
 
 // Groq adapter contract: fixed official endpoint, server key, history, bounded output policy.
 let groqCall;
