@@ -5,6 +5,7 @@ on:
     paths:
       - "api/human-coach/**"
       - "supabase/functions/human-coach/**"
+      - "supabase/migrations/**"
       - "tests/human-coach-api-contract.mjs"
       - ".github/workflows/human-coach-api.yml"
   pull_request:
