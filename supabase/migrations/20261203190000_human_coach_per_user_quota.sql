@@ -33,29 +33,29 @@ BEGIN
     RAISE EXCEPTION 'AUTH_REQUIRED' USING ERRCODE = '28000';
   END IF;
 
-  INSERT INTO public.human_coach_usage (
+  INSERT INTO public.human_coach_usage AS usage (
     user_id, hour_window_start, hourly_requests, day_window_start, daily_requests, updated_at
   ) VALUES (v_user_id, v_hour, 1, v_day, 1, v_now)
   ON CONFLICT (user_id) DO UPDATE SET
     hour_window_start = CASE
-      WHEN public.human_coach_usage.hour_window_start < EXCLUDED.hour_window_start
-      THEN EXCLUDED.hour_window_start ELSE public.human_coach_usage.hour_window_start END,
+      WHEN usage.hour_window_start < EXCLUDED.hour_window_start
+      THEN EXCLUDED.hour_window_start ELSE usage.hour_window_start END,
     hourly_requests = CASE
-      WHEN public.human_coach_usage.hour_window_start < EXCLUDED.hour_window_start
-      THEN 1 ELSE public.human_coach_usage.hourly_requests + 1 END,
+      WHEN usage.hour_window_start < EXCLUDED.hour_window_start
+      THEN 1 ELSE usage.hourly_requests + 1 END,
     day_window_start = CASE
-      WHEN public.human_coach_usage.day_window_start < EXCLUDED.day_window_start
-      THEN EXCLUDED.day_window_start ELSE public.human_coach_usage.day_window_start END,
+      WHEN usage.day_window_start < EXCLUDED.day_window_start
+      THEN EXCLUDED.day_window_start ELSE usage.day_window_start END,
     daily_requests = CASE
-      WHEN public.human_coach_usage.day_window_start < EXCLUDED.day_window_start
-      THEN 1 ELSE public.human_coach_usage.daily_requests + 1 END,
+      WHEN usage.day_window_start < EXCLUDED.day_window_start
+      THEN 1 ELSE usage.daily_requests + 1 END,
     updated_at = EXCLUDED.updated_at
   WHERE
-    (public.human_coach_usage.hour_window_start < EXCLUDED.hour_window_start
-      OR public.human_coach_usage.hourly_requests < 20)
+    (usage.hour_window_start < EXCLUDED.hour_window_start
+      OR usage.hourly_requests < 20)
     AND
-    (public.human_coach_usage.day_window_start < EXCLUDED.day_window_start
-      OR public.human_coach_usage.daily_requests < 100)
+    (usage.day_window_start < EXCLUDED.day_window_start
+      OR usage.daily_requests < 100)
   RETURNING hourly_requests, daily_requests INTO v_hourly, v_daily;
 
   IF NOT FOUND THEN
