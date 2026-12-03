@@ -39,7 +39,14 @@ const checkAiProcessingConsent = missing.length
       requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!,
     });
 
-const checkAiQuota = missing.length\n  ? async (): Promise<boolean> => { throw new Error("QUOTA_ADAPTER_NOT_CONFIGURED"); }\n  : createSupabaseHumanCoachQuotaChecker({\n      supabaseUrl: Deno.env.get("SUPABASE_URL")!,\n      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,\n    });\n\nconst generateReply: (input: CoachInput) => Promise<string> = missing.length
+const checkAiQuota = missing.length
+  ? async (): Promise<boolean> => { throw new Error("QUOTA_ADAPTER_NOT_CONFIGURED"); }
+  : createSupabaseHumanCoachQuotaChecker({
+      supabaseUrl: Deno.env.get("SUPABASE_URL")!,
+      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
+    });
+
+const generateReply: (input: CoachInput) => Promise<string> = missing.length
   ? async () => { throw new Error("AI_PROVIDER_NOT_CONFIGURED"); }
   : createGroqProvider({ apiKey: Deno.env.get("GROQ_API_KEY")!, model: Deno.env.get("GROQ_MODEL")! });
 
@@ -67,6 +74,7 @@ const handler = createTypedHandler({
     return { userId: user.id };
   },
   checkAiProcessingConsent,
+  checkAiQuota,
   generateReply,
 });
 
