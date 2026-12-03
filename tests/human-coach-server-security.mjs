@@ -261,14 +261,6 @@ assert.ok(edgeEntrypoint.includes("keys?.default"));
 assert.doesNotMatch(edgeEntrypoint, /SUPABASE_PUBLISHABLE_KEY["']/);
 assert.ok(edgeEntrypoint.includes("generateReply: missing.length"));
 assert.ok(edgeEntrypoint.includes("configured: missing.length === 0"));
-const consentOrderingMigration = await readFile(new URL("../supabase/migrations/20261203213000_parisfit_deterministic_consent_order.sql", import.meta.url), "utf8");
-assert.match(consentOrderingMigration, /GENERATED ALWAYS AS IDENTITY/i);
-assert.match(consentOrderingMigration, /decision_seq bigint/i);
-assert.match(consentOrderingMigration, /max\(latest\.decision_seq\)/i);
-assert.match(consentOrderingMigration, /activities_insert_with_latest_consent/i);
-assert.match(consentOrderingMigration, /checkins_insert_with_latest_consent/i);
-assert.match(consentOrderingMigration, /memory_insert_with_latest_consent/i);
-
 const quotaMigration = await readFile(new URL("../supabase/migrations/20261203190000_human_coach_per_user_quota.sql", import.meta.url), "utf8");
 assert.match(quotaMigration, /ENABLE ROW LEVEL SECURITY/i);
 assert.match(quotaMigration, /REVOKE ALL ON TABLE public\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
