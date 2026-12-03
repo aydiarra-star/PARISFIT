@@ -4,3 +4,8 @@ node_modules/
 # Regenerable Python bytecode is not an audit source or a backup.
 __pycache__/
 *.py[cod]
+
+# Local-only secrets and environment files
+.env
+supabase/functions/.env
+supabase/functions/.env.local
