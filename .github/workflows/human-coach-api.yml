@@ -30,7 +30,8 @@ jobs:
         run: |
           node --check api/human-coach/handler.mjs
           node --check api/human-coach/groq-provider.mjs
-      - name: Run security, history and provider contract tests
+          node --check api/human-coach/supabase-request.mjs
+      - name: Run security, history, route and provider contract tests
         run: node tests/human-coach-api-contract.mjs
       - name: Type-check Supabase Edge Function adapter
         run: deno check supabase/functions/human-coach/index.ts
