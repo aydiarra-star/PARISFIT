@@ -1,0 +1,32 @@
+name: PARISFIT — Human Coach server security
+on:
+  push:
+    branches: ["fix/**"]
+    paths:
+      - "api/human-coach/**"
+      - "supabase/functions/human-coach/**"
+      - "tests/human-coach-server-security.mjs"
+      - ".github/workflows/human-coach-server-security.yml"
+  pull_request:
+    paths:
+      - "api/human-coach/**"
+      - "supabase/functions/human-coach/**"
+      - "tests/human-coach-server-security.mjs"
+      - ".github/workflows/human-coach-server-security.yml"
+permissions:
+  contents: read
+jobs:
+  server-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check api/human-coach/handler.mjs
+          node --check api/human-coach/supabase-consent.mjs
+          node --check api/human-coach/supabase-request.mjs
+      - name: Human Coach fail-closed security tests
+        run: node tests/human-coach-server-security.mjs
