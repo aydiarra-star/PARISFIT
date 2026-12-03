@@ -109,7 +109,7 @@ async function load(){
   if(!meshes||bones<60)throw Error('Asset incomplet');
   scene.add(model);mixer=null;ready=true;loading=false;host.setAttribute('aria-busy','false');host.dataset.bones=bones;host.dataset.clips=clips.length;host.dataset.quality=low?'mobile':'standard';
   status.textContent='Huit animations expérimentales chargées. Elles ne sont pas validées biomécaniquement ; observe-les comme des démonstrations, pas comme une consigne médicale.';enable(true);select(active);resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize();schedule();
- }catch(e){disposeScene();error('La 3D ne peut pas être chargée. Les exercices et leurs consignes restent disponibles.');console.warn('PARISFIT Coach:',e.message);}
+ }catch(e){host.dataset.loadError=String(e?.message||e).slice(0,240);disposeScene();error('La 3D ne peut pas être chargée. Les exercices et leurs consignes restent disponibles.');console.warn('PARISFIT Coach:',e?.name||'Error',e?.message||String(e));}
 }
 if(host){
  enable(false);updateUI();select(active);retry.onclick=load;
