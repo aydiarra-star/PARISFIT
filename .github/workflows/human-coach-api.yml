@@ -8,6 +8,7 @@ on:
       - "styles.css"
       - "service-worker.js"
       - "tests/human-coach-ui-contract.mjs"
+      - "tests/human-coach-ui-browser.cjs"
       - ".github/workflows/human-coach-api.yml"
   pull_request:
     paths:
@@ -29,5 +30,7 @@ jobs:
           node-version: 22
       - name: Check browser application syntax
         run: node --check app.js
+      - name: Check Human Coach browser test syntax
+        run: node --check tests/human-coach-ui-browser.cjs
       - name: Run Human Coach UI contract tests
         run: node tests/human-coach-ui-contract.mjs
