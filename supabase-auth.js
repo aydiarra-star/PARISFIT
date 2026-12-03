@@ -6,7 +6,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2DHkFH1ex0pvElaUd0uoWw_DLUWJJ-S
 let clientPromise;
 export function createParisfitSupabaseClient() {
   if (!clientPromise) {
-    clientPromise = import("https://esm.sh/@supabase/supabase-js@2")
+    clientPromise = import("https://esm.sh/@supabase/supabase-js@2.120.0")
       .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       }));
