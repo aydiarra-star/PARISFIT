@@ -23,7 +23,7 @@ assert.match(html, /id="coach-ai-consent"/, "consent panel exists in the chat vi
 assert.match(html, /id="coach-ai-manage"/, "user can reopen and change the consent decision");
 assert.match(html, /id="coach-chat-input" maxlength="2000"/, "chat input has the server-aligned message limit");
 assert.match(html, /Le Human Coach IA n’est pas encore connecté/, "UI does not claim an unconfigured service is live");
-assert.match(serviceWorker, /parisfit-shell-v38/, "PWA cache version is bumped");
+assert.match(serviceWorker, /parisfit-shell-v39/, "PWA cache version is bumped");
 assert.match(serviceWorker, /app\.js\?v=20261203-38/, "PWA precache points at the updated app bundle");
 assert.match(consentPolicy, /human-coach-ai-v1/, "consent policy version is documented");
 assert.match(consentPolicy, /Zero Data Retention/, "provider retention caveat is documented");
