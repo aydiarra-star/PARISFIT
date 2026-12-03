@@ -110,7 +110,8 @@ const invalidHistories = [
   [{ role: "user", content: "one" }, { role: "user", content: "two" }],
   [{ role: "user", content: "question" }],
   [{ role: "user", content: "x".repeat(1201) }, { role: "assistant", content: "answer" }],
-  Array.from({ length: 12 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" }))
+  Array.from({ length: 12 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })),
+  Array.from({ length: 6 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x".repeat(1100) }))
 ];
 for (const history of invalidHistories) {
   response = await configured(request({ message: "suite", history }, validAuth));
@@ -151,6 +152,26 @@ const smallLimit = createHumanCoachHandler({
 });
 response = await smallLimit(request({ message: "bonjour" }, validAuth));
 assert.equal(response.status, 413, "oversized current messages are rejected");
+const bodyLimited = createHumanCoachHandler({
+  allowedOrigins: [origin], maxBodyBytes: 64,
+  authenticate: async () => ({ userId }), checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true, generateReply: async () => "ok"
+});
+response = await bodyLimited(new Request(url, {
+  method: "POST", headers: { origin, "content-type": "application/json", ...validAuth },
+  body: JSON.stringify({ message: "x", padding: "y".repeat(200) })
+}));
+assert.equal(response.status, 413, "streamed request bodies are capped even without a content-length header");
+
+const oversizedReply = createHumanCoachHandler({
+  allowedOrigins: [origin], maxReplyChars: 3, authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true, checkAiQuota: async () => true,
+  generateReply: async () => "response too long"
+});
+response = await oversizedReply(request({ message: "test" }, validAuth));
+assert.equal(response.status, 502);
+assert.equal((await response.json()).error, "COACH_UPSTREAM_INVALID_RESPONSE");
+
 const brokenProvider = createHumanCoachHandler({
   allowedOrigins: [origin], authenticate: async () => ({ userId }),
   checkAiProcessingConsent: async () => true,
