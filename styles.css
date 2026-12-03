@@ -195,3 +195,5 @@ main{max-width:1250px;padding-bottom:115px}.view{padding-top:24px}.topbar{border
 .coach-ai-consent-actions [data-ai-consent="deny"]{background:transparent;color:#4a3b18}
 .coach-ai-consent[aria-busy="true"]{opacity:.65;pointer-events:none}
 .coach-chat-input button:disabled{opacity:.55;cursor:wait}
+
+.coach-ai-manage{margin:0 0 8px;padding:4px 0;border:0;background:transparent;color:#9bd8bd;text-decoration:underline;font-size:10px;font-weight:700;cursor:pointer}
