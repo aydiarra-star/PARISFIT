@@ -269,13 +269,16 @@ async function coachEnsureAiConsent(){
     settings();
     return false;
   }
-  const {data,error}=await parisfitSupabaseClient.from("consent_records")
-    .select("granted,policy_version")
-    .eq("user_id",parisfitAuthUser.id)
-    .eq("purpose","ai_processing")
-    .order("decided_at",{ascending:false})
-    .limit(1)
-    .maybeSingle();
+  let data,error;
+  try{
+    ({data,error}=await parisfitSupabaseClient.from("consent_records")
+      .select("granted,policy_version")
+      .eq("user_id",parisfitAuthUser.id)
+      .eq("purpose","ai_processing")
+      .order("decided_at",{ascending:false})
+      .limit(1)
+      .maybeSingle());
+  }catch{error=true;}
   if(error){
     coachChatAdd("Je ne peux pas vérifier ton consentement pour le moment. Aucun message n’a été envoyé au fournisseur IA.",false);
     return false;
@@ -292,12 +295,15 @@ async function coachSaveAiConsent(granted){
   const panel=$("#coach-ai-consent");
   if(!parisfitSupabaseClient||!parisfitAuthUser){toast("Connecte-toi avant de choisir.");return;}
   panel.setAttribute("aria-busy","true");
-  const {error}=await parisfitSupabaseClient.from("consent_records").insert({
-    user_id:parisfitAuthUser.id,
-    purpose:"ai_processing",
-    granted,
-    policy_version:COACH_AI_POLICY_VERSION
-  });
+  let error;
+  try{
+    ({error}=await parisfitSupabaseClient.from("consent_records").insert({
+      user_id:parisfitAuthUser.id,
+      purpose:"ai_processing",
+      granted,
+      policy_version:COACH_AI_POLICY_VERSION
+    }));
+  }catch{error=true;}
   panel.removeAttribute("aria-busy");
   if(error){
     coachChatAdd("Ton choix n’a pas pu être enregistré. Aucun message n’a été transmis au fournisseur IA.",false);
