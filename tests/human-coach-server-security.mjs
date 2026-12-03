@@ -287,7 +287,8 @@ const boundaryHandler = createHumanCoachHandler({
   checkAiQuota: async () => true,
   generateReply: async () => "Réponse contrôlée."
 });
-const boundaryRequest = (init) => new Request(endpoint, {
+const boundaryEndpoint = new URL("/v1/chat", endpoint).toString();
+const boundaryRequest = (init) => new Request(boundaryEndpoint, {
   ...init,
   method: init.method || "POST",
   headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}`, ...(init.headers || {}) }
@@ -321,7 +322,7 @@ response = await historyBoundaryHandler(boundaryRequest({
 }));
 assert.equal(response.status, 400, "history is capped at ten turns");
 
-const streamedOversize = new Request(endpoint, {
+const streamedOversize = new Request(boundaryEndpoint, {
   method: "POST",
   headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}` },
   body: new ReadableStream({
@@ -342,7 +343,11 @@ const invalidProviderOutput = createHumanCoachHandler({
   checkAiQuota: async () => true,
   generateReply: async () => " "
 });
-response = await invalidProviderOutput(normalizeSupabaseCoachRequest(makeRequest()));
+response = await invalidProviderOutput(new Request(boundaryEndpoint, {
+  method: "POST",
+  headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}` },
+  body: JSON.stringify({ message: "test" })
+}));
 assert.equal(response.status, 502, "empty upstream replies must not be shown as successful answers");
 assert.deepEqual(await response.json(), { error: "COACH_UPSTREAM_INVALID_RESPONSE" });
 
