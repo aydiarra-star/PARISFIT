@@ -187,6 +187,59 @@ response = await noSession(normalizeSupabaseCoachRequest(new Request(endpoint, {
 assert.equal(response.status, 401, "anonymous requests cannot reach consent or provider");
 assert.equal(providerCalls, 1);
 
+let integrationConsent = true;
+let integrationQuota = true;
+let integrationOrder = [];
+const integrationFetch = async (input, init) => {
+  const url = new URL(input);
+  if (url.pathname === "/rest/v1/consent_records") {
+    integrationOrder.push("consent");
+    return new Response(JSON.stringify([{ granted: integrationConsent, policy_version: "human-coach-ai-v1" }]), { status: 200 });
+  }
+  if (url.pathname === "/rest/v1/rpc/consume_human_coach_quota") {
+    integrationOrder.push("quota");
+    return new Response(JSON.stringify(integrationQuota), { status: 200 });
+  }
+  if (url.pathname === "/v1/chat/completions") {
+    integrationOrder.push("provider");
+    return new Response(JSON.stringify({ choices: [{ message: { content: "Réponse intégrée." } }] }), { status: 200 });
+  }
+  throw new Error("UNEXPECTED_MOCK_ENDPOINT");
+};
+const integratedHandler = createHumanCoachHandler({
+  allowedOrigins: [origin],
+  configured: true,
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: createSupabaseAiConsentChecker({
+    supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test",
+    requiredPolicyVersion: "human-coach-ai-v1", fetchImpl: integrationFetch
+  }),
+  checkAiQuota: createSupabaseHumanCoachQuotaChecker({
+    supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test", fetchImpl: integrationFetch
+  }),
+  generateReply: createOpenAiCompatibleProvider({
+    endpoint: "https://gateway.example.test/v1/chat/completions",
+    apiKey: "server-only-secret", model: "test-model", fetchImpl: integrationFetch
+  })
+});
+let integratedResponse = await integratedHandler(normalizeSupabaseCoachRequest(makeRequest()));
+assert.equal(integratedResponse.status, 200);
+assert.deepEqual(await integratedResponse.json(), { reply: "Réponse intégrée." });
+assert.deepEqual(integrationOrder, ["consent", "quota", "provider"], "real adapters execute in security order");
+
+integrationConsent = false;
+integrationOrder = [];
+integratedResponse = await integratedHandler(normalizeSupabaseCoachRequest(makeRequest()));
+assert.equal(integratedResponse.status, 403);
+assert.deepEqual(integrationOrder, ["consent"], "revocation stops before quota consumption and model call");
+
+integrationConsent = true;
+integrationQuota = false;
+integrationOrder = [];
+integratedResponse = await integratedHandler(normalizeSupabaseCoachRequest(makeRequest()));
+assert.equal(integratedResponse.status, 429);
+assert.deepEqual(integrationOrder, ["consent", "quota"], "quota exhaustion stops before model call");
+
 const quotaMigration = await readFile(new URL("../supabase/migrations/20261203190000_human_coach_per_user_quota.sql", import.meta.url), "utf8");
 assert.match(quotaMigration, /ENABLE ROW LEVEL SECURITY/i);
 assert.match(quotaMigration, /REVOKE ALL ON TABLE public\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
@@ -201,4 +254,4 @@ const notConfigured = createHumanCoachHandler({ allowedOrigins: [origin], config
 response = await notConfigured(normalizeSupabaseCoachRequest(makeRequest()));
 assert.equal(response.status, 503, "missing provider or policy secrets must disable the function");
 
-console.log("Human Coach server security: PASS (route, auth, consent, quota, fail-closed, history, provider gate).");
+console.log("Human Coach server security: PASS (composed request, route, auth, consent, quota, fail-closed, history, gateway).");
