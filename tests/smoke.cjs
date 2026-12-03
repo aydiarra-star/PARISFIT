@@ -8,7 +8,7 @@ const { chromium } = require('@playwright/test');
     const context = await browser.newContext();
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => errors.push(error.stack || error.message));
     await page.goto(process.env.BASE_URL || 'http://localhost:3000');
     for (const width of [320, 375, 390, 720, 900, 1440]) {
       await page.setViewportSize({width,height:900});
