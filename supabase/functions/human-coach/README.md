@@ -14,6 +14,8 @@ Set these as Edge Function secrets; never put them in the PWA or mobile applicat
 - `GROQ_MODEL`: model identifier currently enabled for the account on Groq.
 - `AI_PROCESSING_POLICY_VERSION`: exact version of the AI-processing consent notice shown to the user.
 
+Apply the migration `20261203190000_human_coach_per_user_quota.sql` before enabling the function. It creates a private usage table and an authenticated-only RPC. The RPC derives identity from `auth.uid()` and enforces 20 requests/hour and 100 requests/day per user. The function calls it with the caller JWT; no service-role key or client-supplied user ID is used. A quota denial returns HTTP 429; a quota-store outage fails closed with HTTP 503.
+
 The adapter uses the fixed official endpoint `https://api.groq.com/openai/v1/chat/completions`. It does not accept a client-supplied endpoint or fall back to another provider. Never configure a service-role key.
 
 ## Authentication and consent
