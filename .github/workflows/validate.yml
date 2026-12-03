@@ -26,6 +26,7 @@ jobs:
       - name: Vérifier la syntaxe JavaScript
         run: |
           node --check app.js
+          node tests/human-coach-server-security.mjs
           node --check app-state.js
           node tests/app-state.cjs
           node --check demo-data.js
