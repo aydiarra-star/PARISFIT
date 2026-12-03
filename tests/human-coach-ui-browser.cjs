@@ -43,6 +43,7 @@ const assert = require("node:assert/strict");
   await context.route("https://esm.sh/**", route => route.fulfill({
     status: 200,
     contentType: "application/javascript; charset=utf-8",
+    headers: { "access-control-allow-origin": "*" },
     body: mockModule
   }));
   const page = await context.newPage();
