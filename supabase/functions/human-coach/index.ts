@@ -55,7 +55,7 @@ const handler = createTypedHandler({
   // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
   authenticate: async (request: Request): Promise<CoachIdentity> => {
     const authorization = request.headers.get("authorization") || "";
-    if (!/^Bearer\\s+\\S+$/i.test(authorization)) throw new Error("Missing bearer token");
+    if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("Missing bearer token");
     const authUrl = new URL("/auth/v1/user", Deno.env.get("SUPABASE_URL")!);
     const response = await fetch(authUrl, {
       method: "GET",
