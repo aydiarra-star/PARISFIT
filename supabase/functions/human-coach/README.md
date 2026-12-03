@@ -32,6 +32,12 @@ Every chat request must pass all of these checks before the model is called:
 
 The lookup uses the caller's JWT and publishable key. RLS is the authorization boundary; no service-role credential is used.
 
+## Groq privacy gate (before any real user data)
+
+The initial provider candidate is Groq GPT-OSS 20B. Configure `AI_GATEWAY_URL=https://api.groq.com/openai/v1/chat/completions` and `AI_MODEL=openai/gpt-oss-20b`. Confirm the actual account's current limits in Groq Console; provider limits are organization-wide and may differ from published base limits.
+
+Before enabling user traffic, an organization administrator must enable Global Zero Data Retention (ZDR) in [Groq Data Controls](https://console.groq.com/settings/data-controls), verify the setting is active, and disable retention-dependent features such as Batch and fine-tuning. Groq states that inference inputs/outputs may otherwise be logged for reliability or abuse investigations for up to 30 days. Review the [Groq data documentation](https://console.groq.com/docs/your-data), Trust Center, Data Processing Addendum and international transfer safeguards before sending personal data. Use synthetic test prompts only until ZDR and the applicable legal terms are verified. Do not send medical records, diagnoses, precise identifiers or other highly sensitive data.
+
 ## Data handling
 
 - Only the current message and up to ten bounded previous user/assistant turns are sent to the model.
@@ -44,4 +50,4 @@ The lookup uses the caller's JWT and publishable key. RLS is the authorization b
 
 ## Deployment gate
 
-Before deployment, set exact app origins, configure all secrets, apply and verify the quota migration, test the per-user limits and abuse controls, run integration tests against the dedicated PARISFIT project, verify JWT enforcement and confirm the provider's retention/ZDR settings. No function has been deployed.
+Before deployment, set exact app origins, configure all custom secrets, apply and verify the quota migration on a non-production Supabase environment, test the per-user limits and abuse controls, run integration tests against the dedicated PARISFIT project, verify JWT enforcement, enable Groq Global ZDR and record evidence of the active setting. No function has been deployed.
