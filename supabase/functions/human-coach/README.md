@@ -4,10 +4,8 @@ This is a deployment adapter, not a deployed service. The dedicated PARISFIT Sup
 
 ## Required project configuration
 
-Supabase injects `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEYS`. Set only the following custom values as Edge Function secrets; never put them in the PWA or commit them:
+Supabase injects `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEYS` automatically. The function reads the `default` publishable key from the injected JSON map; never create a custom secret with a `SUPABASE_` prefix. Set only these custom values as Edge Function secrets; never put them in the PWA or commit them:
 
-- `SUPABASE_URL`: injected automatically by Supabase for the deployed project.
-- `SUPABASE_PUBLISHABLE_KEYS`: injected automatically as a JSON map; the function reads the `default` publishable key. Do not create a custom secret with a `SUPABASE_` prefix.
 - `PARISFIT_ALLOWED_ORIGINS`: comma-separated exact HTTPS origins for the production app and approved preview origins. Do not use `*`.
 - `AI_GATEWAY_URL`: HTTPS URL of an OpenAI-compatible chat-completions endpoint.
 - `AI_GATEWAY_API_KEY`: provider credential.
