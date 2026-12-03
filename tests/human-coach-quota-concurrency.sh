@@ -9,8 +9,8 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 export DATABASE_URL user_id tmpdir
 seq 1 "$parallel_requests" | xargs -P "$parallel_requests" -I '{}' sh -c '
-  psql "$DATABASE_URL" -X -qAt -v ON_ERROR_STOP=1 -v uid="$user_id" \
-    -c "SELECT set_config('request.jwt.claim.sub', :'uid', false); SELECT public.consume_human_coach_quota();" \
+  psql "$DATABASE_URL" -X -qAt -v ON_ERROR_STOP=1 \
+    -c "SELECT set_config(\\$tag\\$request.jwt.claim.sub\\$tag\\$, \\$tag\\$user_id\\$tag\\$, false); SELECT public.consume_human_coach_quota();" \
     | tail -n 1 > "$tmpdir/{}.result"
 '
 
