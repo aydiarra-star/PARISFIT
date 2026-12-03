@@ -29,5 +29,6 @@ jobs:
           node --check api/human-coach/supabase-consent.mjs
           node --check api/human-coach/supabase-request.mjs
           node --check api/human-coach/supabase-quota.mjs
+          node --check api/human-coach/openai-compatible-provider.mjs
       - name: Human Coach fail-closed security tests
         run: node tests/human-coach-server-security.mjs
