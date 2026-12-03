@@ -8,7 +8,12 @@ export function createGroqProvider({ apiKey, model, fetchImpl = fetch, timeoutMs
   if (typeof apiKey !== "string" || !apiKey.trim()) throw new TypeError("GROQ_API_KEY_REQUIRED");
   if (typeof model !== "string" || !model.trim() || model.length > 120) throw new TypeError("GROQ_MODEL_REQUIRED");
 
-  return async function generateReply({ message, history = [] }) {
+  /**
+   * @param {{message:string, history?:Array<{role:"user"|"assistant",content:string}>}} input
+   * @returns {Promise<string>}
+   */
+  return async function generateReply(input) {
+    const { message, history = [] } = input;
     const messages = [
       {
         role: "system",
@@ -29,19 +34,10 @@ export function createGroqProvider({ apiKey, model, fetchImpl = fetch, timeoutMs
 
     const response = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: 0.6,
-        max_tokens: 700
-      }),
+      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+      body: JSON.stringify({ model, messages, temperature: 0.6, max_tokens: 700 }),
       signal: AbortSignal.timeout(timeoutMs)
     });
-
     if (response.status === 429) throw new Error("GROQ_RATE_LIMITED");
     if (!response.ok) throw new Error("GROQ_UPSTREAM_UNAVAILABLE");
     const result = await response.json();
