@@ -6,6 +6,7 @@ import { createSupabaseHumanCoachQuotaChecker } from "../api/human-coach/supabas
 import { createOpenAiCompatibleProvider } from "../api/human-coach/openai-compatible-provider.mjs";
 import { readFile } from "node:fs/promises";
 
+// The server consent adapter orders by decision_seq so revocations win timestamp ties.
 const origin = "https://parisfit.example";
 const userId = "11111111-1111-4111-8111-111111111111";
 const token = "qa-session-token";
