@@ -132,6 +132,22 @@ const brokenProvider = createOpenAiCompatibleProvider({
 });
 await assert.rejects(() => brokenProvider({ message: "test", history: [] }), /AI_GATEWAY_UNAVAILABLE/);
 
+const upstreamFailureHandler = createHumanCoachHandler({
+  allowedOrigins: [origin],
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
+  generateReply: async () => { throw new Error("private provider response and credential detail"); }
+});
+response = await upstreamFailureHandler(new Request("https://coach.example/v1/chat", {
+  method: "POST",
+  headers: { origin, authorization: `Bearer ${token}`, "content-type": "application/json" },
+  body: JSON.stringify({ message: "Test provider error" })
+}));
+assert.equal(response.status, 502, "provider errors must be normalized");
+assert.deepEqual(await response.json(), { error: "COACH_TEMPORARILY_UNAVAILABLE" },
+  "provider details must never be exposed to the client");
+
 let providerCalls = 0;
 const buildHandler = checkAiProcessingConsent => createHumanCoachHandler({
   allowedOrigins: [origin],

@@ -2,6 +2,7 @@ DO $$
 DECLARE
   v_user_a uuid := '11111111-1111-4111-8111-111111111111';
   v_user_b uuid := '22222222-2222-4222-8222-222222222222';
+  v_user_c uuid := '33333333-3333-4333-8333-333333333333';
   v_allowed boolean;
   v_hourly integer;
   v_daily integer;
@@ -71,6 +72,29 @@ BEGIN
   END IF;
   IF (SELECT count(*) FROM public.human_coach_usage) <> 2 THEN
     RAISE EXCEPTION 'Per-user isolation failed';
+  END IF;
+
+  -- User C: a new hour and a new UTC day reset both counters independently.
+  PERFORM set_config('request.jwt.claim.sub', v_user_c::text, true);
+  SELECT public.consume_human_coach_quota() INTO v_allowed;
+  IF v_allowed IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'User C first request should be allowed';
+  END IF;
+  UPDATE public.human_coach_usage
+    SET hour_window_start = hour_window_start - interval '1 hour',
+        day_window_start = day_window_start - interval '1 day'
+    WHERE user_id = v_user_c;
+  SELECT public.consume_human_coach_quota() INTO v_allowed;
+  IF v_allowed IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'User C request after window rollover should be allowed';
+  END IF;
+  SELECT hourly_requests, daily_requests INTO v_hourly, v_daily
+    FROM public.human_coach_usage WHERE user_id = v_user_c;
+  IF v_hourly <> 1 OR v_daily <> 1 THEN
+    RAISE EXCEPTION 'Quota windows did not reset: hourly %, daily %', v_hourly, v_daily;
+  END IF;
+  IF (SELECT count(*) FROM public.human_coach_usage) <> 3 THEN
+    RAISE EXCEPTION 'Expected isolated quota rows for three users';
   END IF;
 END $$;
 
