@@ -14,6 +14,8 @@ Set these as Edge Function secrets; never put them in the PWA or commit them:
 - `AI_MODEL`: model identifier supported by the selected gateway.
 - `AI_PROCESSING_POLICY_VERSION`: must exactly match the consent policy version shown to the user (currently `human-coach-ai-v1`).
 
+Before enabling the function, apply and verify migration `20261203190000_human_coach_per_user_quota.sql` on the intended Supabase environment. It creates a private per-user quota table and an authenticated RPC; the current limits are 20 requests per hour and 100 per day.
+
 Do not configure a service-role key. The function uses the authenticated user's bearer token to query the latest `ai_processing` consent decision under RLS.
 
 ## Request path and authentication
@@ -23,6 +25,8 @@ Supabase exposes the function at `/functions/v1/human-coach`; the adapter normal
 ## Consent gate
 
 Every chat request must pass all of these checks before the model is called:
+
+5. The per-user quota RPC consumes one request atomically. The current thresholds are 20/hour and 100/day; exhausted quotas return HTTP 429. A quota lookup outage returns HTTP 503.
 
 1. Supabase Auth validates the bearer session.
 2. The function reads the latest `consent_records` row for the authenticated user and purpose `ai_processing`, ordered by `decided_at` descending.
@@ -43,4 +47,4 @@ The lookup uses the caller's JWT and publishable key. RLS is the authorization b
 
 ## Deployment gate
 
-Before deployment, set exact app origins, configure all secrets, add per-user quotas and abuse controls, run integration tests against the dedicated PARISFIT project, verify JWT enforcement and confirm the provider's retention/ZDR settings. No function has been deployed.
+Before deployment, set exact app origins, configure all secrets, apply and verify the quota migration, test the per-user limits and abuse controls, run integration tests against the dedicated PARISFIT project, verify JWT enforcement and confirm the provider's retention/ZDR settings. No function has been deployed.
