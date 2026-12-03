@@ -288,9 +288,9 @@ const boundaryHandler = createHumanCoachHandler({
   generateReply: async () => "Réponse contrôlée."
 });
 const boundaryRequest = (init) => new Request(endpoint, {
-  method: "POST",
-  headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}`, ...(init.headers || {}) },
-  ...init
+  ...init,
+  method: init.method || "POST",
+  headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}`, ...(init.headers || {}) }
 });
 response = await boundaryHandler(boundaryRequest({ body: "{invalid-json" }));
 assert.equal(response.status, 400, "malformed JSON must be rejected");
@@ -307,7 +307,14 @@ response = await boundaryHandler(new Request(endpoint, {
 }));
 assert.equal(response.status, 405, "chat endpoint only accepts POST");
 
-response = await boundaryHandler(boundaryRequest({
+const historyBoundaryHandler = createHumanCoachHandler({
+  allowedOrigins: [origin],
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
+  generateReply: async () => "Réponse contrôlée."
+});
+response = await historyBoundaryHandler(boundaryRequest({
   body: JSON.stringify({ message: "x", history: Array.from({ length: 11 }, (_, i) => ({
     role: i % 2 === 0 ? "user" : "assistant", content: `turn ${i}`
   })) })
