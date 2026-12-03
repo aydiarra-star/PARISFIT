@@ -1,5 +1,6 @@
 import { createHumanCoachHandler } from "../../../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../../../api/human-coach/supabase-consent.mjs";
+import { createSupabaseHumanCoachQuotaChecker } from "../../../api/human-coach/supabase-quota.mjs";
 import { createGroqProvider } from "../../../api/human-coach/groq-provider.mjs";
 import { normalizeSupabaseCoachRequest } from "../../../api/human-coach/supabase-request.mjs";
 
@@ -11,6 +12,7 @@ type CoachHandlerOptions = {
   configured: boolean;
   authenticate: (request: Request) => Promise<CoachIdentity | null>;
   checkAiProcessingConsent: (input: { userId: string; request: Request }) => Promise<boolean>;
+  checkAiQuota: (input: { userId: string; request: Request }) => Promise<boolean>;
   generateReply: (input: CoachInput) => Promise<string>;
   maxBodyBytes: number;
   maxMessageChars: number;
@@ -37,7 +39,7 @@ const checkAiProcessingConsent = missing.length
       requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!,
     });
 
-const generateReply: (input: CoachInput) => Promise<string> = missing.length
+const checkAiQuota = missing.length\n  ? async (): Promise<boolean> => { throw new Error("QUOTA_ADAPTER_NOT_CONFIGURED"); }\n  : createSupabaseHumanCoachQuotaChecker({\n      supabaseUrl: Deno.env.get("SUPABASE_URL")!,\n      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,\n    });\n\nconst generateReply: (input: CoachInput) => Promise<string> = missing.length
   ? async () => { throw new Error("AI_PROVIDER_NOT_CONFIGURED"); }
   : createGroqProvider({ apiKey: Deno.env.get("GROQ_API_KEY")!, model: Deno.env.get("GROQ_MODEL")! });
 
