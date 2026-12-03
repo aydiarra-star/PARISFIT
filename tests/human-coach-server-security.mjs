@@ -303,7 +303,7 @@ response = await boundaryHandler(boundaryRequest({
 }));
 assert.equal(response.status, 415, "non-JSON payloads must be rejected");
 
-response = await boundaryHandler(new Request(endpoint, {
+response = await boundaryHandler(new Request(boundaryEndpoint, {
   method: "GET", headers: { origin }
 }));
 assert.equal(response.status, 405, "chat endpoint only accepts POST");
