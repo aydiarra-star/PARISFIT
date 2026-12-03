@@ -28,7 +28,13 @@ let response = await unconfigured(request({ message: "Bonjour" }));
 assert.equal(response.status, 503, "missing adapters must fail closed");
 assert.equal((await response.json()).error, "COACH_API_NOT_CONFIGURED");
 response = await unconfigured(new Request(url, { method: "OPTIONS", headers: { origin, "access-control-request-method": "POST" } }));
-assert.equal(response.status, 204, "approved browser preflight succeeds");
+assert.equal(response.status, 204, "approved browser preflight succeeds even before provider secrets are configured");
+assert.equal(response.headers.get("access-control-allow-origin"), origin);
+const unconfiguredPost = createHumanCoachHandler({ allowedOrigins: [origin], configured: false,
+  authenticate: async () => ({ userId }), checkAiProcessingConsent: async () => true, generateReply: async () => "never" });
+response = await unconfiguredPost(request({ message: "test" }, validAuth));
+assert.equal(response.status, 503);
+assert.equal(response.headers.get("access-control-allow-origin"), origin, "unconfigured errors must remain readable by the browser");
 assert.match(response.headers.get("access-control-allow-headers") || "", /apikey/i);
 assert.match(response.headers.get("access-control-allow-headers") || "", /x-client-info/i);
 response = await unconfigured(request({ message: "Bonjour" }, { origin: "https://evil.example" }));
