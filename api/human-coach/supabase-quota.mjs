@@ -9,7 +9,9 @@ export function createSupabaseHumanCoachQuotaChecker({
 }) {
   if (!supabaseUrl || !publishableKey) throw new TypeError("SUPABASE_QUOTA_CONFIG_REQUIRED");
   const endpoint = new URL("/rest/v1/rpc/consume_human_coach_quota", supabaseUrl);
-  return async function checkQuota({ request }) {
+  /** @param {{userId:string,request:Request}} input */
+  return async function checkQuota(input) {
+    const { request } = input;
     const authorization = request.headers.get("authorization") || "";
     if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("MISSING_USER_SESSION");
     const response = await fetchImpl(endpoint, {
