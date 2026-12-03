@@ -8,8 +8,21 @@ function save(){
 }
 function showStorageNotice(){const el=$('#storage-notice');if(el){el.hidden=!storageIssue;el.textContent=storageIssue==='invalid-data'?'Données locales illisibles : elles sont conservées sans modification. Exporte-les dans Mon espace avant une réinitialisation.':'Stockage local indisponible : les modifications de cette session ne seront pas conservées.';}}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove("show"),2200)}
-function view(n){$$(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+n));$$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===n));if(n==="coach"){window.parisfitCoachRequested=true;window.parisfitLoadCoach?.();requestAnimationFrame(()=>window.parisfitLoadCoach?.());}window.scrollTo({top:0,behavior:"smooth"})}
-$$("[data-view]").forEach(x=>x.addEventListener("click",()=>view(x.dataset.view)));
+function view(n){
+ if(!n)return;
+ $(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+n));
+ $("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===n));
+ if(n==="coach"){window.parisfitCoachRequested=true;window.parisfitLoadCoach?.();requestAnimationFrame(()=>window.parisfitLoadCoach?.());}
+ window.dispatchEvent(new CustomEvent("parisfit:view-change",{detail:{view:n}}));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+// Delegation survives dynamic view content and prevents stale per-button handlers.
+document.addEventListener("click",event=>{
+ const trigger=event.target.closest?.("[data-view]");
+ if(!trigger)return;
+ if(trigger.tagName==="A")event.preventDefault();
+ view(trigger.dataset.view);
+},true);
 $("#date").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 function dialog(html){$("#modal-content").innerHTML=html;$("#modal").showModal()}
 $("#modal").addEventListener("close",()=>clearInterval(breath.timer));
