@@ -139,13 +139,13 @@ const upstreamFailureHandler = createHumanCoachHandler({
   checkAiQuota: async () => true,
   generateReply: async () => { throw new Error("private provider response and credential detail"); }
 });
-response = await upstreamFailureHandler(new Request("https://coach.example/v1/chat", {
+const upstreamFailureResponse = await upstreamFailureHandler(new Request("https://coach.example/v1/chat", {
   method: "POST",
   headers: { origin, authorization: `Bearer ${token}`, "content-type": "application/json" },
   body: JSON.stringify({ message: "Test provider error" })
 }));
-assert.equal(response.status, 502, "provider errors must be normalized");
-assert.deepEqual(await response.json(), { error: "COACH_TEMPORARILY_UNAVAILABLE" },
+assert.equal(upstreamFailureResponse.status, 502, "provider errors must be normalized");
+assert.deepEqual(await upstreamFailureResponse.json(), { error: "COACH_TEMPORARILY_UNAVAILABLE" },
   "provider details must never be exposed to the client");
 
 let providerCalls = 0;
