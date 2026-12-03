@@ -6,6 +6,7 @@ const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache
  * @property {boolean} [configured]
  * @property {(request: Request) => Promise<{userId: string} | null>} [authenticate]
  * @property {(input: {userId: string, request: Request}) => Promise<boolean>} [checkAiProcessingConsent]
+ * @property {(input: {userId: string, request: Request}) => Promise<boolean>} [checkAiQuota]
  * @property {(input: {userId: string, message: string, history: Array<{role:"user"|"assistant",content:string}>}) => Promise<string>} [generateReply]
  * @property {number} [maxBodyBytes]
  * @property {number} [maxMessageChars]
@@ -69,7 +70,7 @@ function validateHistory(value, { maxMessages, maxMessageChars, maxTotalChars })
  */
 export function createHumanCoachHandler(options = {}) {
   const {
-    allowedOrigins = [], configured = true, authenticate, checkAiProcessingConsent, generateReply,
+    allowedOrigins = [], configured = true, authenticate, checkAiProcessingConsent, checkAiQuota, generateReply,
     maxBodyBytes = 16384, maxMessageChars = 2000, maxReplyChars = 8000,
     maxHistoryMessages = 10, maxHistoryMessageChars = 1200, maxHistoryTotalChars = 6000
   } = options;
