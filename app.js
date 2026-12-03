@@ -184,6 +184,7 @@ function coachInit(){
   $("#coach-chat-send").onclick=coachChatSend;
   $("#coach-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();coachChatSend();}});
   $("#coach-ai-consent").addEventListener("click",e=>{const action=e.target.closest("[data-ai-consent]")?.dataset.aiConsent;if(action)coachSaveAiConsent(action==="grant");});
+  $("#coach-ai-manage").onclick=async()=>{if(!parisfitAuthReady)await initParisfitAuth();if(!parisfitAuthUser){settings();return;}coachRenderConsent();};
   $("#coach-settings").onclick=settings;
   const previewButton=$("#coach-pr13-toggle"),previewFrame=$("#coach-pr13-frame"),previewPanel=$("#coach-pr13-embed"),previewStatus=$("#coach-pr13-status");
   const openCoachPreview=()=>{
@@ -257,7 +258,7 @@ function coachRenderConsent(){
   panel.innerHTML='<h3>Autoriser le traitement IA du Human Coach ?</h3>'+
     '<p>Si tu acceptes, le texte de ton message et jusqu’à dix messages précédents de cette conversation seront transmis à Groq pour générer une réponse. Le journal, les habitudes, les données d’activité et les ressentis enregistrés dans l’application ne sont pas joints automatiquement.</p>'+
     '<p>Groq indique que les requêtes peuvent être conservées jusqu’à trente jours sauf activation d’une option Zero Data Retention. L’activation de cette option pour PARISFIT n’est pas vérifiée à ce stade. N’envoie pas de données médicales, de coordonnées, de mots de passe ni d’informations confidentielles.</p>'+
-    '<p>Le coach ne pose pas de diagnostic et ne remplace pas un professionnel. Tu peux refuser : les autres fonctions de PARISFIT restent accessibles. Tu peux changer ton choix ultérieurement dans cet écran.</p>'+
+    '<p>Le coach ne pose pas de diagnostic et ne remplace pas un professionnel. Tu peux refuser : les autres fonctions de PARISFIT restent accessibles. Tu peux modifier ton choix avec le bouton « Gérer mon consentement IA ».</p>'+
     '<div class="coach-ai-consent-actions"><button type="button" data-ai-consent="grant">J’accepte l’envoi à Groq</button><button type="button" data-ai-consent="deny">Refuser</button></div>';
   panel.hidden=false;
 }
