@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createHumanCoachHandler } from "../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../api/human-coach/supabase-consent.mjs";
 import { createSupabaseHumanCoachQuotaChecker } from "../api/human-coach/supabase-quota.mjs";
@@ -162,6 +163,18 @@ assert.deepEqual(await response.json(), { error: "COACH_TEMPORARILY_UNAVAILABLE"
 const health = await unconfigured(new Request("https://api.example.test/healthz"));
 assert.equal(health.status, 200);
 assert.equal((await health.json()).mode, "adapter-dependent");
+
+// Migration contract: private storage, auth.uid()-derived identity and atomic hourly/daily caps.
+const quotaMigration = await readFile(new URL("../supabase/migrations/20261203190000_human_coach_per_user_quota.sql", import.meta.url), "utf8");
+assert.match(quotaMigration, /CREATE TABLE IF NOT EXISTS public\.human_coach_usage/i);
+assert.match(quotaMigration, /ENABLE ROW LEVEL SECURITY/i);
+assert.match(quotaMigration, /REVOKE ALL ON TABLE public\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
+assert.match(quotaMigration, /SECURITY DEFINER/i);
+assert.match(quotaMigration, /auth\.uid\(\)/i);
+assert.match(quotaMigration, /hourly_requests < 20/i);
+assert.match(quotaMigration, /daily_requests < 100/i);
+assert.match(quotaMigration, /GRANT EXECUTE ON FUNCTION public\.consume_human_coach_quota\(\) TO authenticated/i);
+assert.doesNotMatch(quotaMigration, /service_role/i, "quota migration does not introduce a service-role dependency");
 
 // Quota RPC contract: caller JWT only, no client-supplied identity or service-role key.
 let quotaCall;
