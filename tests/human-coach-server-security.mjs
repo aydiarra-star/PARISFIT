@@ -32,14 +32,14 @@ const allowedChecker = createSupabaseAiConsentChecker({
   requiredPolicyVersion: "human-coach-ai-v1",
   fetchImpl: async (url, init) => {
     captured = { url: new URL(url), init };
-    return new Response(JSON.stringify([{ granted: true, policy_version: "human-coach-ai-v1" }]), { status: 200 });
+    return new Response(JSON.stringify([{ granted: true, policy_version: "human-coach-ai-v1", decision_seq: "2" }]), { status: 200 });
   }
 });
 assert.equal(await allowedChecker({ userId, request: makeRequest() }), true);
 assert.equal(captured.url.pathname, "/rest/v1/consent_records");
 assert.equal(captured.url.searchParams.get("user_id"), `eq.${userId}`);
 assert.equal(captured.url.searchParams.get("purpose"), "eq.ai_processing");
-assert.equal(captured.url.searchParams.get("order"), "decided_at.desc");
+assert.equal(captured.url.searchParams.get("order"), "decision_seq.desc");
 assert.equal(captured.url.searchParams.get("limit"), "1");
 assert.equal(captured.init.headers.authorization, `Bearer ${token}`);
 assert.equal(captured.init.headers.apikey, "sb_publishable_test");
@@ -56,6 +56,21 @@ for (const [label, rows] of [
   });
   assert.equal(await checker({ userId, request: makeRequest() }), false, `${label} consent must fail closed`);
 }
+// A same-timestamp pair is ordered by the monotonic database sequence, not random UUID.
+const tiedTimestampRevocation = createSupabaseAiConsentChecker({
+  supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test",
+  requiredPolicyVersion: "human-coach-ai-v1",
+  fetchImpl: async url => {
+    assert.equal(new URL(url).searchParams.get("order"), "decision_seq.desc");
+    return new Response(JSON.stringify([
+      { granted: false, policy_version: "human-coach-ai-v1", decision_seq: "2" },
+      { granted: true, policy_version: "human-coach-ai-v1", decision_seq: "1" }
+    ]), { status: 200 });
+  }
+});
+assert.equal(await tiedTimestampRevocation({ userId, request: makeRequest() }), false,
+  "a later revocation must win even when decided_at timestamps tie");
+
 const unavailableChecker = createSupabaseAiConsentChecker({
   supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test",
   requiredPolicyVersion: "human-coach-ai-v1",
