@@ -24,7 +24,7 @@ BEGIN
     RAISE EXCEPTION 'RPC execute privileges are incorrect';
   END IF;
 
-  -- User A: twenty requests allowed in the current hour; request 21 is denied.
+  -- Anonymous invocation must be rejected before any quota row is created.\n  PERFORM set_config('request.jwt.claim.sub', '', true);\n  BEGIN\n    PERFORM public.consume_human_coach_quota();\n    RAISE EXCEPTION 'Anonymous quota call should have failed';\n  EXCEPTION WHEN SQLSTATE '28000' THEN\n    NULL;\n  END;\n\n  -- User A: twenty requests allowed in the current hour; request 21 is denied.
   PERFORM set_config('request.jwt.claim.sub', v_user_a::text, true);
   FOR i IN 1..20 LOOP
     SELECT public.consume_human_coach_quota() INTO v_allowed;
