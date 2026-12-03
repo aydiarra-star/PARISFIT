@@ -8,6 +8,7 @@ type CoachMessage = { role: "user" | "assistant"; content: string };
 type CoachInput = { userId: string; message: string; history: CoachMessage[] };
 type CoachHandlerOptions = {
   allowedOrigins: string[];
+  configured: boolean;
   authenticate: (request: Request) => Promise<CoachIdentity | null>;
   checkAiProcessingConsent: (input: { userId: string; request: Request }) => Promise<boolean>;
   generateReply: (input: CoachInput) => Promise<string>;
@@ -42,6 +43,7 @@ const generateReply: (input: CoachInput) => Promise<string> = missing.length
 
 const handler = createTypedHandler({
   allowedOrigins,
+  configured: missing.length === 0,
   maxBodyBytes: 16384,
   maxMessageChars: 2000,
   maxReplyChars: 8000,
@@ -66,12 +68,4 @@ const handler = createTypedHandler({
   generateReply,
 });
 
-Deno.serve(async (request: Request) => {
-  if (missing.length) {
-    return new Response(JSON.stringify({ error: "COACH_API_NOT_CONFIGURED" }), {
-      status: 503,
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
-    });
-  }
-  return handler(normalizeSupabaseCoachRequest(request));
-});
+Deno.serve(async (request: Request) => handler(normalizeSupabaseCoachRequest(request)));
