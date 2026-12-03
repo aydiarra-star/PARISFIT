@@ -169,8 +169,8 @@ for (const domain of ["forme physique", "motivation", "habitudes", "équilibre �
 assert.ok(systemPrompt.includes("diagnostic médical"));
 assert.ok(systemPrompt.includes("services d'urgence"));
 assert.equal(groqCall.body.max_tokens, 700);
-await assert.rejects(() => createGroqProvider({ apiKey: "", model: "model" }), /GROQ_API_KEY_REQUIRED/);
-await assert.rejects(() => createGroqProvider({ apiKey: "secret", model: "" }), /GROQ_MODEL_REQUIRED/);
+assert.throws(() => createGroqProvider({ apiKey: "", model: "model" }), /GROQ_API_KEY_REQUIRED/);
+assert.throws(() => createGroqProvider({ apiKey: "secret", model: "" }), /GROQ_MODEL_REQUIRED/);
 
 const limitedGroq = createGroqProvider({
   apiKey: "test", model: "test-model",
