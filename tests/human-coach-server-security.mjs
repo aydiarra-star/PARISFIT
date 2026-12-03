@@ -3,6 +3,7 @@ import { createHumanCoachHandler } from "../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../api/human-coach/supabase-consent.mjs";
 import { normalizeSupabaseCoachRequest } from "../api/human-coach/supabase-request.mjs";
 import { createSupabaseHumanCoachQuotaChecker } from "../api/human-coach/supabase-quota.mjs";
+import { createOpenAiCompatibleProvider } from "../api/human-coach/openai-compatible-provider.mjs";
 import { readFile } from "node:fs/promises";
 
 const origin = "https://parisfit.example";
@@ -84,6 +85,36 @@ const unavailableQuotaChecker = createSupabaseHumanCoachQuotaChecker({
   fetchImpl: async () => new Response("offline", { status: 503 })
 });
 await assert.rejects(() => unavailableQuotaChecker({ userId, request: makeRequest() }), /QUOTA_LOOKUP_FAILED/);
+
+let providerRequest;
+const provider = createOpenAiCompatibleProvider({
+  endpoint: "https://gateway.example.test/v1/chat/completions",
+  apiKey: "server-only-secret",
+  model: "test-model",
+  fetchImpl: async (url, init) => {
+    providerRequest = { url: new URL(url), init, payload: JSON.parse(init.body) };
+    return new Response(JSON.stringify({ choices: [{ message: { content: "  Réponse du modèle.  " } }] }), { status: 200 });
+  }
+});
+assert.equal(await provider({ message: "Question actuelle", history: body.history }), "Réponse du modèle.");
+assert.equal(providerRequest.url.protocol, "https:");
+assert.equal(providerRequest.init.headers.authorization, "Bearer server-only-secret");
+assert.equal(providerRequest.payload.model, "test-model");
+assert.deepEqual(providerRequest.payload.messages.slice(1), [
+  ...body.history,
+  { role: "user", content: "Question actuelle" }
+]);
+assert.equal(providerRequest.payload.messages[0].role, "system");
+assert.match(providerRequest.payload.messages[0].content, /aucun diagnostic/i);
+assert.equal(providerRequest.payload.max_tokens, 700);
+assert.throws(() => createOpenAiCompatibleProvider({
+  endpoint: "http://insecure.example.test", apiKey: "x", model: "y"
+}), /AI_GATEWAY_HTTPS_REQUIRED/);
+const brokenProvider = createOpenAiCompatibleProvider({
+  endpoint: "https://gateway.example.test/v1/chat/completions", apiKey: "server-only-secret", model: "test-model",
+  fetchImpl: async () => new Response("unavailable", { status: 503 })
+});
+await assert.rejects(() => brokenProvider({ message: "test", history: [] }), /AI_GATEWAY_UNAVAILABLE/);
 
 let providerCalls = 0;
 const buildHandler = checkAiProcessingConsent => createHumanCoachHandler({
