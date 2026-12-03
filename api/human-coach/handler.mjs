@@ -115,6 +115,10 @@ export function createHumanCoachHandler(options = {}) {
       if (consentGranted !== true) return json({ error: "AI_PROCESSING_CONSENT_REQUIRED" }, 403, headers);
     } catch { return json({ error: "CONSENT_CHECK_UNAVAILABLE" }, 503, headers); }
     try {
+      const quotaAllowed = await checkAiQuota({ userId: identity.userId, request });
+      if (quotaAllowed !== true) return json({ error: "AI_QUOTA_EXCEEDED" }, 429, headers);
+    } catch { return json({ error: "AI_QUOTA_CHECK_UNAVAILABLE" }, 503, headers); }
+    try {
       const reply = await generateReply({ userId: identity.userId, message, history });
       if (typeof reply !== "string" || !reply.trim() || reply.length > maxReplyChars) {
         return json({ error: "COACH_UPSTREAM_INVALID_RESPONSE" }, 502, headers);
