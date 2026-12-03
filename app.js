@@ -18,7 +18,7 @@ function view(n){
 }
 // Bind each declared navigation control directly; use $ (querySelectorAll)
 // because one click can originate from any of the four app views.
-$("[data-view]").forEach(trigger=>trigger.addEventListener("click",event=>{
+$$("[data-view]").forEach(trigger=>trigger.addEventListener("click",event=>{
  if(trigger.tagName==="A")event.preventDefault();
  view(trigger.dataset.view);
 }));
