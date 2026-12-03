@@ -123,10 +123,10 @@ if(host){
  $('coach-stage-timeline').oninput=e=>{paused=true;seek(Number(e.target.value));updateUI();};
  window.addEventListener('parisfit:coach-exercise',e=>select(e.detail.id));
  const coachView=document.getElementById('view-coach');
- const ensureCoachLoaded=()=>{if(coachView?.classList.contains('active')&&!ready&&!loading&&!disposed)load();};
+ const ensureCoachLoaded=()=>{if((window.parisfitCoachRequested||coachView?.classList.contains('active'))&&!ready&&!loading&&!disposed)load();};
  // Expose a narrow navigation hook so the app starts the model synchronously
  // after activating the Coach view; observers remain as browser/cache fallbacks.
- window.parisfitLoadCoach=()=>{if(coachView?.classList.contains('active')&&!ready&&!loading&&!disposed)load();};
+ window.parisfitLoadCoach=()=>{window.parisfitCoachRequested=true;ensureCoachLoaded();};
  // Observe the document, not only the section: navigation and preview UI can be
  // re-rendered independently, while the section's active class remains authoritative.
  const viewObserver=new MutationObserver(records=>{
