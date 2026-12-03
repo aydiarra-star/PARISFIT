@@ -16,6 +16,7 @@ assert.match(app, /coachConversation\.slice\(-10\)/, "only a bounded in-memory c
 assert.match(app, /body:\{message:q,history\}/, "the current message and prior context are sent separately");
 assert.doesNotMatch(app, /localStorage\.setItem\([^\n]*coachConversation/, "conversation history is not persisted locally");
 assert.match(html, /id="coach-ai-consent"/, "consent panel exists in the chat view");
+assert.match(html, /id="coach-ai-manage"/, "user can reopen and change the consent decision");
 assert.match(html, /id="coach-chat-input" maxlength="2000"/, "chat input has the server-aligned message limit");
 assert.match(html, /Le Human Coach IA n’est pas encore connecté/, "UI does not claim an unconfigured service is live");
 assert.match(serviceWorker, /parisfit-shell-v38/, "PWA cache version is bumped");
