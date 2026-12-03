@@ -20,7 +20,7 @@ BEGIN
   END IF;
   IF NOT has_function_privilege('authenticated', 'public.consume_human_coach_quota()', 'EXECUTE')
      OR has_function_privilege('anon', 'public.consume_human_coach_quota()', 'EXECUTE')
-     OR has_function_privilege('public', 'public.consume_human_coach_quota()', 'EXECUTE') THEN
+      THEN
     RAISE EXCEPTION 'RPC execute privileges are incorrect';
   END IF;
 
