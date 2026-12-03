@@ -276,4 +276,67 @@ const notConfigured = createHumanCoachHandler({ allowedOrigins: [origin], config
 response = await notConfigured(normalizeSupabaseCoachRequest(makeRequest()));
 assert.equal(response.status, 503, "missing provider or policy secrets must disable the function");
 
-console.log("Human Coach server security: PASS (composed request, route, auth, consent, quota, fail-closed, history, gateway).");
+
+
+// Additional boundary tests: streamed bodies, malformed JSON, content type, method and history caps.
+const boundaryHandler = createHumanCoachHandler({
+  allowedOrigins: [origin],
+  maxBodyBytes: 64,
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
+  generateReply: async () => "Réponse contrôlée."
+});
+const boundaryRequest = (init) => new Request(endpoint, {
+  method: "POST",
+  headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}`, ...(init.headers || {}) },
+  ...init
+});
+response = await boundaryHandler(boundaryRequest({ body: "{invalid-json" }));
+assert.equal(response.status, 400, "malformed JSON must be rejected");
+assert.deepEqual(await response.json(), { error: "INVALID_JSON" });
+
+response = await boundaryHandler(boundaryRequest({
+  headers: { "content-type": "text/plain" },
+  body: "message=hello"
+}));
+assert.equal(response.status, 415, "non-JSON payloads must be rejected");
+
+response = await boundaryHandler(new Request(endpoint, {
+  method: "GET", headers: { origin }
+}));
+assert.equal(response.status, 405, "chat endpoint only accepts POST");
+
+response = await boundaryHandler(boundaryRequest({
+  body: JSON.stringify({ message: "x", history: Array.from({ length: 11 }, (_, i) => ({
+    role: i % 2 === 0 ? "user" : "assistant", content: `turn ${i}`
+  })) })
+}));
+assert.equal(response.status, 400, "history is capped at ten turns");
+
+const streamedOversize = new Request(endpoint, {
+  method: "POST",
+  headers: { origin, "content-type": "application/json", authorization: `Bearer ${token}` },
+  body: new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode(JSON.stringify({ message: "x".repeat(200) })));
+      controller.close();
+    }
+  }),
+  duplex: "half"
+});
+response = await boundaryHandler(streamedOversize);
+assert.equal(response.status, 413, "streamed bodies without content-length must still be capped");
+
+const invalidProviderOutput = createHumanCoachHandler({
+  allowedOrigins: [origin],
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
+  generateReply: async () => " "
+});
+response = await invalidProviderOutput(normalizeSupabaseCoachRequest(makeRequest()));
+assert.equal(response.status, 502, "empty upstream replies must not be shown as successful answers");
+assert.deepEqual(await response.json(), { error: "COACH_UPSTREAM_INVALID_RESPONSE" });
+
+console.log("Human Coach server security: PASS (composed request, route, auth, consent, quota, fail-closed, history, gateway, boundary cases).");
