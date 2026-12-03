@@ -7,12 +7,15 @@ on:
       - "supabase/functions/human-coach/**"
       - "tests/human-coach-server-security.mjs"
       - "tests/human-coach-quota-*.sql"
+      - "tests/human-coach-quota-concurrency.sh"
       - ".github/workflows/human-coach-server-security.yml"
   pull_request:
     paths:
       - "api/human-coach/**"
       - "supabase/functions/human-coach/**"
       - "tests/human-coach-server-security.mjs"
+      - "tests/human-coach-quota-concurrency.sh"
+      - "tests/human-coach-quota-*.sql"
       - ".github/workflows/human-coach-server-security.yml"
 permissions:
   contents: read
@@ -61,6 +64,7 @@ jobs:
               psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/human-coach-quota-bootstrap.sql
               psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261203190000_human_coach_per_user_quota.sql
               psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/human-coach-quota-integration.sql
+              bash tests/human-coach-quota-concurrency.sh
             '
       - name: Human Coach fail-closed security tests
         run: node tests/human-coach-server-security.mjs
