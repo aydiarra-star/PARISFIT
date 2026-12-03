@@ -59,7 +59,7 @@ function validateHistory(value) {
  */
 export function createHumanCoachHandler(options = {}) {
   const {
-    allowedOrigins = [], configured = true, authenticate, checkAiProcessingConsent, generateReply,
+    allowedOrigins = [], configured = true, authenticate, checkAiProcessingConsent, checkAiQuota, generateReply,
     maxBodyBytes = 16384, maxMessageChars = 2000, maxReplyChars = 8000
   } = options;
   const origins = new Set(allowedOrigins);
@@ -74,7 +74,7 @@ export function createHumanCoachHandler(options = {}) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405, headers);
     if (!configured || typeof authenticate !== "function" ||
-        typeof checkAiProcessingConsent !== "function" || typeof generateReply !== "function") {
+        typeof checkAiProcessingConsent !== "function" || typeof checkAiQuota !== "function" || typeof generateReply !== "function") {
       return json({ error: "COACH_API_NOT_CONFIGURED" }, 503, headers);
     }
     if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
@@ -106,6 +106,14 @@ export function createHumanCoachHandler(options = {}) {
       if (granted !== true) return json({ error: "AI_PROCESSING_CONSENT_REQUIRED" }, 403, headers);
     } catch {
       return json({ error: "CONSENT_CHECK_UNAVAILABLE" }, 503, headers);
+    }
+
+    // Consume a server-side per-user quota only after consent has been verified.
+    try {
+      const allowed = await checkAiQuota({ userId: identity.userId, request });
+      if (allowed !== true) return json({ error: "AI_QUOTA_EXCEEDED" }, 429, headers);
+    } catch {
+      return json({ error: "AI_QUOTA_CHECK_UNAVAILABLE" }, 503, headers);
     }
 
     try {
