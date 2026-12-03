@@ -17,6 +17,7 @@ on:
       - "styles.css"
       - "service-worker.js"
       - "tests/human-coach-ui-contract.mjs"
+      - "tests/human-coach-ui-browser.cjs"
       - ".github/workflows/human-coach-api.yml"
 permissions:
   contents: read
