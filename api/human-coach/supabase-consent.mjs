@@ -9,7 +9,7 @@ export function createSupabaseAiConsentChecker({ supabaseUrl, publishableKey, re
   return async function checkAiProcessingConsent({ userId, request }) {
     if (typeof userId !== "string" || !userId) throw new TypeError("INVALID_AUTHENTICATED_USER");
     const authorization = request?.headers?.get("authorization") || "";
-    if (!/^Bearer\\s+\\S+$/i.test(authorization)) throw new Error("MISSING_USER_SESSION");
+    if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("MISSING_USER_SESSION");
     const endpoint = new URL("/rest/v1/consent_records", supabaseUrl);
     endpoint.search = new URLSearchParams({
       select: "granted,policy_version",
