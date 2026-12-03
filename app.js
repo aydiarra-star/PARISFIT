@@ -10,8 +10,8 @@ function showStorageNotice(){const el=$('#storage-notice');if(el){el.hidden=!sto
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove("show"),2200)}
 function view(n){
  if(!n)return;
- $(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+n));
- $("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===n));
+ $$(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+n));
+ $$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===n));
  if(n==="coach"){window.parisfitCoachRequested=true;window.parisfitLoadCoach?.();requestAnimationFrame(()=>window.parisfitLoadCoach?.());}
  window.dispatchEvent(new CustomEvent("parisfit:view-change",{detail:{view:n}}));
  window.scrollTo({top:0,behavior:"smooth"});
