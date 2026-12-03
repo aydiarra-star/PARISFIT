@@ -16,7 +16,7 @@ function view(n){
  window.dispatchEvent(new CustomEvent("parisfit:view-change",{detail:{view:n}}));
  window.scrollTo({top:0,behavior:"smooth"});
 }
-// Bind each declared navigation control directly; use $ (querySelectorAll)
+// Bind each declared navigation control directly; use $$ (querySelectorAll)
 // because one click can originate from any of the four app views.
 $$("[data-view]").forEach(trigger=>trigger.addEventListener("click",event=>{
  if(trigger.tagName==="A")event.preventDefault();
