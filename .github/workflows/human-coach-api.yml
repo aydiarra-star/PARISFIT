@@ -1,18 +1,25 @@
-name: PARISFIT — Human Coach API contract
+name: PARISFIT — Human Coach end-to-end contracts
 on:
   push:
     branches: ["feat/**"]
     paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "service-worker.js"
       - "api/human-coach/**"
       - "supabase/functions/human-coach/**"
-      - "tests/human-coach-api-contract.mjs"
+      - "tests/human-coach-*-contract.mjs"
       - ".github/workflows/human-coach-api.yml"
   pull_request:
-    branches: [main]
     paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "service-worker.js"
       - "api/human-coach/**"
       - "supabase/functions/human-coach/**"
-      - "tests/human-coach-api-contract.mjs"
+      - "tests/human-coach-*-contract.mjs"
       - ".github/workflows/human-coach-api.yml"
 permissions:
   contents: read
@@ -27,9 +34,15 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Check provider-neutral API module syntax
-        run: node --check api/human-coach/handler.mjs
-      - name: Run security contract tests
-        run: node tests/human-coach-api-contract.mjs
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check api/human-coach/handler.mjs
+          node --check api/human-coach/groq-provider.mjs
+          node --check api/human-coach/supabase-request.mjs
+      - name: Run API, consent, route, provider and UI contract tests
+        run: |
+          node tests/human-coach-api-contract.mjs
+          node tests/human-coach-ui-contract.mjs
       - name: Type-check Supabase Edge Function adapter
         run: deno check supabase/functions/human-coach/index.ts
