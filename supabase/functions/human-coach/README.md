@@ -4,10 +4,10 @@ This is a deployment adapter, not a deployed service. The dedicated PARISFIT Sup
 
 ## Required project configuration
 
-Set these as Edge Function secrets; never put them in the PWA or commit them:
+Supabase injects `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEYS`. Set only the following custom values as Edge Function secrets; never put them in the PWA or commit them:
 
-- `SUPABASE_URL`: URL of the dedicated PARISFIT project.
-- `SUPABASE_PUBLISHABLE_KEY`: publishable key used server-side for Auth and the caller-scoped REST request.
+- `SUPABASE_URL`: injected automatically by Supabase for the deployed project.
+- `SUPABASE_PUBLISHABLE_KEYS`: injected automatically as a JSON map; the function reads the `default` publishable key. Do not create a custom secret with a `SUPABASE_` prefix.
 - `PARISFIT_ALLOWED_ORIGINS`: comma-separated exact HTTPS origins for the production app and approved preview origins. Do not use `*`.
 - `AI_GATEWAY_URL`: HTTPS URL of an OpenAI-compatible chat-completions endpoint.
 - `AI_GATEWAY_API_KEY`: provider credential.
@@ -26,12 +26,11 @@ Supabase exposes the function at `/functions/v1/human-coach`; the adapter normal
 
 Every chat request must pass all of these checks before the model is called:
 
-5. The per-user quota RPC consumes one request atomically. The current thresholds are 20/hour and 100/day; exhausted quotas return HTTP 429. A quota lookup outage returns HTTP 503.
-
 1. Supabase Auth validates the bearer session.
 2. The function reads the latest `consent_records` row for the authenticated user and purpose `ai_processing`, ordered by `decided_at` descending.
 3. The latest row must be granted and its `policy_version` must exactly equal `AI_PROCESSING_POLICY_VERSION`.
 4. Missing, refused, revoked, stale, malformed or unavailable consent data blocks the model call. Lookup outages return a generic HTTP 503; no fail-open fallback exists.
+5. The per-user quota RPC consumes one request atomically. The current thresholds are 20/hour and 100/day; exhausted quotas return HTTP 429. A quota lookup outage returns HTTP 503.
 
 The lookup uses the caller's JWT and publishable key. RLS is the authorization boundary; no service-role credential is used.
 
