@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [app, html, serviceWorker] = await Promise.all([
+const [app, html, serviceWorker, consentPolicy] = await Promise.all([
   readFile(new URL("../app.js", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
-  readFile(new URL("../service-worker.js", import.meta.url), "utf8")
+  readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
+  readFile(new URL("../docs/HUMAN_COACH_AI_CONSENT.md", import.meta.url), "utf8")
 ]);
 
 assert.match(app, /functions\.invoke\("human-coach"/, "chat UI calls the Supabase Human Coach function");
@@ -23,5 +24,8 @@ assert.match(html, /id="coach-chat-input" maxlength="2000"/, "chat input has the
 assert.match(html, /Le Human Coach IA n’est pas encore connecté/, "UI does not claim an unconfigured service is live");
 assert.match(serviceWorker, /parisfit-shell-v38/, "PWA cache version is bumped");
 assert.match(serviceWorker, /app\.js\?v=20261203-38/, "PWA precache points at the updated app bundle");
+assert.match(consentPolicy, /human-coach-ai-v1/, "consent policy version is documented");
+assert.match(consentPolicy, /Zero Data Retention/, "provider retention caveat is documented");
+assert.match(consentPolicy, /Audio brut/, "voice processing is explicitly out of scope until separate consent exists");
 
 console.log("Human Coach UI consent and no-canned-reply contract: all assertions passed.");
