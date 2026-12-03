@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { createHumanCoachHandler } from "../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../api/human-coach/supabase-consent.mjs";
 import { normalizeSupabaseCoachRequest } from "../api/human-coach/supabase-request.mjs";
+import { createSupabaseHumanCoachQuotaChecker } from "../api/human-coach/supabase-quota.mjs";
+import { readFile } from "node:fs/promises";
 
 const origin = "https://parisfit.example";
 const userId = "11111111-1111-4111-8111-111111111111";
@@ -60,6 +62,29 @@ const unavailableChecker = createSupabaseAiConsentChecker({
 });
 await assert.rejects(() => unavailableChecker({ userId, request: makeRequest() }), /CONSENT_LOOKUP_FAILED/);
 
+const quotaChecker = createSupabaseHumanCoachQuotaChecker({
+  supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test",
+  fetchImpl: async (url, init) => {
+    assert.equal(new URL(url).pathname, "/rest/v1/rpc/consume_human_coach_quota");
+    assert.equal(init.method, "POST");
+    assert.equal(init.body, "{}", "quota identity is derived by auth.uid(), never supplied by the browser");
+    assert.equal(init.headers.authorization, `Bearer ${token}`);
+    assert.equal(init.headers.apikey, "sb_publishable_test");
+    return new Response("true", { status: 200 });
+  }
+});
+assert.equal(await quotaChecker({ userId, request: makeRequest() }), true);
+const deniedQuotaChecker = createSupabaseHumanCoachQuotaChecker({
+  supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test",
+  fetchImpl: async () => new Response("false", { status: 200 })
+});
+assert.equal(await deniedQuotaChecker({ userId, request: makeRequest() }), false);
+const unavailableQuotaChecker = createSupabaseHumanCoachQuotaChecker({
+  supabaseUrl: "https://project.supabase.co", publishableKey: "sb_publishable_test",
+  fetchImpl: async () => new Response("offline", { status: 503 })
+});
+await assert.rejects(() => unavailableQuotaChecker({ userId, request: makeRequest() }), /QUOTA_LOOKUP_FAILED/);
+
 let providerCalls = 0;
 const buildHandler = checkAiProcessingConsent => createHumanCoachHandler({
   allowedOrigins: [origin],
@@ -69,6 +94,7 @@ const buildHandler = checkAiProcessingConsent => createHumanCoachHandler({
     return { userId };
   },
   checkAiProcessingConsent,
+  checkAiQuota: async () => true,
   generateReply: async input => {
     providerCalls++;
     assert.equal(input.userId, userId);
@@ -84,6 +110,28 @@ assert.equal(providerCalls, 0);
 response = await buildHandler(async () => { throw new Error("database detail"); })(normalizeSupabaseCoachRequest(makeRequest()));
 assert.equal(response.status, 503, "consent lookup outage fails closed");
 assert.equal((await response.json()).error, "CONSENT_CHECK_UNAVAILABLE");
+assert.equal(providerCalls, 0);
+const quotaDenied = createHumanCoachHandler({
+  allowedOrigins: [origin], configured: true,
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => false,
+  generateReply: async () => { providerCalls++; return "must not run"; }
+});
+response = await quotaDenied(normalizeSupabaseCoachRequest(makeRequest()));
+assert.equal(response.status, 429);
+assert.equal((await response.json()).error, "AI_QUOTA_EXCEEDED");
+assert.equal(providerCalls, 0);
+const quotaUnavailable = createHumanCoachHandler({
+  allowedOrigins: [origin], configured: true,
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => { throw new Error("quota database detail"); },
+  generateReply: async () => { providerCalls++; return "must not run"; }
+});
+response = await quotaUnavailable(normalizeSupabaseCoachRequest(makeRequest()));
+assert.equal(response.status, 503);
+assert.equal((await response.json()).error, "AI_QUOTA_CHECK_UNAVAILABLE");
 assert.equal(providerCalls, 0);
 response = await buildHandler(async ({ userId: checkedUser, request }) => {
   assert.equal(checkedUser, userId);
@@ -108,8 +156,18 @@ response = await noSession(normalizeSupabaseCoachRequest(new Request(endpoint, {
 assert.equal(response.status, 401, "anonymous requests cannot reach consent or provider");
 assert.equal(providerCalls, 1);
 
+const quotaMigration = await readFile(new URL("../supabase/migrations/20261203190000_human_coach_per_user_quota.sql", import.meta.url), "utf8");
+assert.match(quotaMigration, /ENABLE ROW LEVEL SECURITY/i);
+assert.match(quotaMigration, /REVOKE ALL ON TABLE public\\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
+assert.match(quotaMigration, /SECURITY DEFINER/i);
+assert.match(quotaMigration, /auth\\.uid\\(\\)/i);
+assert.match(quotaMigration, /hourly_requests < 20/i);
+assert.match(quotaMigration, /daily_requests < 100/i);
+assert.match(quotaMigration, /GRANT EXECUTE ON FUNCTION public\\.consume_human_coach_quota\\(\\) TO authenticated/i);
+assert.doesNotMatch(quotaMigration, /service_role/i);
+
 const notConfigured = createHumanCoachHandler({ allowedOrigins: [origin], configured: false });
 response = await notConfigured(normalizeSupabaseCoachRequest(makeRequest()));
 assert.equal(response.status, 503, "missing provider or policy secrets must disable the function");
 
-console.log("Human Coach server security: PASS (route, auth, latest consent, fail-closed, history, provider gate).");
+console.log("Human Coach server security: PASS (route, auth, consent, quota, fail-closed, history, provider gate).");
