@@ -101,7 +101,7 @@
     <header class="coach-topbar">
       <button class="quiet" data-view="today">← Retour Aujourd'hui</button>
       <div class="coach-title">
-        <span class="eyebrow">COACH • ASSISTANT LOCAL</span>
+        <span class="eyebrow">HUMAN COACH • ACCOMPAGNEMENT IA</span>
         <h1>Ton entraîneur personnel <i>✦</i></h1>
       </div>
       <button id="coach-settings" class="quiet" aria-label="Paramètres">⚙</button>
@@ -192,15 +192,16 @@
     </div>
 
     <div class="coach-section coach-section-chat">
-      <div class="coach-section-head"><h2>Discuter avec ton assistant local</h2></div>
+      <div class="coach-section-head"><h2>Discuter avec le Human Coach</h2></div>
+      <div id="coach-ai-consent" class="coach-ai-consent" hidden aria-live="polite"></div>
       <div class="coach-chat-box" id="coach-chat-box">
         <div class="coach-message coach-message-coach">
           <div class="coach-message-avatar">🤖</div>
-          <div class="coach-message-bubble">Bienvenue ! Cet assistant local utilise des réponses prédéfinies, sans IA connectée ni diagnostic. Ses exemples ne constituent pas un programme personnalisé ou validé par un professionnel.</div>
+          <div class="coach-message-bubble">Le Human Coach IA n’est pas encore connecté dans cet environnement. Connecte-toi puis donne ton accord spécifique pour activer la conversation. L’application locale reste accessible.</div>
         </div>
       </div>
       <div class="coach-chat-input">
-        <input type="text" id="coach-chat-input" placeholder="Pose une question ou demande un exercice...">
+        <input type="text" id="coach-chat-input" maxlength="2000" placeholder="Pose une question au Human Coach...">
         <button class="coach-primary" id="coach-chat-send">Envoyer</button>
       </div>
       <div class="coach-quick-actions">
@@ -209,7 +210,7 @@
         <button class="coach-chip" data-q="dos">Soulager le dos</button>
         <button class="coach-chip" data-q="etirement">Étirements</button>
       </div>
-      <p class="coach-chat-note">Assistant automatisé : conseils généraux, pas un avis médical. Consulte un professionnel de santé en cas de doute.</p>
+      <p class="coach-chat-note">Le Human Coach ne pose pas de diagnostic et ne remplace pas un professionnel de santé. En cas d’urgence, contacte les services d’urgence locaux.</p>
     </div>
   </div>
 </section>
