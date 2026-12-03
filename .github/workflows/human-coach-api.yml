@@ -26,9 +26,11 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Check provider-neutral API module syntax
-        run: node --check api/human-coach/handler.mjs
-      - name: Run security contract tests
+      - name: Check provider adapter syntax
+        run: |
+          node --check api/human-coach/handler.mjs
+          node --check api/human-coach/groq-provider.mjs
+      - name: Run security, history and provider contract tests
         run: node tests/human-coach-api-contract.mjs
       - name: Type-check Supabase Edge Function adapter
         run: deno check supabase/functions/human-coach/index.ts
