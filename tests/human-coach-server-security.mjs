@@ -158,12 +158,12 @@ assert.equal(providerCalls, 1);
 
 const quotaMigration = await readFile(new URL("../supabase/migrations/20261203190000_human_coach_per_user_quota.sql", import.meta.url), "utf8");
 assert.match(quotaMigration, /ENABLE ROW LEVEL SECURITY/i);
-assert.match(quotaMigration, /REVOKE ALL ON TABLE public\\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
+assert.match(quotaMigration, /REVOKE ALL ON TABLE public\.human_coach_usage FROM PUBLIC, anon, authenticated/i);
 assert.match(quotaMigration, /SECURITY DEFINER/i);
-assert.match(quotaMigration, /auth\\.uid\\(\\)/i);
+assert.match(quotaMigration, /auth\.uid\(\)/i);
 assert.match(quotaMigration, /hourly_requests < 20/i);
 assert.match(quotaMigration, /daily_requests < 100/i);
-assert.match(quotaMigration, /GRANT EXECUTE ON FUNCTION public\\.consume_human_coach_quota\\(\\) TO authenticated/i);
+assert.match(quotaMigration, /GRANT EXECUTE ON FUNCTION public\.consume_human_coach_quota\(\) TO authenticated/i);
 assert.doesNotMatch(quotaMigration, /service_role/i);
 
 const notConfigured = createHumanCoachHandler({ allowedOrigins: [origin], configured: false });
