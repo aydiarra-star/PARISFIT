@@ -1,5 +1,6 @@
 import { createHumanCoachHandler } from "../../../api/human-coach/handler.mjs";
 import { createSupabaseAiConsentChecker } from "../../../api/human-coach/supabase-consent.mjs";
+import { createSupabaseHumanCoachQuotaChecker } from "../../../api/human-coach/supabase-quota.mjs";
 import { normalizeSupabaseCoachRequest } from "../../../api/human-coach/supabase-request.mjs";
 
 type CoachIdentity = { userId: string };
@@ -10,6 +11,7 @@ type CoachHandlerOptions = {
   configured: boolean;
   authenticate: (request: Request) => Promise<CoachIdentity | null>;
   checkAiProcessingConsent: (input: { userId: string; request: Request }) => Promise<boolean>;
+  checkAiQuota: (input: { userId: string; request: Request }) => Promise<boolean>;
   generateReply: (input: CoachInput) => Promise<string>;
   maxBodyBytes: number;
   maxMessageChars: number;
@@ -38,6 +40,13 @@ const checkAiProcessingConsent = missing.length
       requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!
     });
 
+const checkAiQuota = missing.length
+  ? async (): Promise<boolean> => { throw new Error("QUOTA_ADAPTER_NOT_CONFIGURED"); }
+  : createSupabaseHumanCoachQuotaChecker({
+      supabaseUrl: Deno.env.get("SUPABASE_URL")!,
+      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!
+    });
+
 const handler = createTypedHandler({
   allowedOrigins,
   configured: missing.length === 0,
@@ -63,6 +72,7 @@ const handler = createTypedHandler({
 
   // The consent adapter queries only the latest ai_processing decision with this user's JWT.
   checkAiProcessingConsent,
+  checkAiQuota,
 
   // OpenAI-compatible gateway. Credentials remain in Edge Function secrets.
   generateReply: async ({ message, history }: CoachInput): Promise<string> => {
