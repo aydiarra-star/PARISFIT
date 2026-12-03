@@ -21,31 +21,37 @@ type CoachHandlerOptions = {
 const createTypedHandler = createHumanCoachHandler as unknown as
   (options: CoachHandlerOptions) => (request: Request) => Promise<Response>;
 
-const required = [
-  "SUPABASE_URL",
-  "SUPABASE_PUBLISHABLE_KEY",
-  "AI_GATEWAY_URL",
-  "AI_GATEWAY_API_KEY",
-  "AI_MODEL",
-  "AI_PROCESSING_POLICY_VERSION"
-];
+// Supabase injects SUPABASE_URL and SUPABASE_PUBLISHABLE_KEYS automatically.
+// The latter is a JSON map of publishable keys; "default" is the project's default key.
+const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
+let publishableKey = "";
+try {
+  const keys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") || "{}");
+  publishableKey = typeof keys?.default === "string" ? keys.default : "";
+} catch {
+  publishableKey = "";
+}
+const required = ["AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL", "AI_PROCESSING_POLICY_VERSION"];
 const missing = required.filter((name) => !Deno.env.get(name));
+if (!supabaseUrl) missing.push("SUPABASE_URL");
+if (!publishableKey) missing.push("SUPABASE_PUBLISHABLE_KEYS.default");
 const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
   .split(",").map((value) => value.trim()).filter(Boolean);
+if (!allowedOrigins.length) missing.push("PARISFIT_ALLOWED_ORIGINS");
 
 const checkAiProcessingConsent = missing.length
   ? async (): Promise<boolean> => { throw new Error("CONSENT_ADAPTER_NOT_CONFIGURED"); }
   : createSupabaseAiConsentChecker({
-      supabaseUrl: Deno.env.get("SUPABASE_URL")!,
-      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
+      supabaseUrl,
+      publishableKey,
       requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!
     });
 
 const checkAiQuota = missing.length
   ? async (): Promise<boolean> => { throw new Error("QUOTA_ADAPTER_NOT_CONFIGURED"); }
   : createSupabaseHumanCoachQuotaChecker({
-      supabaseUrl: Deno.env.get("SUPABASE_URL")!,
-      publishableKey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!
+      supabaseUrl,
+      publishableKey
     });
 
 const handler = createTypedHandler({
@@ -62,7 +68,7 @@ const handler = createTypedHandler({
     const authUrl = new URL("/auth/v1/user", Deno.env.get("SUPABASE_URL")!);
     const response = await fetch(authUrl, {
       method: "GET",
-      headers: { apikey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!, authorization },
+      headers: { apikey: publishableKey, authorization },
       signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error("Invalid session");
@@ -76,11 +82,13 @@ const handler = createTypedHandler({
   checkAiQuota,
 
   // OpenAI-compatible gateway. Credentials remain in Edge Function secrets.
-  generateReply: createOpenAiCompatibleProvider({
-    endpoint: Deno.env.get("AI_GATEWAY_URL")!,
-    apiKey: Deno.env.get("AI_GATEWAY_API_KEY")!,
-    model: Deno.env.get("AI_MODEL")!
-  })
+  generateReply: missing.length
+    ? async (): Promise<string> => { throw new Error("AI_PROVIDER_NOT_CONFIGURED"); }
+    : createOpenAiCompatibleProvider({
+        endpoint: Deno.env.get("AI_GATEWAY_URL")!,
+        apiKey: Deno.env.get("AI_GATEWAY_API_KEY")!,
+        model: Deno.env.get("AI_MODEL")!
+      })
 });
 
 Deno.serve(async (request: Request) => handler(normalizeSupabaseCoachRequest(request)));
