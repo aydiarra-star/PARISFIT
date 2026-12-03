@@ -368,3 +368,54 @@ assert.equal(response.status, 502, "empty upstream replies must not be shown as 
 assert.deepEqual(await response.json(), { error: "COACH_UPSTREAM_INVALID_RESPONSE" });
 
 console.log("Human Coach server security: PASS (composed request, route, auth, consent, quota, fail-closed, history, gateway, boundary cases).");
+
+
+// CORS policy: allow only the configured application origin, including preflight.
+const corsHandler = createHumanCoachHandler({
+  allowedOrigins: [origin], configured: true,
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
+  generateReply: async () => "Réponse CORS."
+});
+const preflight = await corsHandler(new Request("https://coach.example/v1/chat", {
+  method: "OPTIONS",
+  headers: { origin, "access-control-request-method": "POST", "access-control-request-headers": "authorization,content-type" }
+}));
+assert.equal(preflight.status, 204);
+assert.equal(preflight.headers.get("access-control-allow-origin"), origin);
+assert.match(preflight.headers.get("access-control-allow-methods") || "", /POST/);
+const forbiddenOrigin = await corsHandler(new Request("https://coach.example/v1/chat", {
+  method: "POST",
+  headers: { origin: "https://attacker.example", "content-type": "application/json", authorization: `Bearer ${token}` },
+  body: JSON.stringify({ message: "test" })
+}));
+assert.equal(forbiddenOrigin.status, 403);
+assert.equal(forbiddenOrigin.headers.get("access-control-allow-origin"), null);
+const missingOrigin = await corsHandler(new Request("https://coach.example/v1/chat", {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+  body: JSON.stringify({ message: "test" })
+}));
+assert.equal(missingOrigin.status, 403);
+const allowedMethodError = await corsHandler(new Request("https://coach.example/v1/chat", {
+  method: "GET", headers: { origin }
+}));
+assert.equal(allowedMethodError.status, 405);
+assert.equal(allowedMethodError.headers.get("access-control-allow-origin"), origin);
+assert.equal(allowedMethodError.headers.get("cache-control"), "no-store");
+
+// Enforce the message character limit before authentication/provider work.
+const strictLimits = createHumanCoachHandler({
+  allowedOrigins: [origin], maxMessageChars: 3,
+  authenticate: async () => ({ userId }),
+  checkAiProcessingConsent: async () => true,
+  checkAiQuota: async () => true,
+  generateReply: async () => "Réponse contrôlée."
+});
+response = await strictLimits(new Request("https://coach.example/v1/chat", {
+  method: "POST",
+  headers: { origin, authorization: `Bearer ${token}`, "content-type": "application/json" },
+  body: JSON.stringify({ message: "four" })
+}));
+assert.equal(response.status, 413);
