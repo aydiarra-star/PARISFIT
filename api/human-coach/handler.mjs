@@ -3,6 +3,7 @@ const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache
 /**
  * @typedef {Object} HumanCoachOptions
  * @property {string[]} [allowedOrigins]
+ * @property {boolean} [configured]
  * @property {(request: Request) => Promise<{userId: string} | null>} [authenticate]
  * @property {(input: {userId: string, request: Request}) => Promise<boolean>} [checkAiProcessingConsent]
  * @property {(input: {userId: string, message: string, history: Array<{role:"user"|"assistant",content:string}>}) => Promise<string>} [generateReply]
@@ -68,7 +69,7 @@ function validateHistory(value, { maxMessages, maxMessageChars, maxTotalChars })
  */
 export function createHumanCoachHandler(options = {}) {
   const {
-    allowedOrigins = [], authenticate, checkAiProcessingConsent, generateReply,
+    allowedOrigins = [], configured = true, authenticate, checkAiProcessingConsent, generateReply,
     maxBodyBytes = 16384, maxMessageChars = 2000, maxReplyChars = 8000,
     maxHistoryMessages = 10, maxHistoryMessageChars = 1200, maxHistoryTotalChars = 6000
   } = options;
@@ -83,7 +84,7 @@ export function createHumanCoachHandler(options = {}) {
     if (!headers) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405, headers);
-    if (typeof authenticate !== "function" || typeof checkAiProcessingConsent !== "function" ||
+    if (!configured || typeof authenticate !== "function" || typeof checkAiProcessingConsent !== "function" ||
         typeof generateReply !== "function") return json({ error: "COACH_API_NOT_CONFIGURED" }, 503, headers);
     if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
       return json({ error: "UNSUPPORTED_MEDIA_TYPE" }, 415, headers);
