@@ -14,10 +14,9 @@ self.addEventListener("activate",event=>{
   event.waitUntil(
     caches.keys()
       .then(keys=>{const old=keys.filter(key=>key.startsWith("parisfit-shell-")&&key!==CACHE);migrating=old.length>0;return Promise.all(old.map(key=>caches.delete(key)));})
+      // Claim existing tabs without forcing a mid-session navigation.
+      // The new shell is used on the next normal navigation or user refresh.
       .then(()=>self.clients.claim())
-      .then(()=>migrating?self.clients.matchAll({type:'window'}):[])
-      // Do not await navigations inside activation: their fetch can wait for activation.
-      .then(clients=>{for(const client of clients)client.navigate(client.url).catch(()=>{});})
   );
 });
 
