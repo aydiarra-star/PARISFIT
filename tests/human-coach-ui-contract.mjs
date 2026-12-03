@@ -15,7 +15,7 @@ assert.match(app, /\$\$\("\[data-view\]"\)\.forEach\(trigger=>trigger\.addEventL
 assert.doesNotMatch(app, /function coachChatReply\(/, "no canned reply may masquerade as an AI response");
 assert.match(app, /COACH_AI_POLICY_VERSION\s*=\s*"human-coach-ai-v1"/, "client and server consent policy versions are explicit");
 assert.match(app, /purpose:\s*"ai_processing"/, "AI processing consent is stored as a distinct purpose");
-assert.match(app, /\.order\("decided_at",\s*\{ascending:false\}\)/, "latest consent decision is read");
+assert.match(app, /\.order\("decision_seq",\s*\{ascending:false\}\)/, "latest consent decision uses the monotonic database sequence");
 assert.match(app, /coachConversation\.slice\(-10\)/, "only a bounded in-memory context is sent");
 assert.match(app, /body:\{message:q,history\}/, "the current message and prior context are sent separately");
 assert.doesNotMatch(app, /localStorage\.setItem\([^\n]*coachConversation/, "conversation history is not persisted locally");
