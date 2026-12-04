@@ -41,6 +41,11 @@ supabase db dump --db-url "$SUPABASE_DB_URL" -f "$HOME/parisfit-backup/data.sql"
 
 Important : le dump CLI filtre les schémas gérés par Supabase (notamment Auth et Storage). Il ne remplace donc pas à lui seul une sauvegarde complète de la plateforme. Les objets Storage, les paramètres Auth/SMTP, les fonctions Edge et les clés doivent être traités séparément. Ne jamais committer ces fichiers SQL : ils peuvent contenir des données personnelles. Chiffrer la copie et la conserver dans un emplacement indépendant. Avant de déclarer la sauvegarde validée, vérifier les fichiers, leurs tailles et leur intégrité, puis effectuer un essai de restauration sur un environnement jetable autorisé — jamais sur la production.
 
+
+
+### Vérification en lecture seule du 4 décembre 2026
+Le projet est rattaché à une organisation Supabase **Free** : les sauvegardes quotidiennes automatiques ne sont donc pas incluses. Une requête de comptage en lecture seule exécutée sur le projet distant a confirmé : 0 ligne dans chacune des sept tables métier (`profiles`, `user_preferences`, `consent_records`, `fitness_goals`, `activity_logs`, `wellbeing_checkins`, `coach_memory_items`), 0 utilisateur Auth et 0 bucket Storage. Le risque de perte de données utilisateur est donc actuellement très faible, mais cette vérification n'est **pas** un dump restaurable et ne capture pas les paramètres Auth, les clés ni la configuration de la plateforme. Le point « sauvegarde indépendante » reste ouvert.
+
 ### 2. Réconcilier les branches Git avant toute fusion
 
 Les PR #23 et #24 sont actuellement en divergence (mergeable=false, état dirty). Ne pas lancer de fusion ou de rebase aveugle.
