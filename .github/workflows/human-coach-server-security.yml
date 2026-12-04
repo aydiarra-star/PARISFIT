@@ -59,14 +59,19 @@ jobs:
           deno-version: v2.x
       - name: Type-check Supabase Edge Function
         run: deno check supabase/functions/human-coach/index.ts
-      - name: Apply quota migration to isolated PostgreSQL
+      - name: Apply complete PARISFIT migration chain to isolated PostgreSQL
         run: |
           docker run --rm --network host \
             -e DATABASE_URL="$DATABASE_URL" \
             -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
             postgres:17 sh -lc '
               psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/human-coach-quota-bootstrap.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261130150505_parisfit_initial_private_user_data.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261130150516_parisfit_latest_consent_enforcement.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261130172254_parisfit_harden_table_privileges_and_consent_history.sql
               psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261203190000_human_coach_per_user_quota.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261203213000_parisfit_deterministic_consent_order.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/parisfit-schema-integration.sql
               psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/human-coach-quota-integration.sql
               bash tests/human-coach-quota-concurrency.sh
             '
