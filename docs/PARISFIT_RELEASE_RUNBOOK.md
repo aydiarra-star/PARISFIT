@@ -67,6 +67,7 @@ Après sauvegarde et validation de la branche :
    - AI_MODEL
    - AI_PROCESSING_POLICY_VERSION
    - PARISFIT_ALLOWED_ORIGINS
+   - AI_PROVIDER_ZDR_VERIFIED (mettre `true` uniquement après vérification effective du ZDR global dans le compte Groq)
 
 Supabase injecte déjà SUPABASE_URL et SUPABASE_PUBLISHABLE_KEYS dans les Edge Functions. Ne pas créer de secret personnalisé commençant par SUPABASE_.
 
