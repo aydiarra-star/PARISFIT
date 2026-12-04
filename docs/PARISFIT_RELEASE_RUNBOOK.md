@@ -11,7 +11,7 @@ Ce document distingue les validations automatisées des prérequis opérationnel
 | PR #27 — interface Coach, consentement et tests navigateur | Ouverte, brouillon ; contrôles applicatifs verts |
 | PR #28 — contrôle serveur, quotas, CORS et tests PostgreSQL | Ouverte, brouillon ; contrôles serveur verts |
 | Projet Supabase PARISFIT | Actif et sain, région eu-west-3, PostgreSQL 17 |
-| Migrations Supabase appliquées | 3 migrations historiques ; aucune nouvelle migration de quota ou de séquence de consentement appliquée |
+| Migrations Supabase appliquées | 3 migrations historiques ; les sources des deux premières ont été reconstituées dans la branche d’intégration ; les migrations Coach restent non appliquées à distance |
 | Edge Function human-coach distante | Non déployée |
 | Secrets du fournisseur IA | Non configurés |
 | Appel réel à Groq | Non exécuté |
@@ -48,13 +48,11 @@ Le projet est rattaché à une organisation Supabase **Free** : les sauvegardes 
 
 ### 2. Réconcilier les branches Git avant toute fusion
 
-Les PR #23 et #24 sont actuellement en divergence (mergeable=false, état dirty). Ne pas lancer de fusion ou de rebase aveugle.
+Les PR #23 et #24 restent historiquement divergentes (PR #23 : 107 commits en avance et 13 en retard sur sa base ; PR #24 : 35 en avance et 90 en retard). Elles n'ont pas été réécrites ni fusionnées.
 
-- PR #23 : branche Auth Supabase divergente de sa base, avec un historique en avance de 107 commits et en retard de 13.
-- PR #24 : contrat de consentement/synchronisation également divergent, en avance de 35 commits et en retard de 90.
-- PR #27 dépend de la branche Auth ; PR #28 est empilée sur PR #27.
+Pour éviter un rebase risqué, une branche d'intégration indépendante a été créée : [PR #29](https://github.com/aydiarra-star/PARISFIT/pull/29). Son commit source est un descendant direct de `main` (220 commits en avance, zéro en retard lors de sa création). Elle rassemble le socle Auth/Coach et conserve les documents de gouvernance de l'ancienne PR #24 sans reprendre son ancien service worker ni son ancien client Auth.
 
-La réconciliation doit se faire dans une branche d'intégration isolée, en préservant les fonctionnalités et migrations, puis en relançant les tests de l'application, de l'Auth, du consentement, du navigateur et du serveur. Aucun historique ne doit être écrasé par force push.
+Les deux sources de migrations historiques manquantes ont également été reconstituées depuis les métadonnées du projet distant et ajoutées à cette branche. Le workflow PostgreSQL 17 teste maintenant la chaîne complète. Les PR historiques restent intactes ; aucune fusion ni aucun force push n'a été effectué.
 
 ### 3. Fournisseur IA et confidentialité
 
