@@ -8,6 +8,8 @@ on:
       - "tests/human-coach-server-security.mjs"
       - "tests/human-coach-quota-*.sql"
       - "tests/human-coach-quota-concurrency.sh"
+      - "tests/parisfit-schema-integration.sql"
+      - "supabase/migrations/**"
       - ".github/workflows/human-coach-server-security.yml"
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - "tests/human-coach-server-security.mjs"
       - "tests/human-coach-quota-concurrency.sh"
       - "tests/human-coach-quota-*.sql"
+      - "tests/parisfit-schema-integration.sql"
+      - "supabase/migrations/**"
       - ".github/workflows/human-coach-server-security.yml"
 permissions:
   contents: read
