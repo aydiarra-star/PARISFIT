@@ -1,0 +1,70 @@
+name: PARISFIT — Human Coach server security
+on:
+  push:
+    branches: ["fix/**"]
+    paths:
+      - "api/human-coach/**"
+      - "supabase/functions/human-coach/**"
+      - "tests/human-coach-server-security.mjs"
+      - "tests/human-coach-quota-*.sql"
+      - "tests/human-coach-quota-concurrency.sh"
+      - ".github/workflows/human-coach-server-security.yml"
+  pull_request:
+    paths:
+      - "api/human-coach/**"
+      - "supabase/functions/human-coach/**"
+      - "tests/human-coach-server-security.mjs"
+      - "tests/human-coach-quota-concurrency.sh"
+      - "tests/human-coach-quota-*.sql"
+      - ".github/workflows/human-coach-server-security.yml"
+permissions:
+  contents: read
+jobs:
+  server-security:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: parisfit_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d parisfit_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/parisfit_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check api/human-coach/handler.mjs
+          node --check api/human-coach/supabase-consent.mjs
+          node --check api/human-coach/supabase-request.mjs
+          node --check api/human-coach/supabase-quota.mjs
+          node --check api/human-coach/openai-compatible-provider.mjs
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check Supabase Edge Function
+        run: deno check supabase/functions/human-coach/index.ts
+      - name: Apply quota migration to isolated PostgreSQL
+        run: |
+          docker run --rm --network host \
+            -e DATABASE_URL="$DATABASE_URL" \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
+            postgres:17 sh -lc '
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/human-coach-quota-bootstrap.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261203190000_human_coach_per_user_quota.sql
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/human-coach-quota-integration.sql
+              bash tests/human-coach-quota-concurrency.sh
+            '
+      - name: Human Coach fail-closed security tests
+        run: node tests/human-coach-server-security.mjs

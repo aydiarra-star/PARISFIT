@@ -1,10 +1,18 @@
 import { createHumanCoachHandler } from "../../../api/human-coach/handler.mjs";
+import { createSupabaseAiConsentChecker } from "../../../api/human-coach/supabase-consent.mjs";
+import { createSupabaseHumanCoachQuotaChecker } from "../../../api/human-coach/supabase-quota.mjs";
+import { normalizeSupabaseCoachRequest } from "../../../api/human-coach/supabase-request.mjs";
+import { createOpenAiCompatibleProvider } from "../../../api/human-coach/openai-compatible-provider.mjs";
 
 type CoachIdentity = { userId: string };
-type CoachInput = { userId: string; message: string };
+type CoachMessage = { role: "user" | "assistant"; content: string };
+type CoachInput = { userId: string; message: string; history: CoachMessage[] };
 type CoachHandlerOptions = {
   allowedOrigins: string[];
+  configured: boolean;
   authenticate: (request: Request) => Promise<CoachIdentity | null>;
+  checkAiProcessingConsent: (input: { userId: string; request: Request }) => Promise<boolean>;
+  checkAiQuota: (input: { userId: string; request: Request }) => Promise<boolean>;
   generateReply: (input: CoachInput) => Promise<string>;
   maxBodyBytes: number;
   maxMessageChars: number;
@@ -13,32 +21,55 @@ type CoachHandlerOptions = {
 const createTypedHandler = createHumanCoachHandler as unknown as
   (options: CoachHandlerOptions) => (request: Request) => Promise<Response>;
 
-const required = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL"];
+// Supabase injects SUPABASE_URL and SUPABASE_PUBLISHABLE_KEYS automatically.
+// The latter is a JSON map of publishable keys; "default" is the project's default key.
+const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
+let publishableKey = "";
+try {
+  const keys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") || "{}");
+  publishableKey = typeof keys?.default === "string" ? keys.default : "";
+} catch {
+  publishableKey = "";
+}
+const required = ["AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL", "AI_PROCESSING_POLICY_VERSION"];
 const missing = required.filter((name) => !Deno.env.get(name));
+if (!supabaseUrl) missing.push("SUPABASE_URL");
+if (!publishableKey) missing.push("SUPABASE_PUBLISHABLE_KEYS.default");
 const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
-  .split(",")
-  .map((value) => value.trim())
-  .filter(Boolean);
+  .split(",").map((value) => value.trim()).filter(Boolean);
+if (!allowedOrigins.length) missing.push("PARISFIT_ALLOWED_ORIGINS");
+
+const checkAiProcessingConsent = missing.length
+  ? async (): Promise<boolean> => { throw new Error("CONSENT_ADAPTER_NOT_CONFIGURED"); }
+  : createSupabaseAiConsentChecker({
+      supabaseUrl,
+      publishableKey,
+      requiredPolicyVersion: Deno.env.get("AI_PROCESSING_POLICY_VERSION")!
+    });
+
+const checkAiQuota = missing.length
+  ? async (): Promise<boolean> => { throw new Error("QUOTA_ADAPTER_NOT_CONFIGURED"); }
+  : createSupabaseHumanCoachQuotaChecker({
+      supabaseUrl,
+      publishableKey
+    });
 
 const handler = createTypedHandler({
   allowedOrigins,
-  maxBodyBytes: 8192,
+  configured: missing.length === 0,
+  maxBodyBytes: 16384,
   maxMessageChars: 2000,
   maxReplyChars: 8000,
 
-  // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
+  // Validate the bearer token with Supabase Auth; never trust decoded client claims.
   authenticate: async (request: Request): Promise<CoachIdentity> => {
     const authorization = request.headers.get("authorization") || "";
     if (!/^Bearer\s+\S+$/i.test(authorization)) throw new Error("Missing bearer token");
-
     const authUrl = new URL("/auth/v1/user", Deno.env.get("SUPABASE_URL")!);
     const response = await fetch(authUrl, {
       method: "GET",
-      headers: {
-        apikey: Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,
-        authorization,
-      },
-      signal: AbortSignal.timeout(8000),
+      headers: { apikey: publishableKey, authorization },
+      signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error("Invalid session");
     const user = await response.json();
@@ -46,42 +77,18 @@ const handler = createTypedHandler({
     return { userId: user.id };
   },
 
-  // OpenAI-compatible gateway contract. The provider key stays in Edge Function secrets.
-  generateReply: async ({ message }: CoachInput): Promise<string> => {
-    const response = await fetch(Deno.env.get("AI_GATEWAY_URL")!, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${Deno.env.get("AI_GATEWAY_API_KEY")!}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        model: Deno.env.get("AI_MODEL")!,
-        messages: [
-          {
-            role: "system",
-            content: "Tu es PARISFIT Human Coach, un accompagnateur de bien-être chaleureux et respectueux. Donne des informations générales, encourage l'autonomie et ne culpabilise jamais. Ne pose aucun diagnostic médical ou psychologique, ne prescris pas de traitement et ne prétends pas remplacer un professionnel. Si la demande décrit une urgence ou un danger immédiat, encourage à contacter les services d'urgence locaux ou une personne de confiance. Réponds en français, clairement et sans inventer de données personnelles.",
-          },
-          { role: "user", content: message },
-        ],
-        temperature: 0.6,
-        max_tokens: 700,
-      }),
-      signal: AbortSignal.timeout(25000),
-    });
-    if (!response.ok) throw new Error("AI gateway unavailable");
-    const result = await response.json();
-    const reply = result?.choices?.[0]?.message?.content;
-    if (typeof reply !== "string" || !reply.trim()) throw new Error("Empty model response");
-    return reply.trim();
-  },
+  // The consent adapter queries only the latest ai_processing decision with this user's JWT.
+  checkAiProcessingConsent,
+  checkAiQuota,
+
+  // OpenAI-compatible gateway. Credentials remain in Edge Function secrets.
+  generateReply: missing.length
+    ? async (): Promise<string> => { throw new Error("AI_PROVIDER_NOT_CONFIGURED"); }
+    : createOpenAiCompatibleProvider({
+        endpoint: Deno.env.get("AI_GATEWAY_URL")!,
+        apiKey: Deno.env.get("AI_GATEWAY_API_KEY")!,
+        model: Deno.env.get("AI_MODEL")!
+      })
 });
 
-Deno.serve(async (request: Request) => {
-  if (missing.length) {
-    return new Response(JSON.stringify({ error: "COACH_API_NOT_CONFIGURED" }), {
-      status: 503,
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
-    });
-  }
-  return handler(request);
-});
+Deno.serve(async (request: Request) => handler(normalizeSupabaseCoachRequest(request)));
