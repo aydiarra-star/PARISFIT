@@ -11,6 +11,7 @@ Supabase injects `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEYS` automatically. T
 - `AI_GATEWAY_API_KEY`: provider credential.
 - `AI_MODEL`: model identifier supported by the selected gateway.
 - `AI_PROCESSING_POLICY_VERSION`: must exactly match the consent policy version shown to the user (currently `human-coach-ai-v1`).
+- `AI_PROVIDER_ZDR_VERIFIED`: must be the literal string `true` only after an organization administrator has verified that Global ZDR is active in the actual Groq account. The function remains unavailable when this value is missing or false.
 
 Before enabling the function, apply and verify migration `20261203190000_human_coach_per_user_quota.sql` on the intended Supabase environment. It creates a private per-user quota table and an authenticated RPC; the current limits are 20 requests per hour and 100 per day.
 
@@ -36,7 +37,7 @@ The lookup uses the caller's JWT and publishable key. RLS is the authorization b
 
 The initial provider candidate is Groq GPT-OSS 20B. Configure `AI_GATEWAY_URL=https://api.groq.com/openai/v1/chat/completions` and `AI_MODEL=openai/gpt-oss-20b`. Confirm the actual account's current limits in Groq Console; provider limits are organization-wide and may differ from published base limits.
 
-Before enabling user traffic, an organization administrator must enable Global Zero Data Retention (ZDR) in [Groq Data Controls](https://console.groq.com/settings/data-controls), verify the setting is active, and disable retention-dependent features such as Batch and fine-tuning. Groq states that inference inputs/outputs may otherwise be logged for reliability or abuse investigations for up to 30 days. Review the [Groq data documentation](https://console.groq.com/docs/your-data), Trust Center, Data Processing Addendum and international transfer safeguards before sending personal data. Use synthetic test prompts only until ZDR and the applicable legal terms are verified. Do not send medical records, diagnoses, precise identifiers or other highly sensitive data.
+Before enabling user traffic, an organization administrator must enable Global Zero Data Retention (ZDR) in [Groq Data Controls](https://console.groq.com/settings/data-controls), verify the setting is active, and disable retention-dependent features such as Batch and fine-tuning. Only then may the administrator set `AI_PROVIDER_ZDR_VERIFIED=true`; the Edge Function checks this flag and stays fail-closed otherwise. Groq states that inference inputs/outputs may otherwise be logged for reliability or abuse investigations for up to 30 days. Review the [Groq data documentation](https://console.groq.com/docs/your-data), Trust Center, Data Processing Addendum and international transfer safeguards before sending personal data. Use synthetic test prompts only until ZDR and the applicable legal terms are verified. Do not send medical records, diagnoses, precise identifiers or other highly sensitive data.
 
 ## Data handling
 
