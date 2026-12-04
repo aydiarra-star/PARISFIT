@@ -33,6 +33,9 @@ try {
 }
 const required = ["AI_GATEWAY_URL", "AI_GATEWAY_API_KEY", "AI_MODEL", "AI_PROCESSING_POLICY_VERSION"];
 const missing = required.filter((name) => !Deno.env.get(name));
+// Human data stays blocked until an administrator verifies Global ZDR in the provider console.
+const zdrVerified = Deno.env.get("AI_PROVIDER_ZDR_VERIFIED") === "true";
+if (!zdrVerified) missing.push("AI_PROVIDER_ZDR_VERIFIED=true");
 if (!supabaseUrl) missing.push("SUPABASE_URL");
 if (!publishableKey) missing.push("SUPABASE_PUBLISHABLE_KEYS.default");
 const allowedOrigins = (Deno.env.get("PARISFIT_ALLOWED_ORIGINS") || "")
