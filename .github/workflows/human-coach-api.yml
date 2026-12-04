@@ -1,0 +1,37 @@
+name: PARISFIT — Human Coach UI contract
+on:
+  push:
+    branches: ["feat/**"]
+    paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "service-worker.js"
+      - "tests/human-coach-ui-contract.mjs"
+      - "tests/human-coach-ui-browser.cjs"
+      - ".github/workflows/human-coach-api.yml"
+  pull_request:
+    paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "service-worker.js"
+      - "tests/human-coach-ui-contract.mjs"
+      - "tests/human-coach-ui-browser.cjs"
+      - ".github/workflows/human-coach-api.yml"
+permissions:
+  contents: read
+jobs:
+  ui-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser application syntax
+        run: node --check app.js
+      - name: Check Human Coach browser test syntax
+        run: node --check tests/human-coach-ui-browser.cjs
+      - name: Run Human Coach UI contract tests
+        run: node tests/human-coach-ui-contract.mjs

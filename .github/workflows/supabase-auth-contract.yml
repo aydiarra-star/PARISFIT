@@ -1,0 +1,39 @@
+name: PARISFIT — Supabase Auth frontend contract
+
+on:
+  push:
+    branches: ["feat/**"]
+    paths:
+      - "supabase-auth.js"
+      - "app.js"
+      - "index.html"
+      - "service-worker.js"
+      - "tests/supabase-auth-contract.cjs"
+      - ".github/workflows/supabase-auth-contract.yml"
+  pull_request:
+    paths:
+      - "supabase-auth.js"
+      - "app.js"
+      - "index.html"
+      - "service-worker.js"
+      - "tests/supabase-auth-contract.cjs"
+      - ".github/workflows/supabase-auth-contract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  auth-frontend-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --input-type=module --check < supabase-auth.js
+          node --check service-worker.js
+      - name: Verify authentication and privacy contract
+        run: node tests/supabase-auth-contract.cjs

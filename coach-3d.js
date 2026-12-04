@@ -109,7 +109,7 @@ async function load(){
   if(!meshes||bones<60)throw Error('Asset incomplet');
   scene.add(model);mixer=null;ready=true;loading=false;host.setAttribute('aria-busy','false');host.dataset.bones=bones;host.dataset.clips=clips.length;host.dataset.quality=low?'mobile':'standard';
   status.textContent='Huit animations expérimentales chargées. Elles ne sont pas validées biomécaniquement ; observe-les comme des démonstrations, pas comme une consigne médicale.';enable(true);select(active);resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize();schedule();
- }catch(e){disposeScene();error('La 3D ne peut pas être chargée. Les exercices et leurs consignes restent disponibles.');console.warn('PARISFIT Coach:',e.message);}
+ }catch(e){host.dataset.loadError=String(e?.message||e).slice(0,240);disposeScene();error('La 3D ne peut pas être chargée. Les exercices et leurs consignes restent disponibles.');console.warn('PARISFIT Coach:',e?.name||'Error',e?.message||String(e));}
 }
 if(host){
  enable(false);updateUI();select(active);retry.onclick=load;
@@ -122,11 +122,29 @@ if(host){
  $('coach-stage-step').onclick=()=>{if(!action)return;paused=true;const phases=COACH_CONTENT[active].phases;const f=action.time/action.getClip().duration;const next=phases.findIndex(p=>p.at>f+.001);stepIndex=next<0?0:next;seek(phases[stepIndex].at);$('coach-stage-timeline').value=phases[stepIndex].at;updateUI();};
  $('coach-stage-timeline').oninput=e=>{paused=true;seek(Number(e.target.value));updateUI();};
  window.addEventListener('parisfit:coach-exercise',e=>select(e.detail.id));
+ const coachView=document.getElementById('view-coach');
+ const ensureCoachLoaded=()=>{if((window.parisfitCoachRequested||coachView?.classList.contains('active'))&&!ready&&!loading){disposed=false;load();}};
+ // Expose a narrow navigation hook so the app starts the model synchronously
+ // after activating the Coach view; observers remain as browser/cache fallbacks.
+ window.parisfitLoadCoach=()=>{window.parisfitCoachRequested=true;if(host?.isConnected){disposed=false;ensureCoachLoaded();}};
+ // Observe the document, not only the section: navigation and preview UI can be
+ // re-rendered independently, while the section's active class remains authoritative.
+ const viewObserver=new MutationObserver(records=>{
+  if(records.some(record=>record.type==='attributes'&&record.target===coachView))ensureCoachLoaded();
+ });
+ viewObserver.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+ // Capture the navigation intent as a fallback for browsers that restore a cached
+ // document before the observer is attached. Run after the app's navigation handler.
+ document.addEventListener('click',event=>{
+  const target=event.target instanceof Element?event.target:null;
+  if(target?.closest('[data-view="coach"], #workout-rec, #workout'))requestAnimationFrame(ensureCoachLoaded);
+ },true);
+ ensureCoachLoaded();
  observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!ready&&!loading&&retry.hidden)load();schedule();},{threshold:0});observer.observe(host);
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',e=>{if(e.matches){stopCamera();paused=true;updateUI();}});
  window.addEventListener('pagehide',e=>{cancelAnimationFrame(raf);if(!e.persisted){disposed=true;requestToken++;observer.disconnect();disposeScene();}});
- window.addEventListener('pageshow',schedule);
+ window.addEventListener('pageshow',()=>{if(window.parisfitCoachRequested||coachView?.classList.contains('active')){disposed=false;ensureCoachLoaded();}else schedule();});
 }
 
 // Read-only diagnostics for reproducible tests; never exposes mutable Three.js objects.
@@ -135,3 +153,4 @@ export function inspectCoach(){
  model?.traverse(o=>{if(o.isBone)joints[o.name]={position:o.getWorldPosition(new THREE.Vector3()).toArray(),quaternion:o.quaternion.toArray()};if(o.isSkinnedMesh){skinnedMeshes++;vertices+=o.geometry.attributes.position.count;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)textures.add(m.map);if(m.normalMap)textures.add(m.normalMap);});}});
  return {ready,active,paused,speed,animationAllowed:animationAvailable(),mixerPresent:!!mixer,actionPresent:!!action,assetHash,statusMessage:status.textContent,camera:camera?{position:camera.position.toArray(),target:orbit.target.toArray(),moving:!!cameraRAF}:null,time:action?.time||0,duration:action?.getClip().duration||0,clips:clips.map(c=>c.name),skinnedMeshes,vertices,textures:textures.size,joints,render:renderer?{frames:renderer.info.render.frame,memory:{...renderer.info.memory},calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pixelRatio:renderer.getPixelRatio()}:null};
 }
+window.parisfitCoachInspect=inspectCoach;

@@ -8,8 +8,20 @@ function save(){
 }
 function showStorageNotice(){const el=$('#storage-notice');if(el){el.hidden=!storageIssue;el.textContent=storageIssue==='invalid-data'?'Données locales illisibles : elles sont conservées sans modification. Exporte-les dans Mon espace avant une réinitialisation.':'Stockage local indisponible : les modifications de cette session ne seront pas conservées.';}}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove("show"),2200)}
-function view(n){$$(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+n));$$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===n));window.scrollTo({top:0,behavior:"smooth"})}
-$$("[data-view]").forEach(x=>x.addEventListener("click",()=>view(x.dataset.view)));
+function view(n){
+ if(!n)return;
+ $$(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+n));
+ $$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===n));
+ if(n==="coach"){window.parisfitCoachRequested=true;window.parisfitLoadCoach?.();requestAnimationFrame(()=>window.parisfitLoadCoach?.());}
+ window.dispatchEvent(new CustomEvent("parisfit:view-change",{detail:{view:n}}));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+// Bind each declared navigation control directly; use $$ (querySelectorAll)
+// because one click can originate from any of the four app views.
+$$("[data-view]").forEach(trigger=>trigger.addEventListener("click",event=>{
+ if(trigger.tagName==="A")event.preventDefault();
+ view(trigger.dataset.view);
+}));
 $("#date").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 function dialog(html){$("#modal-content").innerHTML=html;$("#modal").showModal()}
 $("#modal").addEventListener("close",()=>clearInterval(breath.timer));
@@ -49,7 +61,123 @@ $("#journal").onclick=()=>{if(!canEdit())return;dialog('<p class="eyebrow">MON J
 $("#rest").onclick=()=>dialog('<div style="text-align:center"><div class="breath-orb">PAUSE</div><h2>Tu as le droit de ne rien faire.</h2><p>Profite d’une musique, d’un moment calme ou ferme simplement les yeux.</p></div>');
 $("#sos").onclick=()=>dialog('<p class="eyebrow">SOS CRAQUAGE</p><h2>On fait une pause ensemble.</h2><p>Tu n’as rien raté. Pose les épaules, relâche la mâchoire. Tu peux prendre ton temps.</p><div class="actions"><button class="primary" id="sos-breath">Faire trois respirations</button><button class="outline" id="sos-kind">Me parler avec douceur</button></div>');
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==="sos-breath")breath();if(e.target.id==="sos-kind")dialog('<div style="text-align:center"><div class="breath-orb">TU FAIS DE TON MIEUX</div><h2>Et c’est déjà important.</h2><p>Tu peux choisir une petite action, appeler quelqu’un ou simplement te reposer. Rien ne presse.</p></div>')});
-function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Dans cette première version, tes données sont conservées localement dans ce navigateur, sans synchronisation ni chiffrement. Évite les informations sensibles sur un appareil partagé.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div>')}
+
+let parisfitSupabaseClient = null;
+let parisfitAuthUser = null;
+let parisfitAuthReady = false;
+let parisfitAuthLoading = false;
+let parisfitAuthUnavailable = false;
+let parisfitPasswordRecovery = false;
+let parisfitAuthMessage = "";
+
+function renderAccountPanel(){
+ const panel=$("#account-panel");if(!panel)return;
+ if(!parisfitAuthReady){
+  panel.innerHTML='<p class="account-status">Connexion sécurisée : '+(parisfitAuthUnavailable?'service indisponible pour le moment.':parisfitAuthLoading?'initialisation…':'prête à initialiser')+'</p>';
+  if(parisfitAuthUnavailable)panel.innerHTML+='<p class="account-note">La connexion nécessite Internet. Tes données locales restent accessibles.</p><button type="button" class="outline" data-auth-action="retry">Réessayer</button>';
+  return;
+ }
+ const status=parisfitAuthMessage?'<p class="account-status" role="status">'+escape(parisfitAuthMessage)+'</p>':'';
+ if(parisfitPasswordRecovery){
+  panel.innerHTML='<div class="account-heading"><span class="account-mark">↻</span><div><b>Nouveau mot de passe</b><small>Choisis un nouveau mot de passe pour ton compte</small></div></div>'+status+'<div class="field"><label for="auth-new-password">Nouveau mot de passe</label><input id="auth-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="8 caractères minimum"></div><button type="button" class="primary" data-auth-action="update-password">Enregistrer le nouveau mot de passe</button>';
+  return;
+ }
+ if(parisfitAuthUser){
+  panel.innerHTML='<div class="account-heading"><span class="account-mark">✓</span><div><b>Compte connecté</b><small>'+escape(parisfitAuthUser.email||"Adresse vérifiée")+'</small></div></div>'+status+'<p class="account-note">Tes habitudes, ton journal et tes autres données existantes restent sur cet appareil. Rien n’est envoyé ni synchronisé automatiquement.</p><button type="button" class="outline" data-auth-action="signout">Se déconnecter</button>';
+  return;
+ }
+ panel.innerHTML='<div class="account-heading"><span class="account-mark">↗</span><div><b>Mon compte PARISFIT</b><small>Créer un compte ou retrouver ton espace</small></div></div>'+status+
+ '<div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" maxlength="254" placeholder="toi@exemple.com"></div>'+
+ '<div class="field"><label for="auth-password">Mot de passe</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="8 caractères minimum"></div>'+
+ '<div class="account-actions"><button type="button" class="primary" data-auth-action="signin">Se connecter</button><button type="button" class="outline" data-auth-action="signup">Créer mon compte</button></div>'+
+ '<button type="button" class="account-link" data-auth-action="reset">Mot de passe oublié ?</button>'+
+ '<p class="account-note">La confirmation de l’adresse e-mail peut être demandée. La création du compte ne transfère aucune donnée locale.</p>';
+}
+async function initParisfitAuth(){
+ if(parisfitAuthReady||parisfitAuthLoading)return;
+ parisfitPasswordRecovery=parisfitPasswordRecovery||/(?:^|[&#])type=recovery(?:&|$)/i.test(window.location.hash.slice(1));
+ parisfitAuthLoading=true;parisfitAuthUnavailable=false;renderAccountPanel();
+ try{
+  const authModule=await import("./supabase-auth.js");
+  parisfitSupabaseClient=await authModule.createParisfitSupabaseClient();
+  const {data,error}=await parisfitSupabaseClient.auth.getSession();
+  if(error)throw error;
+  parisfitAuthUser=data.session?.user||null;
+  parisfitAuthReady=true;
+  parisfitSupabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(event==="PASSWORD_RECOVERY")parisfitPasswordRecovery=true;
+   parisfitAuthUser=session?.user||null;
+   if($("#account-panel"))renderAccountPanel();
+  });
+ }catch{
+  parisfitAuthUnavailable=true;
+  parisfitAuthReady=false;
+ }finally{
+  parisfitAuthLoading=false;
+ }
+ renderAccountPanel();
+}
+async function parisfitAuthAction(action){
+ if(action==="retry"){initParisfitAuth();return;}
+ if(!parisfitSupabaseClient){toast("Connexion momentanément indisponible.");return;}
+ const email=$("#auth-email")?.value.trim().toLowerCase()||"";
+ const password=$("#auth-password")?.value||"";
+ const redirectTo=window.location.origin+window.location.pathname;
+ parisfitAuthMessage="";
+ if(action!=="signout"&&action!=="reset"&&action!=="update-password"&&(!email||!/^\S+@\S+\.\S+$/.test(email))){parisfitAuthMessage="Saisis une adresse e-mail valide.";renderAccountPanel();return;}
+ if((action==="signup"||action==="signin")&&password.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
+ if(action==="reset"&&!email){parisfitAuthMessage="Saisis ton adresse e-mail pour recevoir un lien de réinitialisation.";renderAccountPanel();return;}
+ const newPassword=$("#auth-new-password")?.value||"";
+ if(action==="update-password"&&newPassword.length<8){parisfitAuthMessage="Le mot de passe doit contenir au moins 8 caractères.";renderAccountPanel();return;}
+ const panel=$("#account-panel");if(panel)panel.setAttribute("aria-busy","true");
+ try{
+  if(action==="update-password"){
+   const {error}=await parisfitSupabaseClient.auth.updateUser({password:newPassword});
+   if(error)throw error;
+   parisfitPasswordRecovery=false;
+   parisfitAuthMessage="Ton nouveau mot de passe a été enregistré.";
+  }else if(action==="signup"){
+   const {data,error}=await parisfitSupabaseClient.auth.signUp({email,password,options:{emailRedirectTo:redirectTo}});
+   if(error)throw error;
+   parisfitAuthUser=data.session?.user||null;
+   parisfitAuthMessage=data.session?"Compte créé et connecté.":"Compte créé. Vérifie ta boîte e-mail pour confirmer ton adresse.";
+  }else if(action==="signin"){
+   const {data,error}=await parisfitSupabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   parisfitAuthUser=data.user||data.session?.user||null;
+   parisfitAuthMessage="Connexion réussie.";
+  }else if(action==="reset"){
+   const {error}=await parisfitSupabaseClient.auth.resetPasswordForEmail(email,{redirectTo});
+   if(error)throw error;
+   parisfitAuthMessage="Si un compte correspond à cette adresse, un e-mail de réinitialisation va être envoyé.";
+  }else if(action==="signout"){
+   const {error}=await parisfitSupabaseClient.auth.signOut();
+   if(error)throw error;
+   parisfitAuthUser=null;
+   parisfitPasswordRecovery=false;
+   parisfitAuthMessage="Tu es déconnecté.";
+  }
+ }catch(error){
+  const message=String(error?.message||"");
+  if(/invalid login credentials/i.test(message))parisfitAuthMessage="Adresse e-mail ou mot de passe incorrect.";
+  else if(/already registered|user already exists/i.test(message))parisfitAuthMessage="Un compte existe déjà. Essaie de te connecter.";
+  else if(/password/i.test(message))parisfitAuthMessage="Le mot de passe ne respecte pas les règles demandées.";
+  else if(/redirect|url/i.test(message))parisfitAuthMessage="Adresse de retour non autorisée. La configuration des URL Supabase doit être vérifiée.";
+  else parisfitAuthMessage="Impossible de terminer cette action. Vérifie ta connexion et réessaie.";
+ }
+ if(panel)panel.removeAttribute("aria-busy");
+ renderAccountPanel();
+}
+$("#modal-content").addEventListener("click",e=>{
+ const button=e.target.closest("[data-auth-action]");
+ if(button){e.preventDefault();parisfitAuthAction(button.dataset.authAction);}
+});
+$("#modal-content").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&(e.target.id==="auth-email"||e.target.id==="auth-password")){e.preventDefault();parisfitAuthAction("signin");}
+ if(e.key==="Enter"&&e.target.id==="auth-new-password"){e.preventDefault();parisfitAuthAction("update-password");}
+});
+
+function settings(){dialog('<p class="eyebrow">MON ESPACE</p><h2>Préférences PARISFIT</h2><div class="field"><label>Comment veux-tu qu’on t’appelle ?</label><input id="name" maxlength="40" value="'+escape(data.name)+'" placeholder="Prénom facultatif"></div><p>Les données de cette version restent dans le stockage local de ce navigateur. La connexion à un compte ne les synchronise pas automatiquement.</p><div class="actions"><button class="primary" id="save-profile">Enregistrer</button><button class="outline" id="export-data">Exporter mes données</button><button class="outline" id="clear-data">Effacer mes données</button></div><section class="account-panel" id="account-panel" aria-live="polite"><p class="account-status">Préparation de la connexion…</p></section>');renderAccountPanel();initParisfitAuth();}
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==='export-data'){try{const raw=storage.getItem(KEY)||'{}';const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='parisfit-donnees-locales.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{toast('Export impossible : stockage indisponible.');}}});
 $("#settings").onclick=settings;$("#profile").onclick=settings;
 $("#modal-content").addEventListener("click",e=>{if(e.target.id==="save-profile"){if(!canEdit())return;data.name=$("#name").value.trim();const stored=save();render();$("#modal").close();if(stored)toast("Préférences enregistrées.")}if(e.target.id==="clear-data"&&confirm("Effacer les données PARISFIT sur cet appareil ?")){if(!PARISFIT_STATE.clear(storage)){toast('Effacement impossible : stockage indisponible.');return;}data=PARISFIT_STATE.fresh();storageIssue=null;render();$("#modal").close();toast("Données locales effacées.")}});
@@ -66,7 +194,9 @@ function coachInit(){
 
   $("#coach-stage-start").onclick=coachStartSingleExercise;$("#coach-start-session").onclick=coachStartSession;
   $("#coach-chat-send").onclick=coachChatSend;
-  $("#coach-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter")coachChatSend();});
+  $("#coach-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();coachChatSend();}});
+  $("#coach-ai-consent").addEventListener("click",e=>{const action=e.target.closest("[data-ai-consent]")?.dataset.aiConsent;if(action)coachSaveAiConsent(action==="grant");});
+  $("#coach-ai-manage").onclick=async()=>{if(!parisfitAuthReady)await initParisfitAuth();if(!parisfitAuthUser){settings();return;}coachRenderConsent();};
   $("#coach-settings").onclick=settings;
   const previewButton=$("#coach-pr13-toggle"),previewFrame=$("#coach-pr13-frame"),previewPanel=$("#coach-pr13-embed"),previewStatus=$("#coach-pr13-status");
   const openCoachPreview=()=>{
@@ -89,7 +219,7 @@ function coachInit(){
     }
   };
   previewFrame.addEventListener("load",()=>{previewStatus.textContent="Prévisualisation intégrée chargée. Les contrôles et les retours visuels sont disponibles dans le cadre.";});
-  $$("[data-view='coach']").forEach(b=>b.addEventListener("click",()=>{renderCoachStats();openCoachPreview();}));
+  $$("[data-view='coach']").forEach(b=>b.addEventListener("click",()=>{renderCoachStats();}));
   $$("[data-q]").forEach(b=>b.onclick=()=>coachQuick(b.dataset.q));
   $$("[data-filter]").forEach(b=>b.onclick=function(){$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===this));renderCoachExercises(this.dataset.filter);});
 }
@@ -131,35 +261,142 @@ function coachStartSession(){
  $("#coach-stage-start").onclick=()=>{coachSessionIndex++;if(coachSessionIndex>=5){coachSessionIndex=-1;$("#coach-stage-start").textContent="Commencer cette séance";$("#coach-stage-start").onclick=coachStartSession;toast("Parcours de consignes terminé. Aucun entraînement effectué n’est enregistré.");return;}renderCoachStage(coachExercises[coachSessionIndex].id);$("#coach-stage-index").textContent="SÉANCE GUIDÉE · "+(coachSessionIndex+1)+" / 5";};
  $("#coach-stage-visual").scrollIntoView({behavior:"smooth",block:"center"});toast("Séance guidée démarrée. Premier exercice : "+coachExercises[0].title+".");
 }
-function coachChatSend(){
-  const input=$("#coach-chat-input");const q=input.value.trim();if(!q)return;
-  coachChatAdd(q,true);input.value="";
-  setTimeout(()=>coachChatReply(q),500);
+const COACH_AI_POLICY_VERSION = "human-coach-ai-v1";
+let coachConversation = [];
+let coachChatBusy = false;
+
+function coachRenderConsent(){
+  const panel=$("#coach-ai-consent");
+  panel.innerHTML='<h3>Autoriser le traitement IA du Human Coach ?</h3>'+
+    '<p>Si tu acceptes, le texte de ton message et jusqu’à dix messages précédents de cette conversation seront transmis à Groq pour générer une réponse. Le journal, les habitudes, les données d’activité et les ressentis enregistrés dans l’application ne sont pas joints automatiquement.</p>'+
+    '<p>Groq indique que les requêtes peuvent être conservées jusqu’à trente jours sauf activation d’une option Zero Data Retention. L’activation de cette option pour PARISFIT n’est pas vérifiée à ce stade. N’envoie pas de données médicales, de coordonnées, de mots de passe ni d’informations confidentielles.</p>'+
+    '<p>Le coach ne pose pas de diagnostic et ne remplace pas un professionnel. Tu peux refuser : les autres fonctions de PARISFIT restent accessibles. Tu peux modifier ton choix avec le bouton « Gérer mon consentement IA ».</p>'+
+    '<div class="coach-ai-consent-actions"><button type="button" data-ai-consent="grant">J’accepte l’envoi à Groq</button><button type="button" data-ai-consent="deny">Refuser</button></div>';
+  panel.hidden=false;
 }
+
+async function coachEnsureAiConsent(){
+  if(!parisfitAuthReady)await initParisfitAuth();
+  if(!parisfitAuthReady||!parisfitAuthUser||!parisfitSupabaseClient){
+    toast("Connecte-toi à ton compte pour utiliser le Human Coach IA.");
+    settings();
+    return false;
+  }
+  let data,error;
+  try{
+    ({data,error}=await parisfitSupabaseClient.from("consent_records")
+      .select("granted,policy_version,decision_seq")
+      .eq("user_id",parisfitAuthUser.id)
+      .eq("purpose","ai_processing")
+      .order("decision_seq",{ascending:false})
+      .limit(1)
+      .maybeSingle());
+  }catch{error=true;}
+  if(error){
+    coachChatAdd("Je ne peux pas vérifier ton consentement pour le moment. Aucun message n’a été envoyé au fournisseur IA.",false);
+    return false;
+  }
+  if(data?.granted===true&&data.policy_version===COACH_AI_POLICY_VERSION){
+    $("#coach-ai-consent").hidden=true;
+    return true;
+  }
+  coachRenderConsent();
+  return false;
+}
+
+async function coachSaveAiConsent(granted){
+  const panel=$("#coach-ai-consent");
+  if(!parisfitSupabaseClient||!parisfitAuthUser){toast("Connecte-toi avant de choisir.");return;}
+  panel.setAttribute("aria-busy","true");
+  let error;
+  try{
+    ({error}=await parisfitSupabaseClient.from("consent_records").insert({
+      user_id:parisfitAuthUser.id,
+      purpose:"ai_processing",
+      granted,
+      policy_version:COACH_AI_POLICY_VERSION
+    }));
+  }catch{error=true;}
+  panel.removeAttribute("aria-busy");
+  if(error){
+    coachChatAdd("Ton choix n’a pas pu être enregistré. Aucun message n’a été transmis au fournisseur IA.",false);
+    return;
+  }
+  panel.hidden=true;
+  if(!granted){
+    toast("Tu as refusé le traitement IA. PARISFIT reste accessible.");
+    return;
+  }
+  toast("Consentement IA enregistré.");
+  if($("#coach-chat-input").value.trim())await coachChatSend();
+}
+
+function coachContextHistory(){
+  let history=coachConversation.slice(-10).map(item=>({
+    role:item.role,
+    content:item.content.slice(-1200)
+  }));
+  while(history.reduce((sum,item)=>sum+item.content.length,0)>6000)history.shift();
+  if(history.length&&history[0].role!=="user")history.shift();
+  if(history.length&&history[history.length-1].role!=="assistant")history.pop();
+  return history;
+}
+
+async function coachChatSend(){
+  if(coachChatBusy)return;
+  const input=$("#coach-chat-input"),send=$("#coach-chat-send"),q=input.value.trim();
+  if(!q)return;
+  if(q.length>2000){toast("Ton message est trop long (2 000 caractères maximum).");return;}
+  if(!await coachEnsureAiConsent())return;
+
+  const history=coachContextHistory();
+  coachChatBusy=true;send.disabled=true;input.disabled=true;
+  coachChatAdd(q,true);input.value="";
+  coachConversation.push({role:"user",content:q});
+  try{
+    const {data,error}=await parisfitSupabaseClient.functions.invoke("human-coach",{
+      body:{message:q,history}
+    });
+    if(error||typeof data?.reply!=="string"||!data.reply.trim()){
+      coachConversation.pop();
+      const status=error?.context?.status||error?.status||0;
+      const message=status===503
+        ?"Le Human Coach IA n’est pas encore configuré ou est temporairement indisponible. Aucune réponse prédéfinie ne sera présentée comme une réponse IA."
+        :status===403
+          ?"Le traitement IA n’est pas autorisé. Vérifie ton consentement avant de réessayer."
+          :"Je n’ai pas pu joindre le Human Coach IA. Réessaie plus tard ; ton message n’a pas été enregistré dans PARISFIT.";
+      coachChatAdd(message,false);
+      return;
+    }
+    coachConversation.push({role:"assistant",content:data.reply});
+    coachChatAdd(data.reply,false);
+  }catch{
+    coachConversation.pop();
+    coachChatAdd("Connexion au Human Coach IA impossible. Réessaie lorsque le service sera disponible.",false);
+  }finally{
+    coachChatBusy=false;send.disabled=false;input.disabled=false;input.focus();
+  }
+}
+
 function coachChatAdd(text,me){
-  const box=$("#coach-chat-box");const div=document.createElement("div");div.className="coach-message"+(me?" coach-message-me":" coach-message-coach");
-  if(me){div.style.flexDirection="row-reverse";div.innerHTML='<div class="coach-message-bubble" style="background:#10b981;color:#000;border-bottom-right-radius:2px">'+escape(text)+'</div><div class="coach-message-avatar" style="background:#cbd5e1;color:#061b14">'+(data.name?escape(data.name[0].toUpperCase()):"A")+'</div>';}
-  else{div.innerHTML='<div class="coach-message-avatar">🤖</div><div class="coach-message-bubble">'+escape(text)+'</div>';}
+  const box=$("#coach-chat-box"),div=document.createElement("div");
+  div.className="coach-message"+(me?" coach-message-me":" coach-message-coach");
+  if(me){
+    div.style.flexDirection="row-reverse";
+    div.innerHTML='<div class="coach-message-bubble" style="background:#10b981;color:#000;border-bottom-right-radius:2px">'+escape(text)+'</div><div class="coach-message-avatar" style="background:#cbd5e1;color:#061b14">'+(data.name?escape(data.name[0].toUpperCase()):"A")+'</div>';
+  }else{
+    div.innerHTML='<div class="coach-message-avatar">✦</div><div class="coach-message-bubble">'+escape(text)+'</div>';
+  }
   box.appendChild(div);box.scrollTop=box.scrollHeight;
 }
-function coachChatReply(q){
-  const lq=q.toLowerCase();
-  let reply="Je suis là pour t'aider. Tu peux me demander une séance, un exercice ciblé ou un conseil selon ton énergie.";
-  if(lq.match(/douleur|blessure|soulager|mal au/))reply="Je ne peux pas évaluer une douleur ni proposer une rééducation. Arrête le mouvement qui fait mal et demande conseil à un professionnel de santé.";
-  else if(lq.match(/cardio|endurance|souffle/))reply="Je te suggère : Jumping Jacks 30 s, Mountain Climbers 30 s, puis 1 min de marche récupération. Répète 3 fois selon ton énergie. Hydrate-toi.";
-  else if(lq.match(/renforcement|muscu|bras|pectoraux|fessiers|jambes/))reply="Essaie : Squat 12 reps, Pompes 8–12 reps, Gainage 30–60 s, Fentes 10 par jambe. Garde le dos droit et va à ton rythme.";
-  else if(lq.match(/dos|lombaire/))reply="Privilégie l'étirement du dos et la mobilité épaules. Bouge lentement et ne force jamais sur une douleur.";
-  else if(lq.match(/etir|soupl|récup|récupération|relax/))reply="Fais des étirements doux : dos, épaules, jambes. Respire calmement et reste dans chaque position 30–60 s.";
-  else if(lq.match(/débutant|commencer|facile|reprendre/))reply="Commence par la séance « Renforcement & Cardio » 20 min niveau débutant, sans matériel. C'est idéal pour reprendre en douceur.";
-  else if(lq.match(/énergie|fatigue|forme/))reply="Selon ton énergie déclarée, je te propose un rythme adapté : douce = récupération, modérée = séance légère, bonne = séance complète.";
-  coachChatAdd(reply,false);
-}
+
 function coachQuick(q){
-  const map={fullbody:"Je veux une séance Full Body 20 min",cardio:"Propose-moi un cardio débutant",dos:"Comment soulager le dos ?",etirement:"Une routine d'étirements"};
-  coachChatAdd(map[q],true);coachChatReply(map[q]);
+  const map={fullbody:"Je veux une séance Full Body de 20 minutes adaptée à mon niveau.",cardio:"Propose-moi une activité cardio douce pour débuter.",dos:"Quels repères généraux pour préserver mon dos pendant l’activité ?",etirement:"Propose-moi une routine de mobilité douce."};
+  $("#coach-chat-input").value=map[q]||"";
+  coachChatSend();
 }
 coachInit();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261130-31",{updateViaCache:"none"}).catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261203-38",{updateViaCache:"none"}).catch(()=>{}));
 // Reuse existing journeys; no duplicate pages or persisted illustrative measurements.
 $("#water-quick").onclick=()=>$("#water-add").click();
 $("#workout").onclick=()=>view("coach");
